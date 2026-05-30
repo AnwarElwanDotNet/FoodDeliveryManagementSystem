@@ -1,0 +1,158 @@
+﻿@model List<CategoryDto>
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+
+<div class="container-fluid mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white shadow-sm rounded">
+
+        <div>
+            <h3 class="mb-1 fw-bold">📂 @Labels["Categories"]</h3>
+            <small class="text-muted">@UiLabels["ManageCategories"]</small>
+        </div>
+
+        <a class="btn btn-primary"
+           asp-controller="Category"
+           asp-action="Edit"
+           asp-area="Admin">
+            + @Actions["Create"]
+        </a>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table id="categoryTable" class="table table-hover align-middle mb-0">
+
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>@TableHeaders["Image"]</th>
+                            <th>@TableHeaders["Arabic Name"]</th>
+                            <th>@TableHeaders["English Name"]</th>
+                            <th>@TableHeaders["Category"]</th>
+                            <th>@TableHeaders["Actions"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var cat in Model)
+                            {
+                                <tr>
+
+                                    <!-- IMAGE -->
+                                    <td class="text-center">
+                                        <img src="@(string.IsNullOrEmpty(cat.ImageUrl)
+                                                                                                 ? "/images/no-image.png"
+                                                                                                 : cat.ImageUrl)"
+                                             class="category-img shadow-sm" />
+                                    </td>
+
+                                    <!-- AR NAME -->
+                                    <td>
+                                        <strong>@cat.CategoryAname</strong>
+                                    </td>
+
+                                    <!-- EN NAME -->
+                                    <td>
+                                        <span class="text-muted">@cat.CategoryEname</span>
+                                    </td>
+
+                                    <!-- INFO -->
+                                    <td>
+                                        <span class="badge bg-info text-dark px-3 py-2">
+                                            @Labels["Category"]
+                                        </span>
+                                    </td>
+
+                                    <!-- ACTIONS -->
+                                    <td class="text-center">
+
+                                        <div class="btn-group">
+
+                                            <a asp-controller="Category"
+                                               asp-action="Edit"
+                                               asp-area="Admin"
+                                               asp-route-id="@cat.Id"
+                                               class="btn btn-sm btn-outline-success">
+                                                ✏ @Actions["Edit"]
+                                            </a>
+
+                                            <a asp-controller="Category"
+                                               asp-action="Delete"
+                                               asp-area="Admin"
+                                               asp-route-id="@cat.Id"
+                                               class="btn btn-sm btn-outline-danger"
+                                               onclick="return confirm('@UiLabels["ConfirmDeleteCategory"]');">
+                                                🗑 @Actions["Delete"]
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    @UiLabels["NoDataFound"]
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- STYLE -->
+<style>
+    .category-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid #e0e0e0;
+        transition: 0.25s ease-in-out;
+    }
+
+        .category-img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+</style>
+
+<!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $('#categoryTable').DataTable({
+    pageLength: 5,
+    lengthChange: false,
+    ordering: true
+    });
+</script>

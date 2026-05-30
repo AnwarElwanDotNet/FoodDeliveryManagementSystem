@@ -1,0 +1,138 @@
+using DAL.DBContext;
+using FoodDeliverySystem.Middlewares;
+using FoodDeliverySystem.Services;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.EntityFrameworkCore;
+using System.Globalization;
+using AppResources.Resources;
+using DAL.UserModels;
+
+var builder = WebApplication.CreateBuilder(args);
+
+#region MVC + Localization
+
+builder.Services.AddLocalization();
+
+builder.Services
+    .AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization(options =>
+    {
+        options.DataAnnotationLocalizerProvider = (type, factory) =>
+            factory.Create(typeof(Messages));
+    });
+
+#endregion
+
+#region HttpClient (IMPORTANT FIX 🔥)
+
+builder.Services.AddHttpClient("ApiClient", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(30);
+});
+
+builder.Services.AddScoped<GenericApiClient>();
+
+#endregion
+
+#region DbContext
+
+builder.Services.AddDbContext<FoodContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+);
+
+#endregion
+
+#region Identity
+
+builder.Services.AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
+{
+    options.Password.RequireDigit = true;
+    options.Password.RequiredLength = 6;
+    options.Password.RequireNonAlphanumeric = false;
+
+    options.User.RequireUniqueEmail = true;
+    options.SignIn.RequireConfirmedEmail = true;
+})
+.AddEntityFrameworkStores<FoodContext>()
+.AddDefaultTokenProviders();
+
+#endregion
+
+#region Cookie Config
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.LogoutPath = "/Account/Logout";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+
+    options.ExpireTimeSpan = TimeSpan.FromDays(7);
+    options.SlidingExpiration = true;
+
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+});
+
+#endregion
+
+#region Custom Services
+
+RegisterServciesHelper.RegisteredServices(builder);
+
+#endregion
+
+var app = builder.Build();
+
+#region Exception Handling
+
+if (app.Environment.IsDevelopment())
+    app.UseDeveloperExceptionPage();
+else
+{
+    app.UseExceptionHandler("/Error");
+    app.UseHsts();
+}
+
+#endregion
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+#region Localization
+
+var supportedCultures = new List<CultureInfo>
+{
+    new CultureInfo("en"),
+    new CultureInfo("ar")
+};
+
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("en"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures
+});
+
+#endregion
+
+app.UseRouting();
+
+app.UseMiddleware<MvcExceptionMiddleware>();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "admin",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
+);
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}"
+);
+
+app.Run();

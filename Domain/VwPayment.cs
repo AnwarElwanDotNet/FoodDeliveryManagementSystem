@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Domain
+{
+    public class VwPayment
+    {
+        // =========================
+        // PAYMENT
+        // =========================
+        public Guid Id { get; set; }
+        public Guid OrderId { get; set; }
+        public decimal Amount { get; set; }
+        public string? PaymentMethod { get; set; }
+        public DateTime CreatedDate { get; set; }
+
+        // =========================
+        // ORDER
+        // =========================
+        public decimal SubTotal { get; set; }
+        public decimal DeliveryFee { get; set; }
+        public decimal TotalPrice { get; set; }
+
+        public DateTime? AcceptedAt { get; set; }
+        public DateTime? PreparingAt { get; set; }
+        public DateTime? PickedUpAt { get; set; }
+        public DateTime? DeliveredAt { get; set; }
+
+        public double Latitude { get; set; }
+        public double Longitude { get; set; }
+        public Guid AddressId { get; set; }
+
+        // =========================
+        // CUSTOMER
+        // =========================
+        public Guid UserId { get; set; }
+        public string FirstName { get; set; } = null!;
+        public string LastName { get; set; } = null!;
+        public string Phone { get; set; } = null!;
+        public string? UserName { get; set; }
+        public string? Email { get; set; }
+
+        // =========================
+        // RESTAURANT
+        // =========================
+        public Guid RestaurantId { get; set; }
+        public string RestaurantAname { get; set; } = null!;
+        public string RestaurantEname { get; set; } = null!;
+
+        // =========================
+        // DRIVER
+        // =========================
+        public Guid? DriverId { get; set; }
+        public string? DriverAname { get; set; }
+        public string? DriverEname { get; set; }
+    }
+}

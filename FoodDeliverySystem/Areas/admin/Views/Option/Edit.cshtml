@@ -1,0 +1,178 @@
+﻿@model OptionDto
+
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-7 grid-margin stretch-card">
+
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+            <!-- HEADER -->
+            <div class="text-white p-4"
+                 style="background: linear-gradient(135deg,#1f1f1f,#3d3d3d);">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                    <div>
+                        <h2 class="mb-1 fw-bold">
+                            ⚙️ @UiLabels["OptionManagement"]
+                        </h2>
+
+                        <p class="mb-0 text-light opacity-75">
+                            @UiLabels["CreateAndManageOptions"]
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="badge bg-warning text-dark px-4 py-2 rounded-pill"
+                              style="font-size:14px;">
+                            @Labels["AdminPanel"]
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-5 bg-white">
+
+                <form asp-area="Admin"
+                      asp-controller="Option"
+                      asp-action="Save"
+                      method="post">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger rounded-3 mb-4">
+                    </div>
+
+                    <!-- OPTION NAME -->
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+                            @TableHeaders["OptionName"]
+                        </label>
+
+                        <div class="input-group shadow-sm">
+
+                            <span class="input-group-text bg-dark text-white border-0">
+                                ⚙️
+                            </span>
+
+                            <input type="text"
+                                   class="form-control form-control-lg shadow-none"
+                                   asp-for="Name"
+                                   id="optionNameInput"
+                                   placeholder="@UiLabels["EnterOptionName"]" />
+
+                        </div>
+
+                        <span asp-validation-for="Name"
+                              class="text-danger small"></span>
+
+                        <small class="text-muted d-block mt-2">
+                            @UiLabels["OptionExamples"]
+                        </small>
+
+                    </div>
+
+                    <!-- LIVE PREVIEW -->
+                    <div class="card border-0 shadow-sm mb-4 rounded-4">
+
+                        <div class="card-body p-4">
+
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+
+                                <div>
+                                    <h5 class="mb-1 fw-bold">
+                                        @UiLabels["LivePreview"]
+                                    </h5>
+
+                                    <small class="text-muted">
+                                        @UiLabels["RealTimePreview"]
+                                    </small>
+                                </div>
+
+                                <span class="badge bg-success px-3 py-2">
+                                    @Labels["Active"]
+                                </span>
+
+                            </div>
+
+                            <div class="border rounded-pill px-4 py-3 bg-light d-flex align-items-center">
+
+                                <div class="me-3">
+                                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
+                                         style="width:45px;height:45px;">
+                                        ✓
+                                    </div>
+                                </div>
+
+                                <h6 class="mb-0 fw-bold" id="previewText">
+                                    @Labels["Option Preview"]
+                                </h6>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex justify-content-between align-items-center mt-5">
+
+                        <a asp-area="Admin"
+                           asp-controller="Option"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary px-4 py-2 rounded-pill">
+
+                            ← @Actions["Back"]
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-success px-5 py-2 rounded-pill shadow-sm">
+
+                            💾 @Actions["Save"]
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const optionInput = document.getElementById("optionNameInput");
+        const previewText = document.getElementById("previewText");
+
+        optionInput.addEventListener("keyup", function () {
+
+            previewText.innerText =
+                this.value.trim() === ""
+                    ? "@Labels["OptionPreview"]"
+                    : this.value;
+
+        });
+
+    </script>
+}

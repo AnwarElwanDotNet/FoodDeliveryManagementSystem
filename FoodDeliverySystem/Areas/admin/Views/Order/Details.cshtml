@@ -1,0 +1,266 @@
+﻿@model OrderDetailsDto
+
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
+<div class="container-fluid mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white shadow-sm rounded-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">
+                📦 @Labels["OrderDetails"]
+            </h3>
+
+            <small class="text-muted">
+                @UiLabels["OrderDetailsDescription"]
+            </small>
+        </div>
+
+        <a asp-action="Index"
+           asp-controller="Order"
+           asp-area="Admin"
+           class="btn btn-outline-secondary rounded-3">
+            ⬅ @Actions["Back"]
+        </a>
+
+    </div>
+
+    <!-- TOP CARDS -->
+    <div class="row g-3 mb-3">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3 text-center">
+                <h6 class="text-muted">@TableHeaders["SubTotal"]</h6>
+                <h4 class="fw-bold">@Model.SubTotal.ToString("0.00")</h4>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3 text-center">
+                <h6 class="text-muted">@TableHeaders["DeliveryFee"]</h6>
+                <h4 class="fw-bold">@Model.DeliveryFee.ToString("0.00")</h4>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3 text-center bg-success text-white">
+                <h6>@TableHeaders["TotalPrice"]</h6>
+                <h3 class="fw-bold">@Model.TotalPrice.ToString("0.00")</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="row g-3">
+
+        <!-- CUSTOMER -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-header bg-white fw-bold">
+                    👤 @Labels["CustomerInfo"]
+                </div>
+
+                <div class="card-body">
+                    <p><strong>@TableHeaders["Name"]:</strong> @Model.FirstName @Model.LastName</p>
+                    <p><strong>@TableHeaders["Phone"]:</strong> @Model.Phone</p>
+                    <p><strong>@TableHeaders["Email"]:</strong> @Model.Email</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RESTAURANT -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-header bg-white fw-bold">
+                    🏪 @Labels["Restaurant"]
+                </div>
+
+                <div class="card-body">
+                    <p><strong>@TableHeaders["ArabicName"]:</strong> @Model.RestaurantAname</p>
+                    <p><strong>@TableHeaders["EnglishName"]:</strong> @Model.RestaurantEname</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- DRIVER -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-header bg-white fw-bold">
+                    🚚 @Labels["Driver"]
+                </div>
+
+                <div class="card-body">
+                    <p>
+                        <strong>@TableHeaders["Name"]:</strong>
+                        @(string.IsNullOrEmpty(Model.DriverAname)
+                            ? UiLabels["NotAssigned"]
+                            : Model.DriverAname)
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-header bg-white fw-bold">
+                    📍 @Labels["Address"]
+                </div>
+
+                <div class="card-body">
+                    <p><strong>@TableHeaders["Arabic"]:</strong> @Model.FullAaddress</p>
+                    <p><strong>@TableHeaders["English"]:</strong> @Model.FullEaddress</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- LOCATION -->
+        <div class="col-md-12">
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-header bg-white fw-bold">
+                    📌 @Labels["Location"]
+                </div>
+
+                <div class="card-body text-center">
+
+                    <span class="badge bg-primary p-2 me-2">
+                        @TableHeaders["Latitude"]: @Model.Latitude
+                    </span>
+
+                    <span class="badge bg-dark p-2">
+                        @TableHeaders["Longitude"]: @Model.Longitude
+                    </span>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ORDER ITEMS -->
+        <div class="col-md-12">
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-header bg-white fw-bold">
+                    🍽️ @Labels["OrderItems"] (@Model.Items.Count)
+                </div>
+
+                <div class="card-body p-0">
+
+                    <table class="table table-hover mb-0 align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>@TableHeaders["Item"]</th>
+                                <th>@TableHeaders["Options"]</th>
+                                <th>@TableHeaders["Price"]</th>
+                                <th>@TableHeaders["Quantity"]</th>
+                                <th>@TableHeaders["Total"]</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">@item.MenuItemEname</div>
+                                        <small class="text-muted">@item.MenuItemAname</small>
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrEmpty(item.OptionsSnapshot)
+                                            ? UiLabels["NoOptionsFound"]
+                                            : item.OptionsSnapshot)
+                                    </td>
+
+                                    <td>@item.PriceAtTime.ToString("0.00")</td>
+
+                                    <td>@item.Quantity</td>
+
+                                    <td class="fw-bold">
+                                        @((item.PriceAtTime * item.Quantity).ToString("0.00"))
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="col-md-12">
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-header bg-white fw-bold">
+                    📌 @Labels["Timeline"]
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row text-center">
+
+                        <div class="col-md-3">
+                            <small class="text-muted">@TableHeaders["Created"]</small>
+                            <div class="fw-bold">
+                                @Model.CreatedDate.ToString("yyyy-MM-dd HH:mm")
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <small class="text-muted">@TableHeaders["Accepted"]</small>
+                            <div class="fw-bold">
+                                @(Model.AcceptedAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <small class="text-muted">@TableHeaders["PickedUp"]</small>
+                            <div class="fw-bold">
+                                @(Model.PickedUpAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <small class="text-muted">@TableHeaders["Delivered"]</small>
+                            <div class="fw-bold">
+                                @(Model.DeliveredAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+    body {
+        background: #f4f6f9;
+    }
+</style>

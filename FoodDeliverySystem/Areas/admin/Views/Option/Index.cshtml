@@ -1,0 +1,290 @@
+﻿@model List<OptionDto>
+
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<div class="container-fluid mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white shadow-sm rounded-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">⚙ @Labels["Options"]</h3>
+            <small class="text-muted">@UiLabels["ManageOptions"]</small>
+        </div>
+
+        <a asp-action="Edit"
+           asp-controller="Option"
+           asp-area="Admin"
+           class="btn btn-primary shadow-sm px-4">
+            ➕ @Actions["Create"]
+        </a>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="mb-3">
+        <input id="searchInput"
+               class="form-control shadow-sm"
+               placeholder="@UiLabels["SearchOptions"]" />
+    </div>
+
+    <!-- TABLE -->
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body p-3">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0 w-100">
+
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>⚙ @TableHeaders["OptionName"]</th>
+                            <th>@TableHeaders["Status"]</th>
+                            <th>@TableHeaders["Actions"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableBody">
+
+                        @foreach (var item in Model)
+                        {
+                            <tr class="data-row text-center">
+
+                                <!-- NAME -->
+                                <td class="fw-semibold option-name text-start">
+                                    @item.Name
+                                </td>
+
+                                <!-- STATUS -->
+                                <td>
+                                    <span class="badge bg-success px-3 py-2">
+                                        @UiLabels["Active"]
+                                    </span>
+                                </td>
+
+                                <!-- ACTIONS -->
+                                <td>
+                                    <div class="d-flex justify-content-center gap-2">
+
+                                        <a asp-action="Edit"
+                                           asp-controller="Option"
+                                           asp-area="Admin"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-outline-success">
+                                            ✏ @Actions["Edit"]
+                                        </a>
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger"
+                                                onclick="confirmDelete('@item.Id','@item.Name')">
+                                            🗑 @Actions["Delete"]
+                                        </button>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="mt-4 d-flex justify-content-center">
+
+        <nav>
+            <ul class="pagination" id="pagination"></ul>
+        </nav>
+
+    </div>
+
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content rounded-4">
+
+            <div class="modal-header">
+                <h5 class="modal-title">⚠ @UiLabels["ConfirmDelete"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p>
+                    @UiLabels["ConfirmDeleteMessage"]
+                    <strong id="itemName"></strong> ?
+                </p>
+            </div>
+
+            <div class="modal-footer">
+
+                <form asp-action="Delete"
+                      asp-controller="Option"
+                      asp-area="Admin"
+                      method="post">
+
+                    <input type="hidden" name="id" id="deleteId" />
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        @Actions["Cancel"]
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-danger">
+                        @Actions["Delete"]
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- STYLE -->
+<style>
+
+    body {
+        background: #f8f9fa;
+    }
+
+    .pagination .page-link {
+        cursor: pointer;
+    }
+
+    .option-name {
+        font-size: 15px;
+    }
+
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    function confirmDelete(id, name) {
+    document.getElementById("deleteId").value = id;
+    document.getElementById("itemName").innerText = name;
+
+    new bootstrap.Modal(document.getElementById('deleteModal')).show();
+    }
+
+    // =========================
+    // PAGINATION
+    // =========================
+
+    const rowsPerPage = 5;
+    let currentPage = 1;
+
+    const pagination = document.getElementById("pagination");
+    const allRows = Array.from(document.querySelectorAll(".data-row"));
+
+    let filteredRows = [...allRows];
+
+    function displayRows() {
+
+    let start = (currentPage - 1) * rowsPerPage;
+    let end = start + rowsPerPage;
+
+    allRows.forEach(row => row.style.display = "none");
+
+    filteredRows.slice(start, end).forEach(row => {
+    row.style.display = "";
+    });
+
+    renderPagination();
+    }
+
+    function renderPagination() {
+
+    pagination.innerHTML = "";
+
+    let totalPages = Math.ceil(filteredRows.length / rowsPerPage);
+
+    let prevLi = document.createElement("li");
+    prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+    prevLi.innerHTML = `<a class="page-link">@UiLabels["Previous"]</a>`;
+
+    prevLi.addEventListener("click", function () {
+    if (currentPage > 1) {
+    currentPage--;
+    displayRows();
+    }
+    });
+
+    pagination.appendChild(prevLi);
+
+    for (let i = 1; i <= totalPages; i++) {
+
+    let li = document.createElement("li");
+    li.className = `page-item ${currentPage === i ? 'active' : ''}`;
+    li.innerHTML = `<a class="page-link">${i}</a>`;
+
+    li.addEventListener("click", function () {
+    currentPage = i;
+    displayRows();
+    });
+
+    pagination.appendChild(li);
+    }
+
+    let nextLi = document.createElement("li");
+    nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+    nextLi.innerHTML = `<a class="page-link">@UiLabels["Next"]</a>`;
+
+    nextLi.addEventListener("click", function () {
+    if (currentPage < totalPages) {
+    currentPage++;
+    displayRows();
+    }
+    });
+
+    pagination.appendChild(nextLi);
+    }
+
+    // =========================
+    // SEARCH
+    // =========================
+
+    document.getElementById("searchInput").addEventListener("input", function () {
+
+    let value = this.value.toLowerCase();
+
+    filteredRows = allRows.filter(row => {
+
+    let name = row.querySelector(".option-name")
+    .innerText
+    .toLowerCase();
+
+    return name.includes(value);
+    });
+
+    currentPage = 1;
+    displayRows();
+    });
+
+    displayRows();
+
+</script>

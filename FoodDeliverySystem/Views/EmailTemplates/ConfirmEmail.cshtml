@@ -1,0 +1,72 @@
+﻿@using BL.ViewModels
+@model ConfirmEmailViewModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Email</title>
+</head>
+
+<body style="margin:0;padding:0;background:#f4f6f9;font-family:Segoe UI,Arial;">
+
+    <div style="max-width:620px;margin:40px auto;background:#ffffff;border-radius:16px;
+        overflow:hidden;">
+
+        <!-- HEADER -->
+        <div style="background:#1f2937;
+            padding:35px;text-align:center;color:white;">
+
+            <h1 style="margin:0;font-size:26px;letter-spacing:1px;">
+                🍔 Food Delivery System
+            </h1>
+
+            <p style="margin-top:8px;font-size:14px;color:#cbd5e1;">
+                Almost there! Just one step left
+            </p>
+        </div>
+
+        <!-- BODY -->
+        <div style="padding:40px;text-align:center;color:#111827;">
+
+            <h2 style="margin-bottom:10px;font-size:22px;">
+                Welcome @Model.Name 👋
+            </h2>
+
+            <p style="font-size:15px;color:#6b7280;line-height:1.6;">
+                Thanks for signing up.
+                Please confirm your email to activate your account and start ordering delicious food.
+            </p>
+
+            <!-- BUTTON -->
+            <div style="margin:35px 0;">
+                <a href="@Model.Link"
+                   style="background:#ff4b2b;
+                    color:white;text-decoration:none;
+                    padding:14px 28px;border-radius:10px;
+                    font-size:15px;font-weight:600;
+                    display:inline-block;">
+
+                    Confirm My Email
+                </a>
+            </div>
+
+            <p style="font-size:12px;color:#9ca3af;">
+                If you didn’t create this account, you can safely ignore this email.
+            </p>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div style="background:#f9fafb;padding:18px;text-align:center;
+            font-size:12px;color:#6b7280;">
+
+            © @DateTime.Now.Year Food Delivery System • All rights reserved
+
+        </div>
+
+    </div>
+
+</body>
+</html>

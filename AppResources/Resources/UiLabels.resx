@@ -1,0 +1,471 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="PageHeader" xml:space="preserve">
+    <value>PageHeader</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="NoDataFound" xml:space="preserve">
+    <value>NoDataFound</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="PageTitle" xml:space="preserve">
+    <value>PageTitle</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="UserAddresses" xml:space="preserve">
+    <value>UserAddresses</value>
+  </data>
+  <data name="ManageUserAddresses" xml:space="preserve">
+    <value>ManageUserAddresses</value>
+  </data>
+  <data name="SearchByUserOrAddress" xml:space="preserve">
+    <value>SearchByUserOrAddress</value>
+  </data>
+  <data name="ConfirmDeleteAddress" xml:space="preserve">
+    <value>ConfirmDeleteAddress</value>
+  </data>
+  <data name="ManageCartSummary" xml:space="preserve">
+    <value>ManageCartSummary</value>
+  </data>
+  <data name="ManageCategories" xml:space="preserve">
+    <value>ManageCategories</value>
+  </data>
+  <data name="ConfirmDeleteCategory" xml:space="preserve">
+    <value>ConfirmDeleteCategory</value>
+  </data>
+  <data name="AdminPanel" xml:space="preserve">
+    <value>AdminPanel</value>
+  </data>
+  <data name="CategoryInfo" xml:space="preserve">
+    <value>CategoryInfo</value>
+  </data>
+  <data name="EnterArabicName" xml:space="preserve">
+    <value>EnterArabicName</value>
+  </data>
+  <data name="EnterEnglishName" xml:space="preserve">
+    <value>EnterEnglishName</value>
+  </data>
+  <data name="ImagePreview" xml:space="preserve">
+    <value>ImagePreview</value>
+  </data>
+  <data name="ImageWillUpdateInstantly" xml:space="preserve">
+    <value>ImageWillUpdateInstantly</value>
+  </data>
+  <data name="ManageDrivers" xml:space="preserve">
+    <value>ManageDrivers</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Busy" xml:space="preserve">
+    <value>Busy</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="NoData" xml:space="preserve">
+    <value>NoData</value>
+  </data>
+  <data name="ConfirmDeleteDriver" xml:space="preserve">
+    <value>ConfirmDeleteDriver</value>
+  </data>
+  <data name="CreateDriver" xml:space="preserve">
+    <value>CreateDriver</value>
+  </data>
+  <data name="AddDriverDetails" xml:space="preserve">
+    <value>AddDriverDetails</value>
+  </data>
+  <data name="DriverInfo" xml:space="preserve">
+    <value>DriverInfo</value>
+  </data>
+  <data name="EnterPhone" xml:space="preserve">
+    <value>EnterPhone</value>
+  </data>
+  <data name="EnterLatitude" xml:space="preserve">
+    <value>EnterLatitude</value>
+  </data>
+  <data name="EnterLongitude" xml:space="preserve">
+    <value>EnterLongitude</value>
+  </data>
+  <data name="ImageUploadHint" xml:space="preserve">
+    <value>ImageUploadHint</value>
+  </data>
+  <data name="ManageMenuItems" xml:space="preserve">
+    <value>ManageMenuItems</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>ConfirmDelete</value>
+  </data>
+  <data name="ConfirmDeleteMessage" xml:space="preserve">
+    <value>ConfirmDeleteMessage</value>
+  </data>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>DeleteWarning</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Hidden </value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Paid </value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending </value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="PaymentDetailsDescription" xml:space="preserve">
+    <value>PaymentDetailsDescription </value>
+  </data>
+  <data name="PaymentOnlyWarning" xml:space="preserve">
+    <value>PaymentOnlyWarning </value>
+  </data>
+  <data name="PaymentStatusDescription" xml:space="preserve">
+    <value>PaymentStatusDescription </value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Approved </value>
+  </data>
+  <data name="ApprovedRatings" xml:space="preserve">
+    <value>ApprovedRatings </value>
+  </data>
+  <data name="AverageRating" xml:space="preserve">
+    <value>AverageRating </value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>DeleteConfirm </value>
+  </data>
+  <data name="NoComment" xml:space="preserve">
+    <value>NoComment </value>
+  </data>
+  <data name="NoRatingsFound" xml:space="preserve">
+    <value>NoRatingsFound</value>
+  </data>
+  <data name="RatingsDescription" xml:space="preserve">
+    <value>RatingsDescription </value>
+  </data>
+  <data name="RatingsManagement" xml:space="preserve">
+    <value>RatingsManagement</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Reject </value>
+  </data>
+  <data name="TotalRatings" xml:space="preserve">
+    <value>TotalRatings</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Closed </value>
+  </data>
+  <data name="DeleteQuestion" xml:space="preserve">
+    <value>DeleteQuestion </value>
+  </data>
+  <data name="NewRestaurant" xml:space="preserve">
+    <value>NewRestaurant</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="RestaurantsDescription" xml:space="preserve">
+    <value>RestaurantsDescription</value>
+  </data>
+  <data name="RestaurantsManagement" xml:space="preserve">
+    <value>RestaurantsManagement</value>
+  </data>
+  <data name="AddRestaurantDescription" xml:space="preserve">
+    <value>AddRestaurantDescription</value>
+  </data>
+  <data name="CreateNewRestaurant" xml:space="preserve">
+    <value>CreateNewRestaurant </value>
+  </data>
+  <data name="EditRestaurant" xml:space="preserve">
+    <value>EditRestaurant</value>
+  </data>
+  <data name="SaveRestaurant" xml:space="preserve">
+    <value>SaveRestaurant </value>
+  </data>
+  <data name="UpdateRestaurant" xml:space="preserve">
+    <value>UpdateRestaurant </value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="ManageMenuItemForm" xml:space="preserve">
+    <value>ManageMenuItemForm</value>
+  </data>
+  <data name="MenuItemInfo" xml:space="preserve">
+    <value>MenuItemInfo</value>
+  </data>
+  <data name="EnterPrice" xml:space="preserve">
+    <value>EnterPrice</value>
+  </data>
+  <data name="MenuItemOptions" xml:space="preserve">
+    <value>MenuItemOptions</value>
+  </data>
+  <data name="NoOptionsFound" xml:space="preserve">
+    <value>NoOptionsFound</value>
+  </data>
+  <data name="ManageOptions" xml:space="preserve">
+    <value>ManageOptions</value>
+  </data>
+  <data name="SearchOptions" xml:space="preserve">
+    <value>SearchOptions</value>
+  </data>
+  <data name="OptionManagement" xml:space="preserve">
+    <value>OptionManagement</value>
+  </data>
+  <data name="CreateAndManageOptions" xml:space="preserve">
+    <value>CreateAndManageOptions</value>
+  </data>
+  <data name="EnterOptionName" xml:space="preserve">
+    <value>EnterOptionName</value>
+  </data>
+  <data name="OptionExamples" xml:space="preserve">
+    <value>OptionExamples</value>
+  </data>
+  <data name="LivePreview" xml:space="preserve">
+    <value>LivePreview</value>
+  </data>
+  <data name="RealTimePreview" xml:space="preserve">
+    <value>RealTimePreview</value>
+  </data>
+  <data name="OrdersManagement" xml:space="preserve">
+    <value>OrdersManagement</value>
+  </data>
+  <data name="TrackAndManageOrders" xml:space="preserve">
+    <value>TrackAndManageOrders</value>
+  </data>
+  <data name="TotalOrders" xml:space="preserve">
+    <value>TotalOrders</value>
+  </data>
+  <data name="TotalRevenue" xml:space="preserve">
+    <value>TotalRevenue</value>
+  </data>
+  <data name="PendingOrders" xml:space="preserve">
+    <value>PendingOrders</value>
+  </data>
+  <data name="NoOrdersFound" xml:space="preserve">
+    <value>NoOrdersFound</value>
+  </data>
+  <data name="ActionCannotBeUndone" xml:space="preserve">
+    <value>ActionCannotBeUndone</value>
+  </data>
+  <data name="AssignDriverDescription" xml:space="preserve">
+    <value>AssignDriverDescription</value>
+  </data>
+  <data name="SelectDriverDescription" xml:space="preserve">
+    <value>SelectDriverDescription</value>
+  </data>
+  <data name="DriverAssignmentWarning" xml:space="preserve">
+    <value>DriverAssignmentWarning</value>
+  </data>
+  <data name="OrderDetailsDescription" xml:space="preserve">
+    <value>OrderDetailsDescription</value>
+  </data>
+  <data name="NotAssigned" xml:space="preserve">
+    <value>NotAssigned</value>
+  </data>
+  <data name="PaymentsManagement" xml:space="preserve">
+    <value>PaymentsManagement</value>
+  </data>
+  <data name="PaymentsDescription" xml:space="preserve">
+    <value>PaymentsDescription</value>
+  </data>
+  <data name="NoDriver" xml:space="preserve">
+    <value>NoDriver</value>
+  </data>
+  <data name="ConfirmDeletePayment" xml:space="preserve">
+    <value>ConfirmDeletePayment</value>
+  </data>
+  <data name="NoPaymentsFound" xml:space="preserve">
+    <value>NoPaymentsFound</value>
+  </data>
+  <data name="PaymentInfo" xml:space="preserve">
+    <value>PaymentInfo</value>
+  </data>
+  <data name="RestaurantInfo" xml:space="preserve">
+    <value>RestaurantInfo</value>
+  </data>
+  <data name="MainMenu" xml:space="preserve">
+    <value>MainMenu</value>
+  </data>
+  <data name="AddressTable" xml:space="preserve">
+    <value>AddressTable</value>
+  </data>
+  <data name="CartTable" xml:space="preserve">
+    <value>CartTable</value>
+  </data>
+  <data name="CategoryTable" xml:space="preserve">
+    <value>CategoryTable</value>
+  </data>
+  <data name="DriverTable" xml:space="preserve">
+    <value>DriverTable</value>
+  </data>
+  <data name="MenuItemTable" xml:space="preserve">
+    <value>MenuItemTable</value>
+  </data>
+  <data name="OptionTable" xml:space="preserve">
+    <value>OptionTable</value>
+  </data>
+  <data name="OrderTable" xml:space="preserve">
+    <value>OrderTable</value>
+  </data>
+  <data name="PaymentTable" xml:space="preserve">
+    <value>PaymentTable</value>
+  </data>
+  <data name="RatingTable" xml:space="preserve">
+    <value>RatingTable</value>
+  </data>
+  <data name="RestaurantTable" xml:space="preserve">
+    <value>RestaurantTable</value>
+  </data>
+</root>

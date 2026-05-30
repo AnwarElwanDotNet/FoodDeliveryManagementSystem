@@ -1,0 +1,227 @@
+﻿@using FoodDeliverySystem.Areas.admin.ViewModels
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
+@model List<RatingListDto>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+
+<div class="container-fluid mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white shadow-sm rounded-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">
+                ⭐ @UiLabels["RatingsManagement"]
+            </h3>
+
+            <small class="text-muted">
+                @UiLabels["RatingsDescription"]
+            </small>
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-3 mb-3">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+                <h6 class="text-muted">@UiLabels["TotalRatings"]</h6>
+                <h4 class="fw-bold">@Model.Count()</h4>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+                <h6 class="text-muted">@UiLabels["ApprovedRatings"]</h6>
+                <h4 class="fw-bold text-success">@Model.Count(x => x.IsAllowed)</h4>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+                <h6 class="text-muted">@UiLabels["AverageRating"]</h6>
+                <h4 class="fw-bold text-warning">
+                    @(Model.Any() ? Model.Average(x => x.Value).ToString("0.0") : "0")
+                </h4>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body p-3">
+
+            <div class="table-responsive">
+
+                <table id="ratingsTable" class="table table-hover align-middle w-100">
+
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>👤 @TableHeaders["Customer"]</th>
+                            <th>🏪 @TableHeaders["Restaurant"]</th>
+                            <th>⭐ @TableHeaders["Rating"]</th>
+                            <th>💬 @TableHeaders["Comment"]</th>
+                            <th>📌 @TableHeaders["Status"]</th>
+                            <th>📅 @TableHeaders["Date"]</th>
+                            <th>⚙ @TableHeaders["Actions"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <!-- CUSTOMER -->
+                                <td class="fw-semibold">
+                                    @(item.FirstName ?? "") @(item.LastName ?? "")
+                                    <br />
+                                    <small class="text-muted">@item.UserName</small>
+                                </td>
+
+                                <!-- RESTAURANT -->
+                                <td>
+                                    <span class="badge bg-primary px-3 py-2">
+                                        @item.RestaurantAname
+                                    </span>
+                                </td>
+
+                                <!-- RATING -->
+                                <td class="fw-bold text-warning">
+                                    ⭐ @item.Value
+                                </td>
+
+                                <!-- COMMENT -->
+                                <td class="text-muted">
+                                    @(string.IsNullOrWhiteSpace(item.Comment) ? UiLabels["NoComment"] : item.Comment)
+                                </td>
+
+                                <!-- STATUS -->
+                                <td>
+                                    @if (item.IsAllowed)
+                                    {
+                                        <span class="badge bg-success px-3 py-2">
+                                            @UiLabels["Approved"]
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark px-3 py-2">
+                                            @UiLabels["Pending"]
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- DATE -->
+                                <td class="text-muted">
+                                    @item.CreatedDate.ToString?("yyyy-MM-dd")
+                                </td>
+
+                                <!-- ACTIONS -->
+                                <td>
+                                    <div class="d-flex gap-2 justify-content-center flex-wrap">
+
+                                        <!-- APPROVE -->
+                                        @if (!item.IsAllowed)
+                                        {
+                                            <form asp-action="Approve"
+                                                  asp-controller="Rating"
+                                                  asp-area="Admin"
+                                                  asp-route-id="@item.Id"
+                                                  method="post">
+                                                @Html.AntiForgeryToken()
+
+                                                <button class="btn btn-sm btn-success">
+                                                    ✔ Approve
+                                                </button>
+                                            </form>
+                                        }
+
+                                        <!-- REJECT -->
+                                        @if (item.IsAllowed)
+                                        {
+                                            <form asp-action="Reject"
+                                                  asp-controller="Rating"
+                                                  asp-area="Admin"
+                                                  asp-route-id="@item.Id"
+                                                  method="post">
+                                                @Html.AntiForgeryToken()
+
+                                                <button class="btn btn-sm btn-warning">
+                                                    ✖ Reject
+                                                </button>
+                                            </form>
+                                        }
+
+                                        <!-- DELETE -->
+                                        <form asp-action="Delete"
+                                              asp-controller="Rating"
+                                              asp-area="Admin"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              onsubmit="return confirm('@UiLabels["DeleteConfirm"]');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                🗑 Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+    body {
+        background: #f4f6f9;
+    }
+
+    .table tbody tr:hover {
+        background: #f8f9fa;
+        transition: 0.2s;
+    }
+
+    form {
+        display: inline;
+    }
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $('#ratingsTable').DataTable({
+    pageLength: 5,
+    lengthChange: false,
+    autoWidth: false
+    });
+</script>

@@ -1,0 +1,290 @@
+﻿@model MenuItemDto
+
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+@inject IStringLocalizer<Messages> Messages
+
+
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-lg-11">
+
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+            <!-- HEADER -->
+            <div class="text-white p-4"
+                 style="background: linear-gradient(135deg,#1f1f1f,#3d3d3d);">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                    <div>
+                        <h2 class="mb-1 fw-bold">
+                            🍔 @Labels["MenuItem"]
+                        </h2>
+
+                        <p class="mb-0 text-light opacity-75">
+                            @UiLabels["ManageMenuItemForm"]
+                        </p>
+                    </div>
+
+                    <div>
+                        <a asp-action="Index"
+                           asp-controller="MenuItem"
+                           asp-area="Admin"
+                           class="btn btn-outline-light rounded-pill px-4">
+                            ← @Actions["Back"]
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-5 bg-white">
+
+                <form asp-action="Save"
+                      asp-controller="MenuItem"
+                      asp-area="Admin"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger rounded-3 mb-4">
+                    </div>
+
+                    <div class="row g-4">
+
+                        <!-- LEFT SIDE -->
+                        <div class="col-md-8">
+
+                            <div class="card border-0 shadow-sm rounded-4">
+
+                                <div class="card-body p-4">
+
+                                    <h5 class="fw-bold mb-4">
+                                        🍽 @UiLabels["MenuItemInfo"]
+                                    </h5>
+
+                                    <div class="row g-3">
+
+                                        <!-- Arabic Name -->
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["ArabicName"]
+                                            </label>
+
+                                            <input asp-for="MenuItemAname"
+                                                   class="form-control form-control-lg shadow-none"
+                                                   placeholder="@UiLabels["EnterArabicName"]" />
+
+                                            <span asp-validation-for="MenuItemAname"
+                                                  class="text-danger small">
+                                            </span>
+                                        </div>
+
+                                        <!-- English Name -->
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["EnglishName"]
+                                            </label>
+
+                                            <input asp-for="MenuItemEname"
+                                                   class="form-control form-control-lg shadow-none"
+                                                   placeholder="@UiLabels["EnterEnglishName"]" />
+
+                                            <span asp-validation-for="MenuItemEname"
+                                                  class="text-danger small">
+                                            </span>
+                                        </div>
+
+                                        <!-- Price -->
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["Price"]
+                                            </label>
+
+                                            <input asp-for="Price"
+                                                   class="form-control form-control-lg shadow-none"
+                                                   placeholder="@UiLabels["EnterPrice"]" />
+
+                                                   
+                                            <span asp-validation-for="Price"
+                                                  class="text-danger small">
+                                            </span>
+                                        </div>
+
+                                        <!-- Category -->
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["Category"]
+                                            </label>
+
+                                            <select asp-for="CategoryId"
+                                                    class="form-control form-control-lg shadow-none"
+                                                    asp-items="ViewBag.Categories">
+                                            </select>
+                                            <span asp-validation-for="CategoryId"
+                                                  class="text-danger small">
+                                            </span>
+                                        </div>
+
+                                        <!-- Restaurant -->
+                                        <div class="col-md-12">
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["Restaurant"]
+                                            </label>
+
+                                            <select asp-for="RestaurantId"
+                                                    class="form-control form-control-lg shadow-none"
+                                                    asp-items="ViewBag.Restaurants">
+                                            </select>
+
+                                            <span asp-validation-for="RestaurantId"
+                                                  class="text-danger small">
+                                            </span>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- OPTIONS -->
+                            <div class="card border-0 shadow-sm rounded-4 mt-4">
+
+                                <div class="card-body p-4">
+
+                                    <h5 class="fw-bold mb-3">
+                                        ⚙️ @UiLabels["MenuItemOptions"]
+                                    </h5>
+
+                                    @if (Model.Options != null && Model.Options.Count > 0)
+                                    {
+                                        <div class="row">
+
+                                            <div class="col-12">
+
+                                                @for (int i = 0; i < Model.Options.Count; i++)
+                                                {
+                                                    <div class="d-flex align-items-center mb-3 p-3 border rounded-3 option-box">
+
+                                                        <input type="hidden" name="Options[@i].OptionId" value="@Model.Options[i].OptionId" />
+                                                        <input type="hidden" name="Options[@i].OptionAname" value="@Model.Options[i].OptionAname" />
+                                                        <input type="hidden" name="Options[@i].OptionEname" value="@Model.Options[i].OptionEname" />
+                                                        <input type="hidden" name="Options[@i].ExtraPrice" value="@Model.Options[i].ExtraPrice" />
+
+                                                        <input type="checkbox"
+                                                               class="form-check-input me-3 big-checkbox"
+                                                               name="Options[@i].IsSelected"
+                                                               value="true"
+                                                        @(Model.Options[i].IsSelected ? "checked" : "") />
+
+                                                        <label class="fw-semibold mb-0">
+                                                            @Model.Options[i].OptionAname
+                                                        </label>
+
+                                                        <input type="hidden"
+                                                               name="Options[@i].IsSelected"
+                                                               value="false" />
+
+                                                    </div>
+                                                }
+
+                                            </div>
+
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="alert alert-warning rounded-3">
+                                            @UiLabels["NoOptionsFound"]
+                                        </div>
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT SIDE -->
+                        <div class="col-md-4">
+
+                            <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+
+                                <h5 class="fw-bold mb-3">
+                                    🖼 @UiLabels["ImagePreview"]
+                                </h5>
+
+                                <img id="preview"
+                                     src="@Model.ImageUrl"
+                                     class="rounded-4 shadow-sm mb-3"
+                                     style="width:100%;height:260px;object-fit:cover;border:1px solid #eee;" />
+
+                                <input type="file"
+                                       name="ImageFile"
+                                       class="form-control form-control-lg shadow-none"
+                                       onchange="showImg(event)" />
+
+                                <button type="submit"
+                                        class="btn btn-success btn-lg rounded-pill w-100 mt-4 shadow-sm">
+                                    💾 @Actions["Save"]
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- STYLE -->
+<style>
+    .big-checkbox {
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        transform: scale(1.15);
+    }
+
+    .option-box {
+        transition: 0.2s;
+    }
+
+        .option-box:hover {
+            background: #f8f9fa;
+        }
+</style>
+
+<!-- SCRIPT -->
+<script>
+    function showImg(e) {
+        if (e.target.files.length > 0) {
+            document.getElementById('preview').src =
+                URL.createObjectURL(e.target.files[0]);
+        }
+    }
+</script>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

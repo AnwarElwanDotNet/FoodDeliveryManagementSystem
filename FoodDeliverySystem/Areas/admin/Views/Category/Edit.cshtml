@@ -1,0 +1,197 @@
+﻿@using FoodDeliverySystem.Areas.Admin.ViewModels
+@model CategoryCreateVM
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+@inject IStringLocalizer<Messages> Messages
+
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-lg-10">
+
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+            <!-- HEADER -->
+            <div class="text-white p-4"
+                 style="background: linear-gradient(135deg,#1f1f1f,#3d3d3d);">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                    <div>
+
+                        <h2 class="mb-1 fw-bold">
+                            📂 @Labels["Categories"]
+                        </h2>
+
+                        <p class="mb-0 text-light opacity-75">
+                            @UiLabels["ManageCategories"]
+                        </p>
+
+                    </div>
+
+                    <div>
+                        <span class="badge bg-warning text-dark px-4 py-2 rounded-pill">
+                            @UiLabels["AdminPanel"]
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-5 bg-white">
+
+                <form method="post"
+                      asp-area="Admin"
+                      asp-controller="Category"
+                      asp-action="Save"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger rounded-3 mb-4">
+                    </div>
+
+                    <div class="row g-4">
+
+                        <!-- LEFT SIDE -->
+                        <div class="col-md-7">
+
+                            <div class="card border-0 shadow-sm rounded-4">
+
+                                <div class="card-body p-4">
+
+                                    <h5 class="fw-bold mb-4">
+                                        📝 @UiLabels["CategoryInfo"]
+                                    </h5>
+
+                                    <!-- Arabic Name -->
+                                    <div class="mb-4">
+
+                                        <label class="form-label fw-semibold">
+                                            @TableHeaders["Arabic Name"]
+                                        </label>
+
+                                        <input asp-for="CategoryAname"
+                                               class="form-control form-control-lg shadow-none"
+                                               placeholder="@UiLabels["EnterArabicName"]" />
+
+                                        <span asp-validation-for="CategoryAname"
+                                              class="text-danger small">
+                                        </span>
+
+                                    </div>
+
+                                    <!-- English Name -->
+                                    <div class="mb-4">
+
+                                        <label class="form-label fw-semibold">
+                                            @TableHeaders["English Name"]
+                                        </label>
+
+                                        <input asp-for="CategoryEname"
+                                               class="form-control form-control-lg shadow-none"
+                                               placeholder="@UiLabels["EnterEnglishName"]" />
+
+                                        <span asp-validation-for="CategoryEname"
+                                              class="text-danger small">
+                                        </span>
+
+                                    </div>
+
+                                    <!-- Image Upload -->
+                                    <div class="mb-2">
+
+                                        <label class="form-label fw-semibold">
+                                            @TableHeaders["Category Image"]
+                                        </label>
+
+                                        <input asp-for="ImageFile"
+                                               type="file"
+                                               class="form-control form-control-lg shadow-none"
+                                               accept="image/*"
+                                               onchange="previewImage(event)" />
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT SIDE -->
+                        <div class="col-md-5">
+
+                            <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+
+                                <h5 class="fw-bold mb-3">
+                                    🖼 @UiLabels["ImagePreview"]
+                                </h5>
+
+                                <div class="d-flex justify-content-center">
+
+                                    <img id="imagePreview"
+                                         src="@(Model != null && !string.IsNullOrEmpty(Model.ImageUrl)
+                                                                                      ? Model.ImageUrl
+                                                                                      : "https://via.placeholder.com/300x300?text=No+Image")"
+                                         class="rounded-4 shadow-sm"
+                                         style="width:280px;height:280px;object-fit:cover;border:1px solid #eee;" />
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ACTIONS -->
+                        <div class="col-12 d-flex justify-content-between align-items-center mt-4">
+
+                            <a asp-area="Admin"
+                               asp-controller="Category"
+                               asp-action="Index"
+                               class="btn btn-outline-secondary btn-lg rounded-pill px-4 shadow-sm">
+                                ← @Actions["Cancel"]
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-success btn-lg rounded-pill px-5 shadow-sm">
+                                💾 @Actions["Save"]
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function previewImage(event) {
+        var reader = new FileReader();
+
+        reader.onload = function () {
+            document.getElementById('imagePreview').src = reader.result;
+        };
+
+        if (event.target.files.length > 0) {
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+</script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

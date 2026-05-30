@@ -1,0 +1,471 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>إنشاء</value>
+  </data>
+  <data name="PageHeader" xml:space="preserve">
+    <value>رأس الصفحة</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>غير نشط</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>جارٍ التحميل</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>إدارة</value>
+  </data>
+  <data name="NoDataFound" xml:space="preserve">
+    <value>لا توجد بيانات</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="PageTitle" xml:space="preserve">
+    <value>عنوان الصفحة</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>مرحبًا</value>
+  </data>
+  <data name="UserAddresses" xml:space="preserve">
+    <value>عنوان المستخدم</value>
+  </data>
+  <data name="ManageUserAddresses" xml:space="preserve">
+    <value>عرض وادارة جميع عناوين المستخدمين</value>
+  </data>
+  <data name="SearchByUserOrAddress" xml:space="preserve">
+    <value>البحث باسم المستخدم أو العنوان</value>
+  </data>
+  <data name="ConfirmDeleteAddress" xml:space="preserve">
+    <value>هل أنت متأكد أنك تريد حذف هذا العنوان</value>
+  </data>
+  <data name="ManageCartSummary" xml:space="preserve">
+    <value>عرض وإدارة ملخصات السلة</value>
+  </data>
+  <data name="ManageCategories" xml:space="preserve">
+    <value>إدارة الفئات</value>
+  </data>
+  <data name="ConfirmDeleteCategory" xml:space="preserve">
+    <value>هل أنت متأكد من حذف هذه الفئة؟</value>
+  </data>
+  <data name="AdminPanel" xml:space="preserve">
+    <value>لوحة الإدارة</value>
+  </data>
+  <data name="CategoryInfo" xml:space="preserve">
+    <value>معلومات الفئة</value>
+  </data>
+  <data name="EnterArabicName" xml:space="preserve">
+    <value>أدخل الاسم بالعربية</value>
+  </data>
+  <data name="EnterEnglishName" xml:space="preserve">
+    <value>أدخل الاسم بالإنجليزية</value>
+  </data>
+  <data name="ImagePreview" xml:space="preserve">
+    <value>معاينة الصورة</value>
+  </data>
+  <data name="ImageWillUpdateInstantly" xml:space="preserve">
+    <value>سيتم تحديث الصورة فور اختيارها</value>
+  </data>
+  <data name="ManageDrivers" xml:space="preserve">
+    <value>إدارة السائقين</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>متاح</value>
+  </data>
+  <data name="Busy" xml:space="preserve">
+    <value>مشغول</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="NoData" xml:space="preserve">
+    <value>لا توجد بيانات</value>
+  </data>
+  <data name="ConfirmDeleteDriver" xml:space="preserve">
+    <value>هل أنت متأكد من حذف هذا السائق؟</value>
+  </data>
+  <data name="CreateDriver" xml:space="preserve">
+    <value>إضافة سائق جديد</value>
+  </data>
+  <data name="AddDriverDetails" xml:space="preserve">
+    <value>إضافة بيانات السائق مع الصورة والتفاصيل</value>
+  </data>
+  <data name="DriverInfo" xml:space="preserve">
+    <value>معلومات السائق</value>
+  </data>
+  <data name="EnterPhone" xml:space="preserve">
+    <value>أدخل رقم الهاتف</value>
+  </data>
+  <data name="EnterLatitude" xml:space="preserve">
+    <value>أدخل خط العرض</value>
+  </data>
+  <data name="EnterLongitude" xml:space="preserve">
+    <value>أدخل خط الطول</value>
+  </data>
+  <data name="ImageUploadHint" xml:space="preserve">
+    <value>سيتم رفع الصورة عند الحفظ</value>
+  </data>
+  <data name="ManageMenuItems" xml:space="preserve">
+    <value>إدارة عناصر القائمة</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>تأكيد الحذف</value>
+  </data>
+  <data name="ConfirmDeleteMessage" xml:space="preserve">
+    <value>هل أنت متأكد من حذف</value>
+  </data>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>هذا الإجراء لا يمكن التراجع عنه</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>رجوع </value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>مدفوع </value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>مدفوع </value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>يد الانتظار</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>فشل </value>
+  </data>
+  <data name="PaymentDetailsDescription" xml:space="preserve">
+    <value>عرض وإدارة تفاصيل عملية الدفع</value>
+  </data>
+  <data name="PaymentOnlyWarning" xml:space="preserve">
+    <value>يمكن تعديل حالة الدفع فقط</value>
+  </data>
+  <data name="PaymentStatusDescription" xml:space="preserve">
+    <value>قم بتحديث حالة عملية الدفع</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>تمت الموافقة</value>
+  </data>
+  <data name="ApprovedRatings" xml:space="preserve">
+    <value>التقييمات المقبولة</value>
+  </data>
+  <data name="AverageRating" xml:space="preserve">
+    <value>متوسط التقييم</value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>هل أنت متأكد من حذف هذا التقييم؟</value>
+  </data>
+  <data name="NoComment" xml:space="preserve">
+    <value>لا يوجد تعليق</value>
+  </data>
+  <data name="NoRatingsFound" xml:space="preserve">
+    <value>ا توجد تقييمات</value>
+  </data>
+  <data name="RatingsDescription" xml:space="preserve">
+    <value>عرض وإدارة تقييمات العملاء</value>
+  </data>
+  <data name="RatingsManagement" xml:space="preserve">
+    <value>إدارة التقييمات</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>رفض </value>
+  </data>
+  <data name="TotalRatings" xml:space="preserve">
+    <value>إجمالي التقييمات</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>مغلق </value>
+  </data>
+  <data name="DeleteQuestion" xml:space="preserve">
+    <value>هل أنت متأكد أنك تريد حذف هذا العنصر؟</value>
+  </data>
+  <data name="NewRestaurant" xml:space="preserve">
+    <value>مطعم جديد</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>مفتوح</value>
+  </data>
+  <data name="RestaurantsDescription" xml:space="preserve">
+    <value>عرض وإدارة جميع المطاعم</value>
+  </data>
+  <data name="RestaurantsManagement" xml:space="preserve">
+    <value>إدارة المطاعم</value>
+  </data>
+  <data name="AddRestaurantDescription" xml:space="preserve">
+    <value>إضافة أو تعديل بيانات المطعم </value>
+  </data>
+  <data name="CreateNewRestaurant" xml:space="preserve">
+    <value>إنشاء مطعم جديد</value>
+  </data>
+  <data name="EditRestaurant" xml:space="preserve">
+    <value>تعديل المطعم</value>
+  </data>
+  <data name="SaveRestaurant" xml:space="preserve">
+    <value>حفظ المطعم </value>
+  </data>
+  <data name="UpdateRestaurant" xml:space="preserve">
+    <value>UpdateRestaurant </value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>صورة</value>
+  </data>
+  <data name="ManageMenuItemForm" xml:space="preserve">
+    <value>إدارة نموذج عنصر القائمة</value>
+  </data>
+  <data name="MenuItemInfo" xml:space="preserve">
+    <value>معلومات عناصر القائمة</value>
+  </data>
+  <data name="EnterPrice" xml:space="preserve">
+    <value>ادخل السعر</value>
+  </data>
+  <data name="MenuItemOptions" xml:space="preserve">
+    <value>خيارات عنصر القائمة</value>
+  </data>
+  <data name="NoOptionsFound" xml:space="preserve">
+    <value>لا توجد خيارات</value>
+  </data>
+  <data name="ManageOptions" xml:space="preserve">
+    <value>إدارة الخيارات</value>
+  </data>
+  <data name="SearchOptions" xml:space="preserve">
+    <value>بحث في الخيارات</value>
+  </data>
+  <data name="OptionManagement" xml:space="preserve">
+    <value>إدارة الخيارات</value>
+  </data>
+  <data name="CreateAndManageOptions" xml:space="preserve">
+    <value>إنشاء وإدارة الخيارات</value>
+  </data>
+  <data name="EnterOptionName" xml:space="preserve">
+    <value>أدخل اسم الخيار</value>
+  </data>
+  <data name="OptionExamples" xml:space="preserve">
+    <value>أمثلة على الخيارات</value>
+  </data>
+  <data name="LivePreview" xml:space="preserve">
+    <value>معاينة مباشرة</value>
+  </data>
+  <data name="RealTimePreview" xml:space="preserve">
+    <value>معاينة فورية</value>
+  </data>
+  <data name="OrdersManagement" xml:space="preserve">
+    <value>ادارة الطلبات</value>
+  </data>
+  <data name="TrackAndManageOrders" xml:space="preserve">
+    <value>متابعة وادارة الطلبات</value>
+  </data>
+  <data name="TotalOrders" xml:space="preserve">
+    <value>اجمالي الطلبات</value>
+  </data>
+  <data name="TotalRevenue" xml:space="preserve">
+    <value>إجمالي الإيرادات</value>
+  </data>
+  <data name="PendingOrders" xml:space="preserve">
+    <value>طلبات بانتظار المعالجة</value>
+  </data>
+  <data name="NoOrdersFound" xml:space="preserve">
+    <value>لا توجد طلبات</value>
+  </data>
+  <data name="ActionCannotBeUndone" xml:space="preserve">
+    <value>لا يمكن التراجع عن هذا الإجراء</value>
+  </data>
+  <data name="AssignDriverDescription" xml:space="preserve">
+    <value>تعيين سائق للطلب</value>
+  </data>
+  <data name="SelectDriverDescription" xml:space="preserve">
+    <value>ختر سائقًا لتسليم الطلب</value>
+  </data>
+  <data name="DriverAssignmentWarning" xml:space="preserve">
+    <value>تحذير تعيين السائق</value>
+  </data>
+  <data name="OrderDetailsDescription" xml:space="preserve">
+    <value>عرض تفاصيل الطلب ومتابعة حالته</value>
+  </data>
+  <data name="NotAssigned" xml:space="preserve">
+    <value>غير مُعيَّن</value>
+  </data>
+  <data name="PaymentsManagement" xml:space="preserve">
+    <value>إدارة المدفوعات</value>
+  </data>
+  <data name="PaymentsDescription" xml:space="preserve">
+    <value>عرض وإدارة جميع المدفوعات ومعاملات الطلبات</value>
+  </data>
+  <data name="NoDriver" xml:space="preserve">
+    <value>لا يوجد سائق</value>
+  </data>
+  <data name="ConfirmDeletePayment" xml:space="preserve">
+    <value>تأكيد حذف عملية الدفع</value>
+  </data>
+  <data name="NoPaymentsFound" xml:space="preserve">
+    <value>لا توجد مدفوعات</value>
+  </data>
+  <data name="PaymentInfo" xml:space="preserve">
+    <value>معلومات الدفع</value>
+  </data>
+  <data name="RestaurantInfo" xml:space="preserve">
+    <value>معلومات المطعم</value>
+  </data>
+  <data name="MainMenu" xml:space="preserve">
+    <value>القائمة الرئيسية</value>
+  </data>
+  <data name="AddressTable" xml:space="preserve">
+    <value>جدول العناوين</value>
+  </data>
+  <data name="CartTable" xml:space="preserve">
+    <value>جدول السلة</value>
+  </data>
+  <data name="CategoryTable" xml:space="preserve">
+    <value>جدول الفئات</value>
+  </data>
+  <data name="DriverTable" xml:space="preserve">
+    <value>جدول السائقين</value>
+  </data>
+  <data name="MenuItemTable" xml:space="preserve">
+    <value>جدول عناصر القائمة</value>
+  </data>
+  <data name="OptionTable" xml:space="preserve">
+    <value>جدول الخيارات</value>
+  </data>
+  <data name="OrderTable" xml:space="preserve">
+    <value>جدول الطلبات</value>
+  </data>
+  <data name="PaymentTable" xml:space="preserve">
+    <value>جدول المدفوعات</value>
+  </data>
+  <data name="RatingTable" xml:space="preserve">
+    <value>جدول التقييمات</value>
+  </data>
+  <data name="RestaurantTable" xml:space="preserve">
+    <value>جدول المطاعم</value>
+  </data>
+</root>

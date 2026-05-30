@@ -1,0 +1,266 @@
+﻿@using FoodDeliverySystem.Areas.admin.ViewModels
+@model DriverCreateVM
+
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
+<div class="row justify-content-center mt-4">
+
+    <div class="col-lg-11">
+
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+            <!-- HEADER -->
+            <div class="text-white p-4"
+                 style="background: linear-gradient(135deg,#1f1f1f,#3d3d3d);">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                    <div>
+
+                        <h2 class="mb-1 fw-bold">
+                            ➕ @UiLabels["CreateDriver"]
+                        </h2>
+
+                        <p class="mb-0 text-light opacity-75">
+                            @UiLabels["AddDriverDetails"]
+                        </p>
+
+                    </div>
+
+                    <div>
+                        <span class="badge bg-warning text-dark px-4 py-2 rounded-pill">
+                            @UiLabels["AdminPanel"]
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-5 bg-white">
+
+                <form asp-controller="Driver"
+                      asp-action="Save"
+                      asp-area="Admin"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger rounded-3 mb-4">
+                    </div>
+
+                    <div class="row g-4">
+
+                        <!-- LEFT SIDE -->
+                        <div class="col-md-8">
+
+                            <div class="card border-0 shadow-sm rounded-4">
+
+                                <div class="card-body p-4">
+
+                                    <h5 class="fw-bold mb-4">
+                                        🚗 @UiLabels["DriverInfo"]
+                                    </h5>
+
+                                    <div class="row g-3">
+
+                                        <!-- Arabic Name -->
+                                        <div class="col-md-6">
+
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["ArabicName"]
+                                            </label>
+
+                                            <input asp-for="DriverAname"
+                                                   class="form-control form-control-lg shadow-none"
+                                                   placeholder="@UiLabels["EnterArabicName"]" />
+
+                                            <span asp-validation-for="DriverAname"
+                                                  class="text-danger small"></span>
+
+                                        </div>
+
+                                        <!-- English Name -->
+                                        <div class="col-md-6">
+
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["EnglishName"]
+                                            </label>
+
+                                            <input asp-for="DriverEname"
+                                                   class="form-control form-control-lg shadow-none"
+                                                   placeholder="@UiLabels["EnterEnglishName"]" />
+
+                                            <span asp-validation-for="DriverEname"
+                                                  class="text-danger small"></span>
+
+                                        </div>
+
+                                        <!-- Phone -->
+                                        <div class="col-md-6">
+
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["Phone"]
+                                            </label>
+
+                                            <input asp-for="Phone"
+                                                   class="form-control form-control-lg shadow-none"
+                                                   placeholder="@UiLabels["EnterPhone"]" />
+
+                                            <span asp-validation-for="Phone"
+                                                  class="text-danger small"></span>
+
+                                        </div>
+
+                                        <!-- STATUS -->
+                                        <div class="col-md-3">
+
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["Status"]
+                                            </label>
+
+                                            <select asp-for="IsOnline"
+                                                    class="form-control form-control-lg shadow-none">
+
+                                                <option value="true">@UiLabels["Online"]</option>
+                                                <option value="false">@UiLabels["Offline"]</option>
+
+                                            </select>
+
+                                        </div>
+
+                                        <!-- AVAILABILITY -->
+                                        <div class="col-md-3">
+
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["Availability"]
+                                            </label>
+
+                                            <select asp-for="IsBusy"
+                                                    class="form-control form-control-lg shadow-none">
+
+                                                <option value="false">@UiLabels["Available"]</option>
+                                                <option value="true">@UiLabels["Busy"]</option>
+
+                                            </select>
+
+                                        </div>
+
+                                        <!-- LAT -->
+                                        <div class="col-md-6">
+
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["Latitude"]
+                                            </label>
+
+                                            <input asp-for="CurrentLatitude"
+                                                   class="form-control form-control-lg shadow-none"
+                                                   placeholder="@UiLabels["EnterLatitude"]" />
+
+                                        </div>
+
+                                        <!-- LNG -->
+                                        <div class="col-md-6">
+
+                                            <label class="form-label fw-semibold">
+                                                @TableHeaders["Longitude"]
+                                            </label>
+
+                                            <input asp-for="CurrentLongitude"
+                                                   class="form-control form-control-lg shadow-none"
+                                                   placeholder="@UiLabels["EnterLongitude"]" />
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT SIDE -->
+                        <div class="col-md-4">
+
+                            <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+
+                                <h5 class="fw-bold mb-3">
+                                    🖼 @UiLabels["ImagePreview"]
+                                </h5>
+
+                                <div class="d-flex justify-content-center mb-3">
+
+                                    <img id="imagePreview"
+                                         src="https://via.placeholder.com/300x300?text=Driver+Image"
+                                         class="rounded-4 shadow-sm"
+                                         style="width:260px;height:260px;object-fit:cover;border:1px solid #eee;" />
+
+                                </div>
+
+                                <input type="file"
+                                       asp-for="ImageFile"
+                                       class="form-control form-control-lg shadow-none"
+                                       accept="image/*"
+                                       onchange="previewImage(event)" />
+
+                                <small class="text-muted d-block mt-3">
+                                    @UiLabels["ImageUploadHint"]
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ACTIONS -->
+                        <div class="col-12 d-flex justify-content-between align-items-center mt-4">
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary btn-lg rounded-pill px-4 shadow-sm">
+                                ← @Actions["Cancel"]
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+                                💾 @Actions["Save"]
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function previewImage(event) {
+        var reader = new FileReader();
+
+        reader.onload = function () {
+            document.getElementById('imagePreview').src = reader.result;
+        };
+
+        if (event.target.files.length > 0) {
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+</script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

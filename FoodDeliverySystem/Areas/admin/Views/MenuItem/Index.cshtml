@@ -1,0 +1,141 @@
+﻿@model List<MenuItemListDto>
+
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+
+<div class="container-fluid mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white shadow-sm rounded-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">🍔 @Labels["MenuItems"]</h3>
+            <small class="text-muted">@UiLabels["ManageMenuItems"]</small>
+        </div>
+
+        <a asp-action="Edit"
+           asp-controller="MenuItem"
+           asp-area="Admin"
+           class="btn btn-primary shadow-sm px-4">
+            ➕ @Actions["Create"]
+        </a>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table id="menuItemsTable" class="table table-hover align-middle mb-0 w-100">
+
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>📸 @TableHeaders["Image"]</th>
+                            <th>@TableHeaders["ArabicName"]</th>
+                            <th>@TableHeaders["EnglishName"]</th>
+                            <th>@TableHeaders["Restaurant"]</th>
+                            <th>@TableHeaders["Category"]</th>
+                            <th>💰 @TableHeaders["Price"]</th>
+                            <th>⚙ @TableHeaders["Options"]</th>
+                            <th>📅 @TableHeaders["CreatedDate"]</th>
+                            <th>⚙ @TableHeaders["Actions"]</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr class="text-center">
+
+                                    <td>
+                                        <img src="@(string.IsNullOrEmpty(item.ImageUrl)
+                                                                                         ? "/images/no-image.png"
+                                                                                         : item.ImageUrl)"
+                                             class="menu-item-img" />
+                                    </td>
+
+                                    <td class="fw-semibold text-start">
+                                        @item.MenuItemAname
+                                    </td>
+
+                                    <td class="text-muted text-start">
+                                        @item.MenuItemEname
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-primary px-3 py-2">
+                                            @item.RestaurantAname
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-dark px-3 py-2">
+                                            @item.CategoryAname
+                                        </span>
+                                    </td>
+
+                                    <td class="fw-bold text-success">
+                                        @item.Price.ToString("0.00")
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-info text-dark px-3 py-2">
+                                            @item.OptionsCount
+                                        </span>
+                                    </td>
+
+                                    <td class="text-muted">
+                                        @(item.CreatedDate == default
+                                            ? UiLabels["NoData"]
+                                            : item.CreatedDate.ToString("yyyy-MM-dd"))
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2">
+
+                                            <a asp-action="Edit"
+                                               asp-controller="MenuItem"
+                                               asp-area="Admin"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-success">
+                                                ✏ @Actions["Edit"]
+                                            </a>
+
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    onclick="confirmDelete('@item.Id','@item.MenuItemAname')">
+                                                🗑 @Actions["Delete"]
+                                            </button>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

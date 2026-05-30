@@ -1,0 +1,93 @@
+﻿using AutoMapper;
+using BL.Contract;
+using DAL.Contracts;
+using Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace BL.Services
+{
+    public class BaseService<T, DTO> : IBaseService<T, DTO> where T : BaseTable
+    {
+        private readonly ITableRepository<T> _repo;
+        private readonly IMapper _mapper;
+
+        public BaseService(ITableRepository<T> repo, IMapper mapper)
+        {
+            _repo = repo;
+            _mapper = mapper;
+        }
+
+        // ================= ADD =================
+        public async Task<Guid> AddAsync(DTO dto)
+        {
+            var dbObject = _mapper.Map<DTO, T>(dto);
+
+            dbObject.Id = Guid.NewGuid();
+            dbObject.CurrentState = 1;
+            dbObject.CreatedDate = DateTime.UtcNow;
+
+            await _repo.AddAsync(dbObject);
+            return dbObject.Id;
+        }
+
+        // ================= CHANGE STATUS =================
+        public async Task<bool> ChangeStatus(Guid id, RecordStatus recordStatus = RecordStatus.Deleted)
+        {
+            try
+            {
+                await _repo.ChangeStatusAsync(id, Guid.Empty, RecordStatus.Deleted);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        // ================= DELETE =================
+        public async Task DeleteAsync(Guid id)
+        {
+            await _repo.DeleteAsync(id);
+        }
+
+        // ================= GET ALL (SAFE FILTER LAYER) =================
+        public async Task<List<DTO>> GetAllAsync()
+        {
+            var dbObject = await _repo.GetAllAsync();
+
+            // 🔥 safety layer (مش بيغير لوجيك، بس بيمنع أي 0 يظهر)
+            dbObject = dbObject
+                .Where(x => x.CurrentState > 0)
+                .ToList();
+
+            return _mapper.Map<List<T>, List<DTO>>(dbObject);
+        }
+
+        // ================= GET BY ID =================
+        public async Task<DTO?> GetByIdAsync(Guid id)
+        {
+            var dbObject = await _repo.GetByIdAsync(id);
+
+            if (dbObject == null)
+                return default;
+
+            return _mapper.Map<T, DTO>(dbObject);
+        }
+
+        // ================= UPDATE =================
+        public async Task UpdateAsync(DTO dto)
+        {
+            var entity = _mapper.Map<T>(dto);
+
+            entity.UpdatedDate = DateTime.UtcNow;
+
+            // 🔥 حماية من أي override غير مقصود
+            entity.CurrentState = Math.Max(entity.CurrentState, 1);
+
+            await _repo.UpdateAsync(entity);
+        }
+    }
+}

@@ -1,0 +1,435 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddressIdRequired" xml:space="preserve">
+    <value>Address is required</value>
+  </data>
+  <data name="AddressLength" xml:space="preserve">
+    <value>Address is too long</value>
+  </data>
+  <data name="AddressMaxLength" xml:space="preserve">
+    <value>Address is too long</value>
+  </data>
+  <data name="AddressRequired" xml:space="preserve">
+    <value>Address is required</value>
+  </data>
+  <data name="AmountRange" xml:space="preserve">
+    <value>Amount must be greater than 0</value>
+  </data>
+  <data name="CartItemRequired" xml:space="preserve">
+    <value>Cart item is required</value>
+  </data>
+  <data name="CartRequired" xml:space="preserve">
+    <value>Cart is required</value>
+  </data>
+  <data name="CategoryAnameMaxLength" xml:space="preserve">
+    <value>Arabic category name must not exceed 100 characters</value>
+  </data>
+  <data name="CategoryAnameRequired" xml:space="preserve">
+    <value> Arabic category name is required</value>
+  </data>
+  <data name="CategoryEnameMaxLength" xml:space="preserve">
+    <value>English category name must not exceed 100 characters</value>
+  </data>
+  <data name="CategoryEnameRequired" xml:space="preserve">
+    <value>English category name is required</value>
+  </data>
+  <data name="CategoryIdRequired" xml:space="preserve">
+    <value>Category is required</value>
+  </data>
+  <data name="CategoryRequired" xml:space="preserve">
+    <value>Category is required</value>
+  </data>
+  <data name="CommentMaxLength" xml:space="preserve">
+    <value> Comment is too long</value>
+  </data>
+  <data name="CreatedDateRequired" xml:space="preserve">
+    <value>Created date is required</value>
+  </data>
+  <data name="CurrentStateMaxLength" xml:space="preserve">
+    <value>Order status is invalid</value>
+  </data>
+  <data name="CurrentStateRequired" xml:space="preserve">
+    <value>Order status is required</value>
+  </data>
+  <data name="CustomerNameMaxLength" xml:space="preserve">
+    <value>Customer name is too long</value>
+  </data>
+  <data name="CustomerNameRequired" xml:space="preserve">
+    <value>Customer name is required</value>
+  </data>
+  <data name="DeliveryFeeRange" xml:space="preserve">
+    <value>Delivery fee must be valid</value>
+  </data>
+  <data name="DisplayOrderRange" xml:space="preserve">
+    <value>Display order must be between 0 and 1000</value>
+  </data>
+  <data name="DriverAnameLength" xml:space="preserve">
+    <value>Arabic driver name must be between 3 and 100 characters</value>
+  </data>
+  <data name="DriverAnameMaxLength" xml:space="preserve">
+    <value>Driver Arabic name is too long</value>
+  </data>
+  <data name="DriverAnameRequired" xml:space="preserve">
+    <value>Arabic driver name is required</value>
+  </data>
+  <data name="DriverEnameLength" xml:space="preserve">
+    <value>English driver name must be between 3 and 100 characters</value>
+  </data>
+  <data name="DriverEnameMaxLength" xml:space="preserve">
+    <value>Driver English name is too long</value>
+  </data>
+  <data name="DriverEnameRequired" xml:space="preserve">
+    <value>English driver name is required</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Invalid email format</value>
+  </data>
+  <data name="EmailLength" xml:space="preserve">
+    <value>Email is too long</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Email is required</value>
+  </data>
+  <data name="EntityIdRequired" xml:space="preserve">
+    <value>Entity ID is required</value>
+  </data>
+  <data name="EntityTypeRequired" xml:space="preserve">
+    <value>Entity type is required</value>
+  </data>
+  <data name="ExtraPriceRange" xml:space="preserve">
+    <value>Extra price must be between 0 and 100000</value>
+  </data>
+  <data name="FirstNameLength" xml:space="preserve">
+    <value>First name is too long</value>
+  </data>
+  <data name="FirstNameMaxLength" xml:space="preserve">
+    <value>First name is too long</value>
+  </data>
+  <data name="FirstNameRequired" xml:space="preserve">
+    <value>First name is required</value>
+  </data>
+  <data name="FullAaddressLength" xml:space="preserve">
+    <value>Full address max length exceeded</value>
+  </data>
+  <data name="FullAaddressMaxLength" xml:space="preserve">
+    <value>Full address (Arabic) must not exceed 250 characters</value>
+  </data>
+  <data name="FullAaddressRequired" xml:space="preserve">
+    <value>Full address (Arabic) is required</value>
+  </data>
+  <data name="FullEaddressLength" xml:space="preserve">
+    <value>English address max length exceeded</value>
+  </data>
+  <data name="FullEaddressMaxLength" xml:space="preserve">
+    <value>Full address (English) must not exceed 250 characters</value>
+  </data>
+  <data name="FullEaddressRequired" xml:space="preserve">
+    <value>Full address (English) is required</value>
+  </data>
+  <data name="ImageUrlMaxLength" xml:space="preserve">
+    <value>Image URL must not exceed 500 characters</value>
+  </data>
+  <data name="ImageUrlRequired" xml:space="preserve">
+    <value>Image URL is required</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Invalid email address</value>
+  </data>
+  <data name="InvalidPhone" xml:space="preserve">
+    <value>Invalid phone number</value>
+  </data>
+  <data name="InvalidUrl" xml:space="preserve">
+    <value>Invalid URL</value>
+  </data>
+  <data name="LastNameLength" xml:space="preserve">
+    <value>Last name is too long</value>
+  </data>
+  <data name="LastNameMaxLength" xml:space="preserve">
+    <value>Last name is too long</value>
+  </data>
+  <data name="LastNameRequired" xml:space="preserve">
+    <value>Last name is required</value>
+  </data>
+  <data name="LatitudeRange" xml:space="preserve">
+    <value>Latitude must be between -90 and 90</value>
+  </data>
+  <data name="LongitudeRange" xml:space="preserve">
+    <value>Longitude must be between -180 and 180</value>
+  </data>
+  <data name="MenuItemAnameLength" xml:space="preserve">
+    <value>Arabic menu item name must be between 2 and 100 characters</value>
+  </data>
+  <data name="MenuItemAnameMaxLength" xml:space="preserve">
+    <value>Arabic menu item name is too long</value>
+  </data>
+  <data name="MenuItemAnameRequired" xml:space="preserve">
+    <value>Arabic menu item name is required</value>
+  </data>
+  <data name="MenuItemEnameLength" xml:space="preserve">
+    <value>English menu item name must be between 2 and 100 characters</value>
+  </data>
+  <data name="MenuItemEnameMaxLength" xml:space="preserve">
+    <value>English menu item name is too long</value>
+  </data>
+  <data name="MenuItemEnameRequired" xml:space="preserve">
+    <value>English menu item name is required</value>
+  </data>
+  <data name="MenuItemRequired" xml:space="preserve">
+    <value>Menu item is required</value>
+  </data>
+  <data name="OptionAnameLength" xml:space="preserve">
+    <value>Arabic option name must be between 2 and 100 characters</value>
+  </data>
+  <data name="OptionAnameRequired" xml:space="preserve">
+    <value>Arabic option name is required</value>
+  </data>
+  <data name="OptionEnameLength" xml:space="preserve">
+    <value>English option name must be between 2 and 100 characters</value>
+  </data>
+  <data name="OptionEnameRequired" xml:space="preserve">
+    <value>English option name is required</value>
+  </data>
+  <data name="OptionNameLength" xml:space="preserve">
+    <value>Option name must be between 2 and 100 characters</value>
+  </data>
+  <data name="OptionNameRequired" xml:space="preserve">
+    <value>Option name is required</value>
+  </data>
+  <data name="OptionRequired" xml:space="preserve">
+    <value>Option is required</value>
+  </data>
+  <data name="OptionsCountRange" xml:space="preserve">
+    <value>Options count must be between 0 and 100</value>
+  </data>
+  <data name="OrderIdRequired" xml:space="preserve">
+    <value>Order is required</value>
+  </data>
+  <data name="OrderRequired" xml:space="preserve">
+    <value>Order is required</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Password must be at least 6 characters</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>Password and confirmation do not match</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Password is required</value>
+  </data>
+  <data name="PaymentMethodMaxLength" xml:space="preserve">
+    <value>Payment method is too long</value>
+  </data>
+  <data name="PaymentStatusMaxLength" xml:space="preserve">
+    <value>Payment status is too long</value>
+  </data>
+  <data name="PaymentStatusRequired" xml:space="preserve">
+    <value>Payment status is required</value>
+  </data>
+  <data name="PhoneInvalid" xml:space="preserve">
+    <value>Invalid Egyptian phone number</value>
+  </data>
+  <data name="PhoneLength" xml:space="preserve">
+    <value>Phone number is too long</value>
+  </data>
+  <data name="PhoneMaxLength" xml:space="preserve">
+    <value>Phone is too long</value>
+  </data>
+  <data name="PhoneRequired" xml:space="preserve">
+    <value>Phone number is required</value>
+  </data>
+  <data name="PreparationTimeRange" xml:space="preserve">
+    <value>Preparation time must be between 1 and 240 minutes</value>
+  </data>
+  <data name="PriceAtTimeRange" xml:space="preserve">
+    <value>Invalid price value</value>
+  </data>
+  <data name="PriceAtTimeRequired" xml:space="preserve">
+    <value>Price at time is required</value>
+  </data>
+  <data name="PriceRange" xml:space="preserve">
+    <value>Price must be between 1 and 100000</value>
+  </data>
+  <data name="PriceRequired" xml:space="preserve">
+    <value>Price is required</value>
+  </data>
+  <data name="QuantityRange" xml:space="preserve">
+    <value>Quantity must be between 1 and 100</value>
+  </data>
+  <data name="QuantityRequired" xml:space="preserve">
+    <value>Quantity is required</value>
+  </data>
+  <data name="RatingRange" xml:space="preserve">
+    <value>Rating must be between 0 and 5</value>
+  </data>
+  <data name="RatingValueRange" xml:space="preserve">
+    <value>Rating must be between 1 and 5</value>
+  </data>
+  <data name="RestaurantAnameLength" xml:space="preserve">
+    <value>Restaurant Arabic name is too long</value>
+  </data>
+  <data name="RestaurantAnameMaxLength" xml:space="preserve">
+    <value>Arabic restaurant name must not exceed 100 characters</value>
+  </data>
+  <data name="RestaurantAnameRequired" xml:space="preserve">
+    <value>Arabic restaurant name is required</value>
+  </data>
+  <data name="RestaurantEnameLength" xml:space="preserve">
+    <value>Restaurant English name is too long</value>
+  </data>
+  <data name="RestaurantEnameMaxLength" xml:space="preserve">
+    <value>English restaurant name must not exceed 100 characters</value>
+  </data>
+  <data name="RestaurantEnameRequired" xml:space="preserve">
+    <value>English restaurant name is required</value>
+  </data>
+  <data name="RestaurantIdRequired" xml:space="preserve">
+    <value>Restaurant is required</value>
+  </data>
+  <data name="RestaurantNameMaxLength" xml:space="preserve">
+    <value>Restaurant name is too long</value>
+  </data>
+  <data name="RestaurantNameRequired" xml:space="preserve">
+    <value>Restaurant name is required</value>
+  </data>
+  <data name="RestaurantRequired" xml:space="preserve">
+    <value>Restaurant is required</value>
+  </data>
+  <data name="SubTotalRange" xml:space="preserve">
+    <value>Sub total must be valid</value>
+  </data>
+  <data name="TotalPriceRange" xml:space="preserve">
+    <value>Total price must be valid</value>
+  </data>
+  <data name="UserIdRequired" xml:space="preserve">
+    <value>User is required</value>
+  </data>
+  <data name="UserNameLength" xml:space="preserve">
+    <value>Username is too long</value>
+  </data>
+  <data name="UserNameMaxLength" xml:space="preserve">
+    <value>Username is too long</value>
+  </data>
+  <data name="UserNameRequired" xml:space="preserve">
+    <value>User name is required</value>
+  </data>
+  <data name="UserRequired" xml:space="preserve">
+    <value>User is required</value>
+  </data>
+</root>

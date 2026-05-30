@@ -1,0 +1,287 @@
+﻿@using FoodDeliverySystem.Areas.admin.ViewModels
+@model RestaurantCreateVM
+
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
+<div class="container-fluid py-4">
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-11">
+
+            <!-- HEADER -->
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+
+                <div class="p-4 text-white"
+                     style="background: linear-gradient(135deg,#1f1f1f,#3d3d3d);">
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                        <div>
+                            <h2 class="fw-bold mb-1">
+                                @(Model.Id == Guid.Empty
+                                    ? UiLabels["CreateNewRestaurant"]
+                                    : UiLabels["EditRestaurant"])
+                            </h2>
+
+                            <p class="mb-0 text-light opacity-75">
+                                @UiLabels["AddRestaurantDescription"]
+                            </p>
+                        </div>
+
+                        <span class="badge bg-warning text-dark px-4 py-2 rounded-pill">
+                            @UiLabels["AdminPanel"]
+                        </span>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <form asp-controller="Restaurant"
+                  asp-action="Save"
+                  asp-area="Admin"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ImageUrl" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger rounded-3 mb-4"></div>
+
+                <div class="row g-4">
+
+                    <!-- LEFT -->
+                    <div class="col-lg-8">
+
+                        <div class="card border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+
+                                <h5 class="fw-bold mb-4">
+                                    @UiLabels["RestaurantInfo"]
+                                </h5>
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["Arabic Name"]
+                                        </label>
+                                        <input asp-for="RestaurantAname" class="form-control form-control-lg" />
+                                        <span asp-validation-for="RestaurantAname"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["English Name"]
+                                        </label>
+                                        <input asp-for="RestaurantEname" class="form-control form-control-lg" />
+                                        <span asp-validation-for="RestaurantEname"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["Latitude"]
+                                        </label>
+                                        <input asp-for="Latitude" class="form-control form-control-lg" />
+                                        <span asp-validation-for="Latitude"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["Longitude"]
+                                        </label>
+                                        <input asp-for="Longitude" class="form-control form-control-lg" />
+                                        <span asp-validation-for="Longitude"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["Phone"]
+                                        </label>
+                                        <input asp-for="Phone" class="form-control form-control-lg" />
+                                        <span asp-validation-for="Phone"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["Address"]
+                                        </label>
+                                        <input asp-for="Address" class="form-control form-control-lg" />
+                                        <span asp-validation-for="Address"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["OpenTime"]
+                                        </label>
+                                        <input asp-for="OpenTime" type="time" class="form-control form-control-lg" />
+                                        <span asp-validation-for="OpenTime"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["CloseTime"]
+                                        </label>
+                                        <input asp-for="CloseTime" type="time" class="form-control form-control-lg" />
+                                        <span asp-validation-for="CloseTime"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["Preparation Time"]
+                                        </label>
+                                        <input asp-for="PreparationTimeMinutes" class="form-control form-control-lg" />
+                                        <span asp-validation-for="PreparationTimeMinutes"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">
+                                            @Labels["Rating"]
+                                        </label>
+                                        <input asp-for="Rating" class="form-control form-control-lg" />
+                                        <span asp-validation-for="Rating"
+                                              class="text-danger small">
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="col-lg-4">
+
+                        <!-- IMAGE -->
+                        <div class="card border-0 shadow-sm rounded-4 p-4 text-center mb-4">
+
+                            <h5 class="fw-bold mb-3">
+                                @Labels["Restaurant Image"]
+                            </h5>
+
+                            <img id="imagePreview"
+                                 src="@(string.IsNullOrEmpty(Model.ImageUrl)
+                                                                         ? "https://via.placeholder.com/300x300"
+                                                                         : Model.ImageUrl)"
+                                 class="rounded-4 shadow-sm mb-3"
+                                 style="width:240px;height:240px;object-fit:cover;" />
+
+                            <input type="file"
+                                   asp-for="ImageFile"
+                                   class="form-control"
+                                   accept="image/*"
+                                   onchange="previewImage(event)" />
+                            <span asp-validation-for="ImageFile"
+                                  class="text-danger small">
+                            </span>
+
+                        </div>
+
+                        <!-- STATUS -->
+                        <div class="card border-0 shadow-sm rounded-4 p-4">
+
+                            <h5 class="fw-bold mb-3">
+                                @UiLabels["Status"]
+                            </h5>
+
+                            <div class="form-check form-switch mb-3">
+                                <input asp-for="IsOpen" class="form-check-input" type="checkbox" />
+                                <label class="form-check-label">
+                                    @Labels["Is Open"]
+                                </label>
+                                <span asp-validation-for="IsOpen"
+                                      class="text-danger small">
+                                </span>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                                <label class="form-check-label">
+                                    @Labels["Is Active"]
+                                </label>
+                                <span asp-validation-for="IsActive"
+                                      class="text-danger small">
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="col-12 d-flex justify-content-between mt-3">
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary rounded-pill px-4">
+
+                            @Actions["Cancel"]
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary rounded-pill px-5">
+
+                            @(Model.Id == Guid.Empty
+                                ? UiLabels["SaveRestaurant"]
+                                : UiLabels["UpdateRestaurant"])
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('imagePreview').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

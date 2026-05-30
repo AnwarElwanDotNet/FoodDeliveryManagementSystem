@@ -1,0 +1,94 @@
+﻿@using BL.ViewModels
+@model WelcomeEmailViewModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+</head>
+
+<body style="margin:0;padding:0;background:#eef2f7;font-family:Segoe UI,Arial;">
+
+    <div style="max-width:680px;margin:40px auto;background:#ffffff;
+        border-radius:18px;overflow:hidden;">
+
+        <!-- HEADER -->
+        <div style="background:#4f46e5;
+            padding:45px;text-align:center;color:white;">
+
+            <div style="font-size:42px;">🍔</div>
+
+            <h1 style="margin:10px 0 0;font-size:28px;letter-spacing:1px;">
+                Welcome to Food Delivery
+            </h1>
+
+            <p style="margin-top:10px;font-size:14px;opacity:0.9;">
+                Fast • Fresh • Delivered with love
+            </p>
+        </div>
+
+        <!-- BODY -->
+        <div style="padding:40px;text-align:center;color:#111827;">
+
+            <h2 style="margin-bottom:10px;font-size:22px;">
+                Hey @Model.Name 👋
+            </h2>
+
+            <p style="font-size:15px;color:#6b7280;line-height:1.6;">
+                We’re super excited to have you on board.
+                Your journey to delicious food starts now 🚀
+            </p>
+
+            <!-- FEATURES -->
+            <div style="display:flex;justify-content:space-between;margin-top:35px;gap:10px;">
+
+                <div style="flex:1;background:#f9fafb;padding:15px;border-radius:12px;">
+                    <div style="font-size:20px;">⚡</div>
+                    <p style="font-size:13px;margin:8px 0 0;color:#374151;">Fast Delivery</p>
+                </div>
+
+                <div style="flex:1;background:#f9fafb;padding:15px;border-radius:12px;">
+                    <div style="font-size:20px;">🍕</div>
+                    <p style="font-size:13px;margin:8px 0 0;color:#374151;">Top Restaurants</p>
+                </div>
+
+                <div style="flex:1;background:#f9fafb;padding:15px;border-radius:12px;">
+                    <div style="font-size:20px;">💳</div>
+                    <p style="font-size:13px;margin:8px 0 0;color:#374151;">Easy Payment</p>
+                </div>
+
+            </div>
+
+            <!-- CTA -->
+            <div style="margin:40px 0;">
+                <a href="@Model.DashboardLink"
+                   style="background:#10b981;
+                    color:white;text-decoration:none;
+                    padding:14px 30px;border-radius:12px;
+                    font-size:15px;font-weight:600;
+                    display:inline-block;">
+
+                    Start Ordering Now 🚀
+                </a>
+            </div>
+
+            <p style="font-size:12px;color:#9ca3af;">
+                If you didn’t create this account, ignore this email.
+            </p>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div style="background:#f3f4f6;padding:18px;text-align:center;
+            font-size:12px;color:#6b7280;">
+
+            © @DateTime.Now.Year Food Delivery System • Built with ❤️
+
+        </div>
+
+    </div>
+
+</body>
+</html>

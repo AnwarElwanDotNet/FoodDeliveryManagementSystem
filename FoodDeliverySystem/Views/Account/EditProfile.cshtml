@@ -1,0 +1,176 @@
+﻿@model BL.Dtos.EditProfileDto
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="edit-profile-page">
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Edit Profile</h1>
+            <p>Update your personal information</p>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section">
+        <div class="container">
+
+            <div class="form-card">
+
+                <form asp-action="EditProfile" method="post">
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="form-grid">
+
+                        <!-- First Name -->
+                        <div class="input-box">
+                            <label>First Name</label>
+                            <input asp-for="FirstName" class="input" placeholder="Enter first name" />
+                            <span asp-validation-for="FirstName" class="error"></span>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="input-box">
+                            <label>Last Name</label>
+                            <input asp-for="LastName" class="input" placeholder="Enter last name" />
+                            <span asp-validation-for="LastName" class="error"></span>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="input-box full">
+                            <label>Phone</label>
+                            <input asp-for="Phone" class="input" placeholder="Enter phone number" />
+                            <span asp-validation-for="Phone" class="error"></span>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<style>
+
+    /* ================= PAGE ================= */
+    .edit-profile-page {
+        background: #f6f7fb;
+        min-height: 100vh;
+        padding-top: 90px;
+        font-family: Arial, sans-serif;
+    }
+
+    /* ================= HERO ================= */
+    .hero-section {
+        background: linear-gradient(135deg, #ff7a00, #ff3d00);
+        color: white;
+        padding: 70px 0;
+        text-align: center;
+    }
+
+        .hero-section h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            opacity: 0.9;
+        }
+
+    /* ================= FORM CARD ================= */
+    .form-section {
+        padding: 50px 0;
+    }
+
+    .form-card {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    /* ================= GRID ================= */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .full {
+        grid-column: 1 / -1;
+    }
+
+    /* ================= INPUT ================= */
+    .input-box {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .input-box label {
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+    .input {
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        outline: none;
+        transition: 0.2s;
+    }
+
+        .input:focus {
+            border-color: #ff6b00;
+            box-shadow: 0 0 0 3px rgba(255,107,0,0.15);
+        }
+
+    /* ================= BUTTON ================= */
+    .save-btn {
+        margin-top: 25px;
+        width: 100%;
+        padding: 14px;
+        background: #ff6b00;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .save-btn:hover {
+            background: #e85c00;
+        }
+
+    /* ================= ERROR ================= */
+    .error {
+        font-size: 12px;
+        color: red;
+        margin-top: 4px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @@media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>

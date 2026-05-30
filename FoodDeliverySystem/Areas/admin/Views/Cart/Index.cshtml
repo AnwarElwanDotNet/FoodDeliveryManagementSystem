@@ -1,0 +1,132 @@
+﻿@using Domain
+@model List<CartSummaryView>
+
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+
+<div class="container-fluid mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white shadow-sm rounded">
+
+        <div>
+            <h3 class="mb-1 fw-bold">🛒 @Labels["Cart Summary"]</h3>
+            <small class="text-muted">@UiLabels["ManageCartSummary"]</small>
+        </div>
+
+        <input type="text"
+               id="searchBox"
+               class="form-control w-25 shadow-sm"
+               placeholder="@UiLabels["Search"]" />
+    </div>
+
+    <!-- TABLE -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-0">
+
+            <table id="cartTable" class="table table-hover align-middle mb-0">
+
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>@TableHeaders["User"]</th>
+                        <th>@TableHeaders["Restaurant"]</th>
+                        <th>@TableHeaders["Items"]</th>
+                        <th>@TableHeaders["Total Qty"]</th>
+                        <th>@TableHeaders["Created Date"]</th>
+                        <th>@TableHeaders["Actions"]</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var cart in Model)
+                    {
+                        <tr>
+
+                            <!-- USER -->
+                            <td>
+                                <strong>@cart.UserName</strong>
+                            </td>
+
+                            <!-- RESTAURANT -->
+                            <td>
+                                <div>
+                                    <strong>@cart.RestaurantAname</strong><br />
+                                    <small class="text-muted">@cart.RestaurantEname</small>
+                                </div>
+                            </td>
+
+                            <!-- ITEMS -->
+                            <td>
+                                <span class="badge bg-primary px-3 py-2">
+                                    @cart.ItemsCount
+                                </span>
+                            </td>
+
+                            <!-- TOTAL QTY -->
+                            <td>
+                                <span class="badge bg-info text-dark px-3 py-2">
+                                    @cart.TotalQuantity
+                                </span>
+                            </td>
+
+                            <!-- DATE -->
+                            <td>
+                                <small class="text-muted">
+                                    @cart.CreatedDate.ToString("yyyy-MM-dd HH:mm")
+                                </small>
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td class="text-center">
+
+                                <div class="btn-group">
+
+                                    <button class="btn btn-sm btn-info">
+                                        👁 @Actions["Details"]
+                                    </button>
+
+                                    <button class="btn btn-sm btn-primary">
+                                        🧾 @Actions["View"]
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    var table = $('#cartTable').DataTable({
+    pageLength: 5,
+    lengthChange: false,
+    ordering: true
+    });
+
+    $('#searchBox').on('keyup', function () {
+    table.search(this.value).draw();
+    });
+</script>
