@@ -7,7 +7,9 @@ using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using AppResources.Resources;
 using DAL.UserModels;
-
+using Ui.Services;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.AspNetCore.Mvc.Razor;
 var builder = WebApplication.CreateBuilder(args);
 
 #region MVC + Localization
@@ -16,24 +18,19 @@ builder.Services.AddLocalization();
 
 builder.Services
     .AddControllersWithViews()
-    .AddViewLocalization()
-    .AddDataAnnotationsLocalization(options =>
-    {
-        options.DataAnnotationLocalizerProvider = (type, factory) =>
-            factory.Create(typeof(Messages));
-    });
-
+    .AddApplicationPart(typeof(FoodDeliverySystem.EmailTemplates.AssemblyReference).Assembly)
+    .AddRazorRuntimeCompilation();
 #endregion
 
 #region HttpClient (IMPORTANT FIX 🔥)
 
 builder.Services.AddHttpClient("ApiClient", client =>
 {
-    client.Timeout = TimeSpan.FromSeconds(30);
+    client.Timeout = TimeSpan.FromMinutes(2); // أو 5 دقائق أثناء الـ debug
 });
 
 builder.Services.AddScoped<GenericApiClient>();
-
+builder.Services.AddHttpContextAccessor();
 #endregion
 
 #region DbContext
@@ -58,6 +55,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
 .AddEntityFrameworkStores<FoodContext>()
 .AddDefaultTokenProviders();
 
+
 #endregion
 
 #region Cookie Config
@@ -72,14 +70,14 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 
     options.Cookie.HttpOnly = true;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.None;
     options.Cookie.SameSite = SameSiteMode.Lax;
 });
 
 #endregion
 
 #region Custom Services
-
+builder.Services.AddSession();
 RegisterServciesHelper.RegisteredServices(builder);
 
 #endregion
@@ -119,7 +117,7 @@ app.UseRequestLocalization(new RequestLocalizationOptions
 #endregion
 
 app.UseRouting();
-
+app.UseSession();
 app.UseMiddleware<MvcExceptionMiddleware>();
 
 app.UseAuthentication();

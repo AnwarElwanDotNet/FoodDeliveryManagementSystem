@@ -25,8 +25,8 @@ namespace BL.Services
             IImage imageService,
             ITableRepository<TbCategory> tableRepository,
             ITableRepository<TbRestaurant> RestauranRepo,
-            ITableRepository<TbMenuItemOption> menuItemOptionRepo)
-            : base(repo, mapper)
+            ITableRepository<TbMenuItemOption> menuItemOptionRepo,IUserService userService)
+            : base(repo, mapper, userService)
         {
             _viewRepository = viewRepository;
             _imageService = imageService;

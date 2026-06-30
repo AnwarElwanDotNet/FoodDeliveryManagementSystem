@@ -9,23 +9,32 @@
 	<ItemGroup>
 		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
 		<PackageReference Include="MailKit" Version="4.16.0" />
-		<PackageReference Include="Microsoft.AspNetCore.Authentication.Cookies" Version="2.3.10" />
+
+		<!-- Auth -->
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.Cookies" Version="2.3.11" />
 		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.8" />
 		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.8" />
-		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.6" />
+
+		<!-- OpenAPI -->
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
+
+		<!-- EF Core (UNIFIED) -->
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.8" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.8">
-		  <PrivateAssets>all</PrivateAssets>
-		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.8" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.8" />
+
+		<!-- JWT -->
 		<PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.18.0" />
-		<PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.7" />
 		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.18.0" />
+
+		<!-- Swagger -->
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.7" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\AppResources\AppResources.csproj" />
 		<ProjectReference Include="..\BL\BL.csproj" />
+		<ProjectReference Include="..\FoodDeliverySystem.EmailTemplates\FoodDeliverySystem.EmailTemplates.csproj" />
 	</ItemGroup>
 
 </Project>

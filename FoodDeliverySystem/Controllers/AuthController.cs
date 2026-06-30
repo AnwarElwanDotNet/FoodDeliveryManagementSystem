@@ -2,6 +2,7 @@
 using DAL.UserModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Ui.Services;
 
 namespace FoodDeliverySystem.Controllers
 {
@@ -9,10 +10,12 @@ namespace FoodDeliverySystem.Controllers
     public class AuthController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly GenericApiClient _apiClient;
 
-        public AuthController(UserManager<ApplicationUser> userManager)
+        public AuthController(UserManager<ApplicationUser> userManager, GenericApiClient genericApiClient)
         {
             _userManager = userManager;
+            _apiClient = genericApiClient;
         }
 
         // ================= CONFIRM EMAIL =================
@@ -22,67 +25,46 @@ namespace FoodDeliverySystem.Controllers
             if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(token))
                 return BadRequest("Invalid request");
 
-            var user = await _userManager.FindByIdAsync(userId);
+            var result = await _apiClient.GetAsync<bool>(
+                $"api/auth/confirm-email?userId={Uri.EscapeDataString(userId)}&token={Uri.EscapeDataString(token)}"
+            );
 
-            if (user == null)
-                return NotFound("User not found");
-
-            bool isNewlyConfirmed = false;
-
-            if (!user.EmailConfirmed)
-            {
-                var result = await _userManager.ConfirmEmailAsync(user, token);
-
-                if (!result.Succeeded)
-                    return BadRequest("Invalid or expired token");
-
-                isNewlyConfirmed = true;
-            }
-
-            TempData["Success"] = isNewlyConfirmed
+            TempData["Success"] = result
                 ? "Email confirmed successfully"
-                : "Email already confirmed";
+                : "Invalid or expired link";
 
-            var model = new WelcomeEmailViewModel
-            {
-                Name = user.FirstName,
-                DashboardLink = Url.Action("Login", "Account", null, Request.Scheme)!
-            };
-
-            return View("~/Views/EmailTemplates/WelcomeEmail.cshtml", model);
+            return View("~/Views/EmailTemplates/WelcomeEmail.cshtml",
+                new WelcomeEmailViewModel
+                {
+                    Name = "User",
+                    DashboardLink = Url.Action("Login", "Account")!
+                });
         }
 
+        // ================= CONFIRM EMAIL CHANGE =================
         [HttpGet("ConfirmEmailChange")]
         public async Task<IActionResult> ConfirmEmailChange(string userId, string newEmail, string token)
         {
             if (string.IsNullOrWhiteSpace(userId) ||
                 string.IsNullOrWhiteSpace(newEmail) ||
                 string.IsNullOrWhiteSpace(token))
-            {
                 return BadRequest("Invalid request");
-            }
 
-            var user = await _userManager.FindByIdAsync(userId);
+            var result = await _apiClient.GetAsync<bool>(
+                $"api/auth/confirm-email-change?userId={userId}&newEmail={Uri.EscapeDataString(newEmail)}&token={Uri.EscapeDataString(token)}"
+            );
 
-            if (user == null)
-                return NotFound("User not found");
+            TempData["Success"] = result
+                ? "Email updated successfully"
+                : "Invalid or expired link";
 
-            newEmail = newEmail.Trim().ToLower();
-
-            var result = await _userManager.ChangeEmailAsync(user, newEmail, token);
-
-            if (!result.Succeeded)
-                return BadRequest("Invalid or expired token");
-
-            TempData["Success"] = "Email updated successfully. Please login again.";
-
-            var model = new WelcomeEmailViewModel
-            {
-                Name = user.FirstName,
-                DashboardLink = Url.Action("Login", "Account", null, Request.Scheme)!
-            };
-
-            return View("~/Views/EmailTemplates/WelcomeEmail.cshtml", model);
+            return View("~/Views/EmailTemplates/WelcomeEmail.cshtml",
+                new WelcomeEmailViewModel
+                {
+                    Name = "User",
+                    DashboardLink = Url.Action("Login", "Account")!
+                });
         }
+
     }
 }

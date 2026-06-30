@@ -20,8 +20,8 @@ namespace BL.Services
         public CategoryService(
             ITableRepository<TbCategory> repo,
             IMapper mapper,
-            IImage imageService)
-            : base(repo, mapper)
+            IImage imageService, IUserService userService)
+            : base(repo, mapper, userService)
         {
             _imageService = imageService;
             _repo = repo;
@@ -112,10 +112,10 @@ namespace BL.Services
                     return Guid.Empty;
                 }
                var CheckDuplicate = await _repo.GetFirstOrDefault(a =>
-            (a.CategoryAname == CategoryAname ||
-             a.CategoryEname == CategoryEname)&& a.Id != dto.Id
-            && a.CurrentState == (int)RecordStatus.Active
-);
+                    (a.CategoryAname == CategoryAname ||
+                     a.CategoryEname == CategoryEname)&& a.Id != dto.Id
+                    && a.CurrentState == (int)RecordStatus.Active
+                    );
                 if (CheckDuplicate != null)
                 {
                     return Guid.Empty;

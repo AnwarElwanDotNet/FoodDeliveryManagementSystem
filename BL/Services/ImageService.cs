@@ -4,6 +4,7 @@ using BL.Dtos;
 using DAL.Contracts;
 using Domain;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -36,8 +37,8 @@ namespace BL.Services
         public ImageService(
             ITableRepository<TbImage> repo,
             IMapper mapper,
-            string webRootPath
-        ) : base(repo, mapper)
+            string webRootPath, IUserService userService
+        ) : base(repo, mapper, userService)
         {
             _repo = repo;
             _mapper = mapper;
@@ -126,6 +127,28 @@ namespace BL.Services
             await _repo.AddAsync(image);
 
             return image.ImageUrl;
+        }
+
+
+        public async Task<List<TbImage>> GetByEntityAsync(
+         ImageType entityType,
+         Guid entityId)
+            {
+                return await _repo.GetList(i =>
+                    i.EntityType == entityType &&
+                    i.EntityId == entityId
+                );
+            }
+
+            public async Task<TbImage?> GetMainImageAsync(
+        ImageType entityType,
+        Guid entityId)
+            {
+                return await _repo.GetFirstOrDefault(i =>
+                    i.EntityType == entityType &&
+                    i.EntityId == entityId &&
+                    i.IsMain
+                );
         }
     }
 }

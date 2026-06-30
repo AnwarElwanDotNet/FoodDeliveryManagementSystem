@@ -11,7 +11,7 @@ namespace BL.Services
 {
     public class OrderItemService : BaseService<TbOrderItem, OrderItemDto>, IOrderItem
     {
-        public OrderItemService(ITableRepository<TbOrderItem> repo, IMapper mapper) : base(repo, mapper)
+        public OrderItemService(ITableRepository<TbOrderItem> repo, IMapper mapper,IUserService userService) : base(repo, mapper, userService)
         {
         }
     }

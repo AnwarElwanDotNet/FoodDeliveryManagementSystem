@@ -6,12 +6,13 @@ using DAL.DBContext;
 using DAL.Repositories;
 using DAL.UserModels;
 using Domain;
+using FoodDeliverySystem.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using WebApi.Services;
 
-namespace FoodDeliverySystem.Services
+namespace WebApi.Services
 {
     public static class RegisterServciesHelper
     {
@@ -59,8 +60,9 @@ namespace FoodDeliverySystem.Services
                 var env = sp.GetRequiredService<IWebHostEnvironment>();
                 var repo = sp.GetRequiredService<ITableRepository<TbImage>>();
                 var mapper = sp.GetRequiredService<IMapper>();
+                var UserService = sp.GetRequiredService<IUserService>();
 
-                return new ImageService(repo, mapper, env.WebRootPath);
+                return new ImageService(repo, mapper, env.WebRootPath, UserService);
             });
             #endregion
 
@@ -80,14 +82,15 @@ namespace FoodDeliverySystem.Services
             builder.Services.AddScoped<IRating, RatingService>();
             builder.Services.AddScoped<IRestaurantCategory, RestaurantCategoryService>();
             builder.Services.AddScoped<IRestaurant, RestaurantService>();
-
+            builder.Services.AddScoped<IRefreshTokens, RefreshTokenService>();
+            builder.Services.AddScoped<IRefreshTokenRetriver, RefreshTokenRetriverService>();
             #endregion
 
             #region Auth Services
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<TokenService>();
             builder.Services.AddScoped<BL.Contract.IEmailSender, EmailSender>();
-
+            builder.Services.AddHttpClient<ITranslationService, TranslationService>();
 
 
             #endregion

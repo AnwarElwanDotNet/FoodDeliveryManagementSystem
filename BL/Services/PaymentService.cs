@@ -13,7 +13,8 @@ namespace BL.Services
     {
         private readonly IViewRepository<VwPayment> _repo;
         private readonly IMapper _mapper;
-        public PaymentService(ITableRepository<TbPayment> repo, IMapper mapper, IViewRepository<VwPayment> viewRepository) : base(repo, mapper)
+        public PaymentService(ITableRepository<TbPayment> repo, IMapper mapper, IViewRepository<VwPayment> viewRepository,IUserService userService) 
+            : base(repo, mapper, userService)
         {
             _repo = viewRepository;
             _mapper = mapper;

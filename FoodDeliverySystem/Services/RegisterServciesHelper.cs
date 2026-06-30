@@ -8,6 +8,7 @@ using DAL.UserModels;
 using Domain;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Ui.Services;
 
 namespace FoodDeliverySystem.Services
 {
@@ -42,8 +43,9 @@ namespace FoodDeliverySystem.Services
                 var env = sp.GetRequiredService<IWebHostEnvironment>();
                 var repo = sp.GetRequiredService<ITableRepository<TbImage>>();
                 var mapper = sp.GetRequiredService<IMapper>();
+                var UserService = sp.GetRequiredService<IUserService>();
 
-                return new ImageService(repo, mapper, env.WebRootPath);
+                return new ImageService(repo, mapper, env.WebRootPath, UserService);
             });
             #endregion
 
@@ -65,6 +67,10 @@ namespace FoodDeliverySystem.Services
             builder.Services.AddScoped<IRestaurant, RestaurantService>();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IEmailSender, EmailSender>();
+            builder.Services.AddHttpClient<ITranslationService, TranslationService>();
+            builder.Services.AddScoped<IRefreshTokens, RefreshTokenService>();
+            builder.Services.AddScoped<IRefreshTokenRetriver, RefreshTokenRetriverService>();
+            builder.Services.AddScoped<CurrentUserService>();
             #endregion
         }
     }

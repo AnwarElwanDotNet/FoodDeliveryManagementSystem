@@ -2,46 +2,123 @@ using FoodDeliverySystem.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using WebApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-#region Services (ONLY ONCE - CLEAN DI)
-RegisterServciesHelper.RegisteredServices(builder);
+#region Core Services
+
+builder.Services.AddHttpContextAccessor();
+
+// MVC + Razor (لو عندك Services محتاجة ده)
+builder.Services.AddControllersWithViews();
+builder.Services.AddRazorPages();
+
 #endregion
 
-#region Controllers + Swagger
-builder.Services.AddControllers();
+#region Custom Services
+
+RegisterServciesHelper.RegisteredServices(builder);
+
+#endregion
+
+#region Swagger
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
 #endregion
 
-#region JWT Authentication
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-.AddJwtBearer(options =>
+#region CORS (IMPORTANT)
+
+builder.Services.AddCors(options =>
 {
-    options.TokenValidationParameters = new TokenValidationParameters
+    options.AddPolicy("AllowFrontend", policy =>
     {
-        ValidateIssuer = true,
-        ValidateAudience = true,
-        ValidateLifetime = true,
-        ValidateIssuerSigningKey = true,
-
-        ValidIssuer = builder.Configuration["Jwt:Issuer"],
-        ValidAudience = builder.Configuration["Jwt:Audience"],
-        IssuerSigningKey = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)
-        ),
-
-        ClockSkew = TimeSpan.Zero
-    };
+        policy
+            .WithOrigins("https://localhost:7162")
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
 });
+
 #endregion
+
+#region JWT AUTH (COOKIE COMPATIBLE MODE)
+
+var jwtKey = builder.Configuration["Jwt:Key"];
+var jwtIssuer = builder.Configuration["Jwt:Issuer"];
+var jwtAudience = builder.Configuration["Jwt:Audience"];
+
+builder.Services
+    .AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    })
+    .AddJwtBearer(options =>
+    {
+        options.RequireHttpsMetadata = true;
+        options.SaveToken = true;
+
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+
+            ValidIssuer = jwtIssuer,
+            ValidAudience = jwtAudience,
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(jwtKey!)
+            ),
+
+            ClockSkew = TimeSpan.Zero
+        };
+
+        // 🔥 مهم جدًا: يسمح للـ API يقرأ التوكن من Cookie بدل Authorization Header
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var token = context.Request.Cookies["AccessToken"];
+
+                if (!string.IsNullOrEmpty(token))
+                {
+                    context.Token = token;
+                }
+
+                return Task.CompletedTask;
+            },
+
+            OnAuthenticationFailed = context =>
+            {
+                Console.WriteLine("❌ JWT Auth Failed: " + context.Exception.Message);
+                return Task.CompletedTask;
+            },
+
+            OnTokenValidated = context =>
+            {
+                Console.WriteLine("✅ JWT Token Validated");
+                return Task.CompletedTask;
+            }
+        };
+    });
+
+#endregion
+
+#region Authorization
 
 builder.Services.AddAuthorization();
 
+#endregion
+
 var app = builder.Build();
 
-#region Pipeline
+#region PIPELINE
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -52,10 +129,13 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseCors("AllowFrontend");
+
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
 #endregion
 
 app.Run();

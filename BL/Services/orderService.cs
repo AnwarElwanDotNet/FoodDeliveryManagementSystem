@@ -16,8 +16,8 @@ namespace BL.Services
         public OrderService(
             ITableRepository<TbOrder> repo,
             IMapper mapper,
-            IViewRepository<VwOrder> viewRepository)
-            : base(repo, mapper)
+            IViewRepository<VwOrder> viewRepository,IUserService userService)
+            : base(repo, mapper, userService)
         {
             _viewRepository = viewRepository;
             _repo = repo;

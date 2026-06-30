@@ -11,7 +11,7 @@ namespace BL.Services
 {
     public class RestaurantCategoryService : BaseService<TbRestaurantCategory, RestaurantCategoryDto>, IRestaurantCategory
     {
-        public RestaurantCategoryService(ITableRepository<TbRestaurantCategory> repo, IMapper mapper) : base(repo, mapper)
+        public RestaurantCategoryService(ITableRepository<TbRestaurantCategory> repo, IMapper mapper, IUserService userService) : base(repo, mapper, userService)
         {
         }
     }

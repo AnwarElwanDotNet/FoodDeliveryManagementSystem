@@ -1,301 +1,88 @@
 ﻿using BL.Contract;
 using BL.Dtos;
-using BL.ViewModels;
 using DAL.UserModels;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Abstractions;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.AspNetCore.Mvc.Razor;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.AspNetCore.Mvc.ViewEngines;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
-using Microsoft.AspNetCore.Routing;
-using System.Net.Mail;
 using System.Security.Claims;
-using System.Text.RegularExpressions;
 
-namespace FoodDeliverySystem.Services
+namespace Ui.Services
 {
     public class UserService : IUserService
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly IHttpContextAccessor _httpContextAccessor;
-        private readonly IEmailSender _emailSender;
-
-        private readonly IRazorViewEngine _viewEngine;
-        private readonly ITempDataProvider _tempDataProvider;
-        private readonly IServiceProvider _serviceProvider;
 
         public UserService(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            IEmailSender emailSender,
-            IHttpContextAccessor accessor,
-            IRazorViewEngine viewEngine,
-            ITempDataProvider tempDataProvider,
-            IServiceProvider serviceProvider)
+            IHttpContextAccessor accessor)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _httpContextAccessor = accessor;
-            _emailSender = emailSender;
-
-            _viewEngine = viewEngine;
-            _tempDataProvider = tempDataProvider;
-            _serviceProvider = serviceProvider;
         }
 
-        // ================= RENDER VIEW TO HTML =================
-        public async Task<string> RenderViewAsync(string viewPath, object model)
-        {
-            var httpContext = _httpContextAccessor.HttpContext ?? new DefaultHttpContext
-            {
-                RequestServices = _serviceProvider
-            };
-
-            var actionContext = new ActionContext(
-                httpContext,
-                new RouteData(),
-                new ActionDescriptor()
-            );
-
-            await using var sw = new StringWriter();
-
-            // =========================
-            // Normalize path to full MVC view path
-            // =========================
-            var fullPath = viewPath.StartsWith("~/") || viewPath.StartsWith("/")
-                ? viewPath
-                : $"~/Views/{viewPath}.cshtml";
-
-            var viewResult = _viewEngine.GetView(
-                executingFilePath: null,
-                fullPath,
-                isMainPage: true
-            );
-
-            if (!viewResult.Success || viewResult.View == null)
-                throw new Exception($"View not found: {viewPath}");
-
-            var viewData = new ViewDataDictionary(
-                new EmptyModelMetadataProvider(),
-                new ModelStateDictionary()
-            )
-            {
-                Model = model
-            };
-
-            var tempData = new TempDataDictionary(
-                actionContext.HttpContext,
-                _tempDataProvider
-            );
-
-            var viewContext = new ViewContext(
-                actionContext,
-                viewResult.View,
-                viewData,
-                tempData,
-                sw,
-                new HtmlHelperOptions()
-            );
-
-            await viewResult.View.RenderAsync(viewContext);
-
-            return sw.ToString();
-        }
         public async Task<UserResultDto> RegisterAsync(UserDto registerDto)
         {
-            if (registerDto == null)
-                throw new ArgumentNullException(nameof(registerDto));
-
-            var errors = new List<string>();
-
-            // ================= NORMALIZE =================
-            registerDto.Email = registerDto.Email?.Trim().ToLower();
-            registerDto.Phone = registerDto.Phone?.Trim().Replace(" ", "").Replace("-", "");
-
-            // ================= VALIDATION =================
-            if (string.IsNullOrWhiteSpace(registerDto.Email))
-                errors.Add("Email is required");
-
-            if (string.IsNullOrWhiteSpace(registerDto.Password))
-                errors.Add("Password is required");
-
-            if (string.IsNullOrWhiteSpace(registerDto.Phone))
-                errors.Add("Phone is required");
-
-            if (string.IsNullOrWhiteSpace(registerDto.FirstName))
-                errors.Add("First name is required");
-
-            if (string.IsNullOrWhiteSpace(registerDto.LastName))
-                errors.Add("Last name is required");
-
-            if (errors.Any())
-                return new UserResultDto { Success = false, Errors = errors };
-
-            // ================= PASSWORD =================
-            if (registerDto.Password.Length < 8 ||
-                !Regex.IsMatch(registerDto.Password, @"[A-Z]") ||
-                !Regex.IsMatch(registerDto.Password, @"[a-z]") ||
-                !Regex.IsMatch(registerDto.Password, @"[0-9]") ||
-                !Regex.IsMatch(registerDto.Password, @"[^a-zA-Z0-9]"))
-            {
-                return new UserResultDto
-                {
-                    Success = false,
-                    Errors = new[] { "Weak password" }
-                };
-            }
-
             if (registerDto.Password != registerDto.ConfirmPassword)
             {
-                return new UserResultDto
-                {
-                    Success = false,
-                    Errors = new[] { "Password mismatch" }
-                };
+                return new UserResultDto { Success = false, Errors = new[] { "Passwords do not match." } };
             }
 
-            // ================= EMAIL VALIDATION =================
-            try
-            {
-                _ = new MailAddress(registerDto.Email);
-            }
-            catch
-            {
-                return new UserResultDto
-                {
-                    Success = false,
-                    Errors = new[] { "Invalid email" }
-                };
-            }
-
-            // ================= EXISTS CHECK =================
-            var existingUser = await _userManager.FindByEmailAsync(registerDto.Email);
-            if (existingUser != null)
-            {
-                return new UserResultDto
-                {
-                    Success = false,
-                    Errors = new[] { "Email already exists" }
-                };
-            }
-
-            // ================= CREATE USER =================
             var user = new ApplicationUser
             {
                 UserName = registerDto.Email,
                 Email = registerDto.Email,
                 FirstName = registerDto.FirstName,
                 LastName = registerDto.LastName,
-                Phone = registerDto.Phone,
-                EmailConfirmed = false
+                Phone = registerDto.Phone
             };
+            var result = await _userManager.CreateAsync(user, registerDto.Password);
 
-            var createResult = await _userManager.CreateAsync(user, registerDto.Password);
+            var roleName = (string.IsNullOrEmpty(registerDto.Role)) ? "User" : registerDto.Role;
 
-            if (!createResult.Succeeded)
+            var roleResult = await _userManager.AddToRoleAsync(user, roleName);
+
+            if (!roleResult.Succeeded)
             {
                 return new UserResultDto
                 {
                     Success = false,
-                    Errors = createResult.Errors.Select(x => x.Description)
-                };
-            }
-
-            // ================= ROLE =================
-            if (!await _userManager.IsInRoleAsync(user, "User"))
-                await _userManager.AddToRoleAsync(user, "User");
-
-            // ================= BASE URL =================
-            var request = _httpContextAccessor.HttpContext?.Request;
-            var baseUrl = request != null ? $"{request.Scheme}://{request.Host}" : string.Empty;
-
-            // ================= EMAIL CONFIRM =================
-            var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-
-            var confirmUrl =
-                $"{baseUrl}/Auth/ConfirmEmail?userId={user.Id}&token={Uri.EscapeDataString(token)}";
-
-            var confirmHtml = await RenderViewAsync(
-                "EmailTemplates/ConfirmEmail",
-                new ConfirmEmailViewModel
-                {
-                    Name = user.FirstName,
-                    Link = confirmUrl
-                }
-            );
-
-            try
-            {
-                await _emailSender.SendEmailAsync(
-                    user.Email!,
-                    "Confirm Your Email",
-                    confirmHtml
-                );
-            }
-            catch (Exception ex)
-            {
-                return new UserResultDto
-                {
-                    Success = false,
-                    Errors = new[] { "Email failed: " + ex.Message }
+                    Errors = roleResult.Errors?.Select(e => e.Description)
                 };
             }
 
             return new UserResultDto
             {
-                Success = true,
-                Message = "Check your email to confirm account"
+                Success = result.Succeeded,
+                Errors = result.Errors?.Select(e => e.Description)
             };
         }
+
         public async Task<UserResultDto> LoginAsync(LoginDto loginDto)
         {
-            if (string.IsNullOrWhiteSpace(loginDto.Email) ||
-                string.IsNullOrWhiteSpace(loginDto.Password))
+            var result = await _signInManager.PasswordSignInAsync(loginDto.Email, loginDto.Password, true, false);
+
+            if (!result.Succeeded)
             {
                 return new UserResultDto
                 {
                     Success = false,
-                    Errors = new[] { "Email and password are required" }
+                    Errors = new[] { "Invalid login attempt." }
                 };
             }
 
-            var user = await _userManager.FindByEmailAsync(loginDto.Email);
-
-            if (user == null)
-                return new UserResultDto { Success = false };
-
-            if (!user.EmailConfirmed)
-            {
-                return new UserResultDto
-                {
-                    Success = false,
-                    Errors = new[] { "Email not confirmed" }
-                };
-            }
-
-            var result = await _signInManager.PasswordSignInAsync(
-                loginDto.Email,
-                loginDto.Password,
-                true,
-                false);
-
-            return result.Succeeded
-                ? new UserResultDto { Success = true }
-                : new UserResultDto { Success = false };
+            // Generate token (if needed) or return success
+            return new UserResultDto { Success = true, Token = "DummyTokenForNow" };
         }
+
         public async Task LogoutAsync()
-            => await _signInManager.SignOutAsync();
-
-        // ================= GET USER =================
-        public async Task<UserDto?> GetUserByIdAsync(string userId)
         {
-            if (string.IsNullOrWhiteSpace(userId))
-                return null;
+            await _signInManager.SignOutAsync();
+        }
 
+        public async Task<UserDto> GetUserByIdAsync(string userId)
+        {
             var user = await _userManager.FindByIdAsync(userId);
             if (user == null) return null;
 
@@ -304,18 +91,16 @@ namespace FoodDeliverySystem.Services
             return new UserDto
             {
                 Id = user.Id,
-                Email = user.Email ?? string.Empty,
-                FirstName = user.FirstName ?? string.Empty,
-                LastName = user.LastName ?? string.Empty,
-                Phone = user.Phone ?? string.Empty,
+                Email = user.Email,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Phone = user.Phone,
                 Role = roles.FirstOrDefault()
             };
         }
-        public async Task<UserDto?> GetUserByEmailAsync(string email)
-        {
-            if (string.IsNullOrWhiteSpace(email))
-                return null;
 
+        public async Task<UserDto> GetUserByEmailAsync(string email)
+        {
             var user = await _userManager.FindByEmailAsync(email);
             if (user == null) return null;
 
@@ -324,16 +109,17 @@ namespace FoodDeliverySystem.Services
             return new UserDto
             {
                 Id = user.Id,
-                Email = user.Email ?? string.Empty,
-                FirstName = user.FirstName ?? string.Empty,
-                LastName = user.LastName ?? string.Empty,
-                Phone = user.Phone ?? string.Empty,
+                Email = user.Email,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Phone = user.Phone,
                 Role = roles.FirstOrDefault()
             };
         }
+
         public async Task<IEnumerable<UserDto>> GetAllUsersAsync()
         {
-            var users = _userManager.Users.ToList();
+            var users = _userManager.Users;
 
             var result = new List<UserDto>();
 
@@ -344,156 +130,17 @@ namespace FoodDeliverySystem.Services
                 result.Add(new UserDto
                 {
                     Id = u.Id,
-                    Email = u.Email ?? string.Empty,
-                    FirstName = u.FirstName ?? string.Empty,
-                    LastName = u.LastName ?? string.Empty,
-                    Phone = u.Phone ?? string.Empty,
+                    Email = u.Email,
+                    FirstName = u.FirstName,
+                    LastName = u.LastName,
+                    Phone = u.Phone,
                     Role = roles.FirstOrDefault()
                 });
             }
 
             return result;
         }
-        public async Task<bool> UpdateUserProfileAsync(EditProfileDto model)
-        {
-            if (model == null || model.Id == Guid.Empty)
-                return false;
 
-            var user = await _userManager.FindByIdAsync(model.Id.ToString());
-
-            if (user == null)
-                return false;
-
-            // ================= BASIC INFO ONLY =================
-            user.FirstName = model.FirstName.Trim();
-            user.LastName = model.LastName.Trim();
-            user.Phone = model.Phone.Trim();
-
-            // ❌ EMAIL REMOVED COMPLETELY
-            // ❌ NO USERNAME CHANGE
-            // ❌ NO NORMALIZATION UPDATE
-
-            // ================= SAVE =================
-            var result = await _userManager.UpdateAsync(user);
-
-            return result.Succeeded;
-        }
-
-        public async Task<bool> ChangeEmailAsync(ChangeEmailDto model)
-        {
-            if (model == null || model.Id == Guid.Empty)
-                return false;
-
-            var user = await _userManager.FindByIdAsync(model.Id.ToString());
-            if (user == null)
-                return false;
-
-            var newEmail = model.NewEmail?.Trim().ToLower();
-            if (string.IsNullOrWhiteSpace(newEmail))
-                return false;
-
-            // نفس الإيميل
-            if (user.Email?.ToLower() == newEmail)
-                return false;
-
-            // مستخدم موجود بالفعل
-            var existingUser = await _userManager.FindByEmailAsync(newEmail);
-            if (existingUser != null)
-                return false;
-
-            var token = await _userManager.GenerateChangeEmailTokenAsync(user, newEmail);
-
-            var request = _httpContextAccessor.HttpContext?.Request;
-
-            var baseUrl = request != null
-                ? $"{request.Scheme}://{request.Host}"
-                : string.Empty;
-
-            if (string.IsNullOrEmpty(baseUrl))
-                return false;
-
-            var confirmUrl =
-                $"{baseUrl}/Auth/ConfirmEmailChange?userId={user.Id}&newEmail={Uri.EscapeDataString(newEmail)}&token={Uri.EscapeDataString(token)}";
-
-            var html = await RenderViewAsync(
-                "EmailTemplates/ConfirmEmail",
-                new ConfirmEmailViewModel
-                {
-                    Name = user.FirstName,
-                    Link = confirmUrl
-                }
-            );
-
-            await _emailSender.SendEmailAsync(
-                newEmail,
-                "Confirm your new email",
-                html
-            );
-
-            // 🔥 IMPORTANT FIX (ده الحل الحقيقي)
-            user.Email = newEmail;
-            user.NormalizedEmail = newEmail.ToUpper();
-            user.UserName = newEmail;                // 👈 أهم سطر
-            user.NormalizedUserName = newEmail.ToUpper();
-
-            await _userManager.UpdateAsync(user);
-
-            return true;
-        }
-        public async Task<bool> ChangePasswordAsync(ChangePasswordDto model)
-        {
-            if (model == null || model.Id == Guid.Empty)
-                return false;
-
-            var user = await _userManager.FindByIdAsync(model.Id.ToString());
-            if (user == null)
-                return false;
-
-            if (string.IsNullOrWhiteSpace(model.CurrentPassword) ||
-                string.IsNullOrWhiteSpace(model.NewPassword) ||
-                string.IsNullOrWhiteSpace(model.ConfirmNewPassword))
-                return false;
-
-            var currentPassword = model.CurrentPassword.Trim();
-            var newPassword = model.NewPassword.Trim();
-            var confirmPassword = model.ConfirmNewPassword.Trim();
-
-            if (newPassword != confirmPassword)
-                return false;
-
-            // 🔐 1. Verify current password using Identity ONLY (secure & recommended)
-            var isCurrentPasswordValid = await _userManager.CheckPasswordAsync(user, currentPassword);
-
-            if (!isCurrentPasswordValid)
-            {
-                // ❗ optional: increment failed access count (security hardening)
-                await _userManager.AccessFailedAsync(user);
-
-                return false;
-            }
-
-            // 🔐 2. Prevent weak redundancy: same password reuse
-            if (await _userManager.CheckPasswordAsync(user, newPassword))
-                return false;
-
-            // 🔐 3. Change password using Identity flow (secure hash + security stamp update)
-            var result = await _userManager.ChangePasswordAsync(
-                user,
-                currentPassword,
-                newPassword
-            );
-
-            if (!result.Succeeded)
-            {
-                // optional: you can log errors here via ILogger (not Debug)
-                return false;
-            }
-
-            // 🔐 4. Reset lockout / security state (best practice)
-            await _userManager.ResetAccessFailedCountAsync(user);
-
-            return true;
-        }
         public Guid GetLoggedInUser()
         {
             var userId = _httpContextAccessor.HttpContext?.User?
@@ -502,129 +149,66 @@ namespace FoodDeliverySystem.Services
             return Guid.TryParse(userId, out var id) ? id : Guid.Empty;
         }
 
+        public async Task<bool> UpdateUserProfileAsync(EditProfileDto model)
+        {
+            var user = await _userManager.FindByIdAsync(model.Id.ToString());
+            if (user == null) return false;
+
+            user.FirstName = model.FirstName;
+            user.LastName = model.LastName;
+            user.Phone = model.Phone;
+
+            var result = await _userManager.UpdateAsync(user);
+            return result.Succeeded;
+        }
+
+        public async Task<bool> ChangeEmailAsync(ChangeEmailDto model)
+        {
+            var user = await _userManager.FindByIdAsync(model.Id.ToString());
+            if (user == null) return false;
+
+            var token = await _userManager.GenerateChangeEmailTokenAsync(user, model.NewEmail);
+
+            var result = await _userManager.ChangeEmailAsync(user, model.NewEmail, token);
+
+            return result.Succeeded;
+        }
+
+        public async Task<bool> ChangePasswordAsync(ChangePasswordDto model)
+        {
+            var user = await _userManager.FindByIdAsync(model.Id.ToString());
+            if (user == null) return false;
+
+            var result = await _userManager.ChangePasswordAsync(
+                user,
+                model.CurrentPassword,
+                model.NewPassword);
+
+            return result.Succeeded;
+        }
+
         public async Task<bool> ForgotPasswordAsync(string email)
         {
-            if (string.IsNullOrWhiteSpace(email))
-                return true;
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user == null) return true;
 
-            email = email.Trim().ToLower();
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
 
-            ApplicationUser? user;
-
-            try
-            {
-                user = await _userManager.FindByEmailAsync(email);
-            }
-            catch
-            {
-                return true;
-            }
-
-            if (user == null)
-                return true;
-
-            string token;
-
-            try
-            {
-                token = await _userManager.GeneratePasswordResetTokenAsync(user);
-            }
-            catch
-            {
-                return true;
-            }
-
-            var request = _httpContextAccessor.HttpContext?.Request;
-
-            var baseUrl = request != null
-                ? $"{request.Scheme}://{request.Host}"
-                : string.Empty;
-
-            if (string.IsNullOrWhiteSpace(baseUrl))
-                return true;
-
-            // ================= RESET LINK =================
-            var resetUrl =
-                $"{baseUrl}/Account/ResetPassword" +
-                $"?email={Uri.EscapeDataString(user.Email!)}" +
-                $"&token={Uri.EscapeDataString(token)}";
-
-            string html;
-
-            try
-            {
-                // ✅ الإيميل كله من الـ Template (النظيف)
-                html = await RenderViewAsync(
-                    "EmailTemplates/WelcomeResetPassword",
-                    new ResetPasswordViewModel
-                    {
-                        Name = user.FirstName ?? "User",
-                        Link = resetUrl
-                    }
-                );
-            }
-            catch
-            {
-                // ❌ fallback آمن جدًا (بدون HTML UI)
-                html = $"Reset Password Link: {resetUrl}";
-            }
-
-            try
-            {
-                await _emailSender.SendEmailAsync(
-                    user.Email!,
-                    "Reset Your Password - FoodWaGon",
-                    html
-                );
-            }
-            catch
-            {
-                return true;
-            }
-
+            // UI layer only → just simulate success
             return true;
         }
+
         public async Task<bool> ResetPasswordAsync(ResetPasswordDto model)
         {
-            if (model == null)
-                return false;
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user == null) return false;
 
-            var email = model.Email?.Trim().ToLower();
-            var token = model.Token?.Trim();
-            var newPassword = model.NewPassword?.Trim();
-            var confirmPassword = model.ConfirmNewPassword?.Trim();
+            var result = await _userManager.ResetPasswordAsync(
+                user,
+                model.Token,
+                model.NewPassword);
 
-            if (string.IsNullOrWhiteSpace(email) ||
-                string.IsNullOrWhiteSpace(token) ||
-                string.IsNullOrWhiteSpace(newPassword) ||
-                string.IsNullOrWhiteSpace(confirmPassword))
-                return false;
-
-            if (newPassword != confirmPassword)
-                return false;
-
-            // 🔐 Find user
-            var user = await _userManager.FindByEmailAsync(email);
-            if (user == null)
-                return false;
-
-            // 🔥 Security: check if password is same as old one
-            if (await _userManager.CheckPasswordAsync(user, newPassword))
-                return false;
-
-            // 🔐 Reset password using Identity token system
-            var result = await _userManager.ResetPasswordAsync(user, token, newPassword);
-
-            if (!result.Succeeded)
-            {
-                // optional: log errors
-                return false;
-            }
-
-            // 🔐 Extra security cleanup
-            await _userManager.ResetAccessFailedCountAsync(user);
-
-            return true;
+            return result.Succeeded;
         }
     }
 }

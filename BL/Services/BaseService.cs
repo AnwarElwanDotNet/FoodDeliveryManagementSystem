@@ -13,11 +13,14 @@ namespace BL.Services
     {
         private readonly ITableRepository<T> _repo;
         private readonly IMapper _mapper;
+        private readonly IUserService _userService;
 
-        public BaseService(ITableRepository<T> repo, IMapper mapper)
+
+        public BaseService(ITableRepository<T> repo, IMapper mapper, IUserService userService)
         {
             _repo = repo;
             _mapper = mapper;
+            _userService = userService;
         }
 
         // ================= ADD =================
@@ -76,6 +79,8 @@ namespace BL.Services
 
             return _mapper.Map<T, DTO>(dbObject);
         }
+
+
 
         // ================= UPDATE =================
         public async Task UpdateAsync(DTO dto)

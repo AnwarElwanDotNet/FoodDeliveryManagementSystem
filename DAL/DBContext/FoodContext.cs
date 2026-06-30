@@ -31,6 +31,8 @@ namespace DAL.DBContext
         public DbSet<TbRestaurantCategory> TbRestaurantCategory { get; set; }
         public DbSet<TbRating> TbRating { get; set; }
         public DbSet<TbImage> TbImage { get; set; }
+        public virtual DbSet<TbRefreshTokens> TbRefreshTokens { get; set; }
+
 
         // ================= VIEWS =================
         public DbSet<CartSummaryView> CartSummaryView { get; set; }
@@ -42,6 +44,86 @@ namespace DAL.DBContext
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+
+            // =====================================================
+            // 🛒 CART ITEM
+            // =====================================================
+            builder.Entity<TbCartItem>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.HasOne(x => x.TbCart)
+                    .WithMany(x => x.TbCartItem)
+                    .HasForeignKey(x => x.CartId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(x => x.TbMenuItem)
+                    .WithMany(x => x.TbCartItem)
+                    .HasForeignKey(x => x.MenuItemId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasIndex(x => x.CartId);
+            });
+
+            // =====================================================
+            // 🛒 CART ITEM OPTION
+            // =====================================================
+            builder.Entity<TbCartItemOption>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.HasOne(x => x.TbCartItem)
+                    .WithMany(x => x.TbCartItemOption)
+                    .HasForeignKey(x => x.CartItemId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(x => x.TbOption)
+                    .WithMany(x => x.TbCartItemOption)
+                    .HasForeignKey(x => x.OptionId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasIndex(x => x.CartItemId);
+            });
+
+
+
+
+
+            builder.Entity<TbRestaurantCategory>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.HasOne(x => x.TbRestaurant)
+                    .WithMany(r => r.TbRestaurantCategory)
+                    .HasForeignKey(x => x.RestaurantId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(x => x.TbCategory)
+                    .WithMany(c => c.TbRestaurantCategory)
+                    .HasForeignKey(x => x.CategoryId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasIndex(x => x.RestaurantId);
+                entity.HasIndex(x => x.CategoryId);
+            });
+
+            builder.Entity<TbMenuItemOption>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.ExtraPrice).HasPrecision(18, 2);
+
+                entity.HasOne(x => x.TbMenuItem)
+                    .WithMany(m => m.TbMenuItemOption)
+                    .HasForeignKey(x => x.MenuItemId);
+
+                entity.HasOne(x => x.TbOption)
+                    .WithMany(o => o.TbMenuItemOption)
+                    .HasForeignKey(x => x.OptionId);
+
+                entity.HasIndex(x => x.MenuItemId);
+                entity.HasIndex(x => x.OptionId);
+            });
 
             builder.Entity<TbOrderItem>(entity =>
             {
@@ -231,6 +313,26 @@ namespace DAL.DBContext
             builder.Entity<TbImage>(entity =>
             {
                 entity.HasIndex(x => new { x.EntityType, x.EntityId });
+            });
+
+
+            builder.Entity<TbRefreshTokens>(entity =>
+            {
+                // Set Id as Guid and configure it as the primary key
+                entity.HasKey(e => e.Id);
+
+                // Set default value for Id as Guid
+                entity.Property(e => e.Id).HasDefaultValueSql("NEWID()");
+
+                // Configure CurrentState as an integer (e.g., 0 = Active, 1 = Revoked)
+                entity.Property(e => e.CurrentState)
+                    .HasDefaultValue(1) // Set default value to 0 (active)
+                    .IsRequired();
+
+                // Configure CreatedBy, CreatedDate, UpdatedBy, and UpdatedDate
+                entity.Property(e => e.CreatedBy).IsRequired();
+                entity.Property(e => e.CreatedDate).IsRequired().HasDefaultValueSql("GETDATE()");
+                entity.Property(e => e.UpdatedDate).HasDefaultValueSql("GETDATE()");
             });
 
             // =====================================================

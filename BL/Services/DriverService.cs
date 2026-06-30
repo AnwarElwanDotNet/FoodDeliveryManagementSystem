@@ -20,8 +20,8 @@ namespace BL.Services
         public DriverService(
             ITableRepository<TbDriver> repo,
             IMapper mapper,
-            IImage image
-        ) : base(repo, mapper)
+            IImage image, IUserService userService
+        ) : base(repo, mapper, userService)
         {
             _imageService = image;
             _repo = repo;

@@ -11,7 +11,7 @@ namespace BL.Services
 {
     public class MenuItemOptionService : BaseService<TbMenuItemOption, MenuItemOptionDto>, IMenuItemOption
     {
-        public MenuItemOptionService(ITableRepository<TbMenuItemOption> repo, IMapper mapper) : base(repo, mapper)
+        public MenuItemOptionService(ITableRepository<TbMenuItemOption> repo, IMapper mapper,IUserService userService) : base(repo, mapper, userService)
         {
         }
     }

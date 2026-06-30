@@ -12,8 +12,8 @@ namespace BL.Services
 
         public OptionService(
             ITableRepository<TbOption> repo,
-            IMapper mapper)
-            : base(repo, mapper)
+            IMapper mapper,IUserService userService)
+            : base(repo, mapper, userService)
         {
             _optionRepo = repo;
         }

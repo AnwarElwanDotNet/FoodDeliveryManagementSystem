@@ -11,7 +11,7 @@ namespace BL.Services
 {
     public class CartItemService : BaseService<TbCartItem, CartItemDto>, ICartItem
     {
-        public CartItemService(ITableRepository<TbCartItem> repo, IMapper mapper) : base(repo, mapper)
+        public CartItemService(ITableRepository<TbCartItem> repo, IMapper mapper,IUserService userService) : base(repo, mapper, userService)
         {
         }
     }

@@ -18,6 +18,7 @@ namespace FoodDeliverySystem.Middlewares
         }
 
         public async Task InvokeAsync(HttpContext context)
+        
         {
             try
             {
@@ -43,6 +44,7 @@ namespace FoodDeliverySystem.Middlewares
         private string GetSafeMessage(Exception ex)
         {
 #if DEBUG
+
             return ex.Message;
 #else
             return "Something went wrong. Please try again later.";

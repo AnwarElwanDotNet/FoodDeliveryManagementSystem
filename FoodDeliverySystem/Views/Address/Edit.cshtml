@@ -1,0 +1,217 @@
+﻿@model BL.Dtos.AddressDto
+
+@{
+    ViewData["Title"] = "Edit Address";
+    Layout = null;
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at top, #ff7a45, #ffb199 30%, #f8f9fa 70%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .glass-card {
+        width: 900px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(18px);
+        border-radius: 25px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.3);
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .header {
+        padding: 25px;
+        background: linear-gradient(135deg, #ff6b35, #ff3d00);
+        color: white;
+        font-size: 22px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .header i {
+            font-size: 20px;
+        }
+
+    .body {
+        padding: 30px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #222;
+    }
+
+    input, textarea {
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(0,0,0,0.1);
+        outline: none;
+        transition: 0.3s;
+        background: rgba(255,255,255,0.8);
+    }
+
+        input:focus, textarea:focus {
+            border-color: #ff6b35;
+            box-shadow: 0 0 10px rgba(255,107,53,0.3);
+        }
+
+    textarea {
+        min-height: 120px;
+        resize: none;
+    }
+
+    .full {
+        grid-column: span 2;
+    }
+
+    .hint {
+        font-size: 12px;
+        color: #555;
+        margin-top: 5px;
+    }
+
+    .actions {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #ff6b35, #ff3d00);
+        color: white;
+        box-shadow: 0 10px 20px rgba(255, 61, 0, 0.3);
+    }
+
+        .btn-save:hover {
+            transform: scale(1.05);
+        }
+
+    .btn-cancel {
+        background: transparent;
+        border: 1px solid white;
+        color: white;
+        text-decoration: none;
+        padding: 12px 20px;
+        border-radius: 12px;
+    }
+
+    .top-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+<div class="glass-card">
+
+    <div class="header">
+        <div>
+            <i class="fas fa-location-dot me-2"></i>
+            Edit Delivery Address
+        </div>
+
+        <div class="top-icon">
+            <i class="fas fa-map"></i>
+        </div>
+    </div>
+
+    <form asp-controller="Address" asp-action="Save" method="post">
+
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="UserId" />
+
+        <div class="body">
+
+            <div class="grid">
+
+                <!-- Arabic Address -->
+                <div class="field full">
+                    <label>Full Address (Arabic)</label>
+                    <textarea asp-for="FullAaddress"
+                              placeholder="Enter your full address in Arabic"></textarea>
+                    <span class="text-danger" asp-validation-for="FullAaddress"></span>
+                    <div class="hint">This will be automatically translated to English</div>
+                </div>
+
+                <!-- Latitude -->
+                <div class="field">
+                    <label>Latitude</label>
+                    <input asp-for="Latitude" type="number" step="any" />
+                </div>
+
+                <!-- Longitude -->
+                <div class="field">
+                    <label>Longitude</label>
+                    <input asp-for="Longitude" type="number" step="any" />
+                </div>
+
+            </div>
+
+            <div class="actions">
+
+                <a asp-action="Index" class="btn-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-save">
+                    <i class="fas fa-save me-1"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>

@@ -19,6 +19,7 @@ namespace Domain
 
         public Guid CategoryId { get; set; }
         public Guid RestaurantId { get; set; }
+        public string? Description { get; set; }
         public virtual ICollection<TbCartItem>? TbCartItem { get; set; } 
         public virtual TbCategory? TbCategory { get; set; }
         public virtual TbRestaurant? TbRestaurant { get; set; }

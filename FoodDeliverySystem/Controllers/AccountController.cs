@@ -1,48 +1,130 @@
 ﻿using BL.Contract;
 using BL.Dtos;
+using FoodDeliverySystem.Models;
+using FoodDeliverySystem.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
+using System.Security.Claims;
+using Ui.Services;
 
 namespace FoodDeliverySystem.Controllers
 {
     public class AccountController : Controller
     {
+        private readonly GenericApiClient _apiClient;
+        private readonly CurrentUserService _currentUserService;
         private readonly IUserService _userService;
-
-        public AccountController(IUserService userService)
+        public AccountController(GenericApiClient apiClient, CurrentUserService currentUserService, IUserService userService)
         {
+            _apiClient = apiClient;
+            _currentUserService = currentUserService;
             _userService = userService;
         }
 
-        // ================= LOGIN =================
+        // ================= LOGIN PAGE =================
         [HttpGet]
-        [AllowAnonymous]
         public IActionResult Login() => View();
 
+        // ================= REGISTER PAGE =================
+        [HttpGet]
+        public IActionResult Register() => View();
+
+        // ================= LOGIN =================
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginDto model)
+        public async Task<IActionResult> Login(LoginDto user)
         {
             if (!ModelState.IsValid)
-                return View(model);
+                return View(user);
 
-            var result = await _userService.LoginAsync(model);
+            // ================= 1️⃣ CALL API LOGIN =================
+            var apiResult = await _apiClient.PostAsync<LoginApiModel>(
+                "api/auth/login",
+                user
+            );
 
-            if (!result.Success)
+            if (apiResult == null || string.IsNullOrEmpty(apiResult.AccessToken))
             {
-                AddErrors(result.Errors, "Invalid login attempt");
-                return View(model);
+                ModelState.AddModelError(string.Empty, "Token generation failed.");
+                return View(user);
+            }
+
+            // ================= 2️⃣ GET USER FROM DB =================
+            var dbUser = await _userService.GetUserByEmailAsync(user.Email);
+
+            if (dbUser == null)
+            {
+                ModelState.AddModelError(string.Empty, "User not found.");
+                return View(user);
+            }
+
+            // ================= 3️⃣ STORE JWT (FIXED - SINGLE SOURCE OF TRUTH) =================
+
+            // (1) تخزين داخل request lifetime (لـ immediate usage)
+            HttpContext.Items["AccessToken"] = apiResult.AccessToken;
+
+            // (2) Access Token Cookie
+            Response.Cookies.Append("AccessToken", apiResult.AccessToken, new CookieOptions
+            {
+                HttpOnly = false,
+                Secure = false,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.UtcNow.AddDays(30)
+            });
+
+            // (3) Refresh Token Cookie
+            Response.Cookies.Append("RefreshToken", apiResult.RefreshToken, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = false,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTime.UtcNow.AddDays(7)
+            });
+
+            // ================= 3.5️⃣ MVC AUTH (UI LOGIN STATE) =================
+            var claims = new List<Claim>
+    {
+        new Claim(ClaimTypes.Name, dbUser.Email),
+        new Claim(ClaimTypes.NameIdentifier, dbUser.Id.ToString()),
+        new Claim(ClaimTypes.Role, dbUser.Role ?? "User")
+    };
+
+            var claimsIdentity = new ClaimsIdentity(
+                claims,
+                IdentityConstants.ApplicationScheme
+            );
+
+            var authProperties = new AuthenticationProperties
+            {
+                IsPersistent = true,
+                ExpiresUtc = DateTime.UtcNow.AddDays(30)
+            };
+
+            await HttpContext.SignInAsync(
+                IdentityConstants.ApplicationScheme,
+                new ClaimsPrincipal(claimsIdentity),
+                authProperties
+            );
+
+            // ================= 4️⃣ ROLE REDIRECT =================
+            if (!string.IsNullOrEmpty(dbUser.Role) &&
+                dbUser.Role.ToLower() == "admin")
+            {
+                return RedirectToRoute(new
+                {
+                    area = "admin",
+                    controller = "Home",
+                    action = "Index"
+                });
             }
 
             return RedirectToAction("Index", "Home");
         }
-
-        // ================= REGISTER =================
-        [HttpGet]
-        [AllowAnonymous]
-        public IActionResult Register() => View();
-
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -51,24 +133,22 @@ namespace FoodDeliverySystem.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            var result = await _userService.RegisterAsync(model);
+            var result = await _apiClient.PostAsync<UserResultDto>("api/auth/register", model);
 
-            if (!result.Success)
+            if (result == null || !result.Success)
             {
-                AddErrors(result.Errors);
+                ModelState.AddModelError("", "Registration failed");
                 return View(model);
             }
 
-            TempData["Success"] = "Registration successful! Please confirm your email.";
             return RedirectToAction(nameof(Login));
         }
 
         // ================= LOGOUT =================
-        [Authorize]
         public async Task<IActionResult> Logout()
         {
             await _userService.LogoutAsync();
-            return RedirectToAction(nameof(Login));
+            return View("Login");
         }
 
         // ================= PROFILE =================
@@ -76,19 +156,21 @@ namespace FoodDeliverySystem.Controllers
         [HttpGet]
         public async Task<IActionResult> Profile()
         {
-            var user = await GetCurrentUserAsync();
+            var user = await _currentUserService.GetCurrentUserAsync();
             if (user == null)
                 return Unauthorized();
 
             return View(user);
         }
 
+
+
         // ================= EDIT PROFILE =================
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> EditProfile()
         {
-            var user = await GetCurrentUserAsync();
+            var user = await _currentUserService.GetCurrentUserAsync();
             if (user == null)
                 return Unauthorized();
 
@@ -109,15 +191,17 @@ namespace FoodDeliverySystem.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            var result = await _userService.UpdateUserProfileAsync(model);
+            var token = Request.Cookies["AccessToken"];
+            Debug.WriteLine("UI TOKEN = " + token);
+
+            var result = await _apiClient.PutAsync<bool>("api/auth/profile", model);
 
             if (!result)
             {
-                ModelState.AddModelError(string.Empty, "Unable to update profile");
+                ModelState.AddModelError("", "Update failed");
                 return View(model);
             }
 
-            TempData["Success"] = "Profile updated successfully";
             return RedirectToAction(nameof(Profile));
         }
 
@@ -125,28 +209,20 @@ namespace FoodDeliverySystem.Controllers
         [Authorize]
         [HttpGet]
         public IActionResult ChangeEmail() => View();
+
         [Authorize]
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ChangeEmail(ChangeEmailDto model)
         {
-            if (!ModelState.IsValid)
-                return View(model);
-
             model.Id = _userService.GetLoggedInUser();
 
-            if (model.Id == Guid.Empty)
-                return Unauthorized();
-
-            var result = await _userService.ChangeEmailAsync(model);
+            var result = await _apiClient.PostAsync<bool>("api/auth/change-email", model);
 
             if (!result)
             {
-                ModelState.AddModelError(string.Empty, "Failed to send email confirmation link");
+                ModelState.AddModelError("", "Failed to send email change request");
                 return View(model);
             }
-
-            TempData["Success"] = "We sent a confirmation link to your new email. Please log in again after confirming.";
 
             return RedirectToAction(nameof(Login));
         }
@@ -158,30 +234,22 @@ namespace FoodDeliverySystem.Controllers
 
         [Authorize]
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ChangePassword(ChangePasswordDto model)
         {
-            if (!ModelState.IsValid)
-                return View(model);
+            model.Id = _currentUserService.GetCurrentUserId();
 
-            model.Id = _userService.GetLoggedInUser();
-
-            if (model.Id == Guid.Empty)
-                return Unauthorized();
-
-            var result = await _userService.ChangePasswordAsync(model);
+            var result = await _apiClient.PostAsync<bool>("api/auth/change-password", model);
 
             if (!result)
             {
-                ModelState.AddModelError(string.Empty, "Failed to change password");
+                ModelState.AddModelError("", "Password change failed");
                 return View(model);
             }
 
-            TempData["Success"] = "Password changed successfully";
             return RedirectToAction(nameof(Profile));
         }
 
-
+        // ================= FORGOT PASSWORD =================
         [HttpGet]
         [AllowAnonymous]
         public IActionResult ForgotPassword()
@@ -192,19 +260,14 @@ namespace FoodDeliverySystem.Controllers
 
         [HttpPost]
         [AllowAnonymous]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ForgotPassword(ForgotPasswordDto model)
         {
-            if (!ModelState.IsValid)
-                return View(model);
-
-            var result = await _userService.ForgotPasswordAsync(model.Email);
-
-            // مهم: دايمًا نفس الرسالة عشان الأمان (مينفعش نكشف إذا الإيميل موجود ولا لا)
-            TempData["Success"] = "If this email exists, a reset link has been sent.";
+            await _apiClient.PostAsync<bool>("api/auth/forgot-password", model.Email);
 
             return RedirectToAction(nameof(Login));
         }
+
+        // ================= RESET PASSWORD =================
 
         [HttpGet]
         [AllowAnonymous]
@@ -220,48 +283,19 @@ namespace FoodDeliverySystem.Controllers
             });
         }
 
-
         [HttpPost]
         [AllowAnonymous]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ResetPassword(ResetPasswordDto model)
         {
-            if (!ModelState.IsValid)
-                return View(model);
-
-            var result = await _userService.ResetPasswordAsync(model);
+            var result = await _apiClient.PostAsync<bool>("api/auth/reset-password", model);
 
             if (!result)
             {
-                ModelState.AddModelError("", "Invalid or expired token");
+                ModelState.AddModelError("", "Reset failed");
                 return View(model);
             }
 
-            TempData["Success"] = "Password reset successfully";
             return RedirectToAction(nameof(Login));
-        }
-
-        // ================= HELPERS =================
-        private async Task<UserDto?> GetCurrentUserAsync()
-        {
-            var userId = _userService.GetLoggedInUser();
-            if (userId == Guid.Empty)
-                return null;
-
-            return await _userService.GetUserByIdAsync(userId.ToString());
-        }
-
-        private void AddErrors(IEnumerable<string>? errors, string fallback = "")
-        {
-            if (errors != null && errors.Any())
-            {
-                foreach (var error in errors)
-                    ModelState.AddModelError(string.Empty, error);
-            }
-            else if (!string.IsNullOrEmpty(fallback))
-            {
-                ModelState.AddModelError(string.Empty, fallback);
-            }
         }
     }
 }

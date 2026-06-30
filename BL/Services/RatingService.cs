@@ -14,7 +14,7 @@ namespace BL.Services
         private readonly IViewRepository<VwRating> _repo;
         private readonly IMapper _mapper;
         public RatingService(ITableRepository<TbRating> repo, IMapper mapper,
-            IViewRepository<VwRating> viewRepository) : base(repo, mapper)
+            IViewRepository<VwRating> viewRepository,IUserService userService) : base(repo, mapper, userService)
         {
             _repo = viewRepository;
             _mapper = mapper;

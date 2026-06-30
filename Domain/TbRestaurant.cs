@@ -24,12 +24,12 @@ namespace Domain
 
         public TimeSpan? OpenTime { get; set; }
         public TimeSpan? CloseTime { get; set; }
-
+        public string Address { get; set; } = null!;
         public string? Phone { get; set; }
-        public string? Address { get; set; }
         public string? LogoUrl { get; set; }
         public bool IsActive { get; set; } = true;
         public int PreparationTimeMinutes { get; set; }
+        public string? Description { get; set; }
         public virtual ICollection<TbCart>? TbCart { get; set; }
         public virtual ICollection<TbMenuItem>? TbMenuItem { get; set; }
         public virtual ICollection<TbOrder>? TbOrder { get; set; }

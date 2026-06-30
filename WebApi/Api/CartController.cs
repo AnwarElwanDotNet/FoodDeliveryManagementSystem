@@ -1,6 +1,7 @@
 ﻿using BL.Contract;
 using BL.Dtos;
 using Domain;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebApi.Models;
 
@@ -11,10 +12,12 @@ namespace WebApi.Api
     public class CartController : ControllerBase
     {
         private readonly ICart _cartService;
+        private readonly IUserService _userService;
 
-        public CartController(ICart cartService)
+        public CartController(ICart cartService, IUserService userService)
         {
             _cartService = cartService;
+            _userService = userService;
         }
 
         // GET: api/Cart/GetById/{id}
@@ -24,9 +27,7 @@ namespace WebApi.Api
             var cart = await _cartService.GetByIdAsync(id);
 
             if (cart == null)
-            {
                 return NotFound(ApiResponse<CartDto>.NotFound("Cart not found"));
-            }
 
             return Ok(ApiResponse<CartDto>.Ok(cart, "Cart retrieved successfully"));
         }
@@ -36,7 +37,6 @@ namespace WebApi.Api
         public async Task<IActionResult> GetAll()
         {
             var carts = await _cartService.GetAllAsync();
-
             return Ok(ApiResponse<List<CartDto>>.Ok(carts, "Carts retrieved successfully"));
         }
 
@@ -49,24 +49,17 @@ namespace WebApi.Api
 
             if (dto.UserId == Guid.Empty)
                 return BadRequest(ApiResponse<CartDto>.Validation(
-                    new List<ApiError>
-                    {
-                        new ApiError { Message = "UserId is required", Code = "VALIDATION_ERROR" }
-                    }
+                    new List<ApiError> { new ApiError { Message = "UserId is required", Code = "VALIDATION_ERROR" } }
                 ));
 
             if (dto.RestaurantId == Guid.Empty)
                 return BadRequest(ApiResponse<CartDto>.Validation(
-                    new List<ApiError>
-                    {
-                        new ApiError { Message = "RestaurantId is required", Code = "VALIDATION_ERROR" }
-                    }
+                    new List<ApiError> { new ApiError { Message = "RestaurantId is required", Code = "VALIDATION_ERROR" } }
                 ));
 
             await _cartService.AddAsync(dto);
 
-            return StatusCode(201,
-                ApiResponse<CartDto>.Created(dto, "Cart created successfully"));
+            return StatusCode(201, ApiResponse<CartDto>.Created(dto, "Cart created successfully"));
         }
 
         // PUT: api/Cart/{id}
@@ -81,18 +74,7 @@ namespace WebApi.Api
             if (existing == null)
                 return NotFound(ApiResponse<CartDto>.NotFound("Cart not found"));
 
-            if (dto.UserId == Guid.Empty || dto.RestaurantId == Guid.Empty)
-            {
-                return BadRequest(ApiResponse<CartDto>.Validation(
-                    new List<ApiError>
-                    {
-                        new ApiError { Message = "UserId and RestaurantId are required", Code = "VALIDATION_ERROR" }
-                    }
-                ));
-            }
-
             dto.Id = id;
-
             await _cartService.UpdateAsync(dto);
 
             return Ok(ApiResponse<CartDto>.Ok(dto, "Cart updated successfully"));
@@ -110,6 +92,33 @@ namespace WebApi.Api
             await _cartService.DeleteAsync(id);
 
             return Ok(ApiResponse<object>.Ok(null, "Cart deleted successfully"));
+        }
+
+        // ===================== SAVE CART (ONE CALL) =====================
+        // POST: api/Cart/SaveCart
+        [HttpPost("SaveCart")]
+        public async Task<IActionResult> SaveCart([FromBody] SaveCartDto dto)
+        {
+            if (dto == null)
+                return BadRequest(ApiResponse<object>.Fail("Cart data is required"));
+
+            if (dto.RestaurantId == Guid.Empty)
+                return BadRequest(ApiResponse<object>.Fail("RestaurantId is required"));
+
+            if (dto.Items == null || !dto.Items.Any())
+                return BadRequest(ApiResponse<object>.Fail("Cart items are required"));
+
+            var userId = _userService.GetLoggedInUser();
+
+            if (userId == Guid.Empty)
+                return Unauthorized(ApiResponse<object>.Unauthorized("User is not authenticated"));
+
+            var cartId = await _cartService.SaveCartAsync(userId, dto);
+
+            if (cartId == Guid.Empty)
+                return BadRequest(ApiResponse<object>.Fail("Failed to save cart"));
+
+            return Ok(ApiResponse<object>.Ok(new { cartId }, "Cart saved successfully"));
         }
     }
 }

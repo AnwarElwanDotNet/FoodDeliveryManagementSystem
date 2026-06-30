@@ -3,6 +3,7 @@
   <Project Path="BL/BL.csproj" Id="082121ed-107b-4406-b2c1-2176d2d3a327" />
   <Project Path="DAL/DAL.csproj" />
   <Project Path="Domain/Domain.csproj" />
+  <Project Path="FoodDeliverySystem.EmailTemplates/FoodDeliverySystem.EmailTemplates.csproj" Id="62bad168-2c9a-4fbf-8d02-8f7b29aaf3f8" />
   <Project Path="FoodDeliverySystem/FoodDeliverySystem.csproj" />
   <Project Path="WebApi/WebApi.csproj" Id="51d68109-1f9c-4d73-9762-51dd02ef0425" />
 </Solution>

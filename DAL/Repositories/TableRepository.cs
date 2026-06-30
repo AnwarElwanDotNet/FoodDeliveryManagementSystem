@@ -97,7 +97,9 @@ namespace DAL.Repositories
         {
             return await _dbSet
                 .AsNoTracking()
-                .FirstOrDefaultAsync(filter);
+                .Where(x => x.CurrentState > 0)
+                .Where(filter)
+                .FirstOrDefaultAsync();
         }
 
         // ================= LIST FILTER =================
@@ -106,6 +108,7 @@ namespace DAL.Repositories
             return await _dbSet
                 .AsNoTracking()
                 .Where(filter)
+                .Where(x => x.CurrentState > 0)
                 .ToListAsync();
         }
 

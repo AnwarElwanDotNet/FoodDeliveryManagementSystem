@@ -40,6 +40,8 @@ namespace BL.Mapping
             CreateMap<TbRestaurant, RestaurantDto>().ReverseMap();
             CreateMap<TbRestaurant, RestaurantListDto>().ReverseMap();
             CreateMap<TbRestaurantCategory, RestaurantCategoryDto>().ReverseMap();
+            CreateMap<TbRefreshTokens, RefreshTokenDto>().ReverseMap();
+
 
         }
     }
