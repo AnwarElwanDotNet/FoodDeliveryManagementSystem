@@ -109,6 +109,7 @@ namespace FoodDeliverySystem.Controllers
             );
 
             // ================= 4️⃣ ROLE REDIRECT =================
+            // دعم الدفع الإلكتروني لم يتم تنفيذه بعد
             if (!string.IsNullOrEmpty(dbUser.Role) &&
                 dbUser.Role.ToLower() == "admin")
             {
