@@ -1,4 +1,6 @@
-﻿namespace DAL
+using System;
+
+namespace DAL
 {
     public class Class1
     {
