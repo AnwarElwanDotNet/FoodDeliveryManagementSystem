@@ -11,6 +11,11 @@ namespace BL.Services
 {
     public class BaseService<T, DTO> : IBaseService<T, DTO> where T : BaseTable
     {
+        // تواصل الطبقات:
+        // - طبقة الواجهة (UI) تتواصل مع طبقة التحكم (WebApi).
+        // - طبقة التحكم تتواصل مع طبقة الأعمال (BL) من خلال واجهات مثل IBaseService.
+        // - طبقة الأعمال تتواصل مع طبقة البيانات (DAL) من خلال واجهات مثل ITableRepository.
+    {
         private readonly ITableRepository<T> _repo;
         private readonly IMapper _mapper;
         private readonly IUserService _userService;
