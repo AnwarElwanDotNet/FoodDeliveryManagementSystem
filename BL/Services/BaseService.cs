@@ -12,6 +12,10 @@ namespace BL.Services
     public class BaseService<T, DTO> : IBaseService<T, DTO> where T : BaseTable
     {
         // هذه الطبقة تحتوي على منطق الأعمال وتتعامل مع البيانات.
+        // أهم الموديولات:
+        // - ITableRepository: واجهة للتفاعل مع قاعدة البيانات.
+        // - IMapper: لتحويل الكائنات بين الطبقات.
+        // - IUserService: واجهة لخدمات المستخدم.
     {
         // تواصل الطبقات:
         // - طبقة الواجهة (UI) تتواصل مع طبقة التحكم (WebApi).
