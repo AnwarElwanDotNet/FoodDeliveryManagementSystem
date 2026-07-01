@@ -33,7 +33,7 @@ namespace FoodDeliverySystem.Controllers
         [HttpGet]
         public IActionResult Register() => View();
 
-        // ================= LOGIN =================
+        // ================= تسجيل الدخول =================
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]

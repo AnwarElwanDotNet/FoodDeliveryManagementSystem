@@ -11,7 +11,7 @@ namespace FoodDeliverySystem.Areas.Admin.Controllers
         public IActionResult SetCulture(string culture, string returnUrl)
         {
             // 🔥 السماح باللغات المدعومة فقط
-            var supportedCultures = new[] { "en", "ar", "fr" }; // إضافة دعم للغة الفرنسية
+            var supportedCultures = new[] { "en", "ar", "fr" }; // دعم اللغات المدعومة
 
             if (!supportedCultures.Contains(culture))
             {
