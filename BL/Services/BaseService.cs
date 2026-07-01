@@ -23,6 +23,8 @@ namespace BL.Services
             _userService = userService;
         }
 
+        public int AddedItemsCount { get; private set; } = 0;
+
         // ================= ADD =================
         public async Task<Guid> AddAsync(DTO dto)
         {
@@ -33,6 +35,7 @@ namespace BL.Services
             dbObject.CreatedDate = DateTime.UtcNow;
 
             await _repo.AddAsync(dbObject);
+            AddedItemsCount++;
             return dbObject.Id;
         }
 
