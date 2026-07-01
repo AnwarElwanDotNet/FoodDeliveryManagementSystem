@@ -43,7 +43,7 @@ namespace FoodDeliverySystem.Controllers
                 return View(user);
 
             // ================= 1️⃣ CALL API LOGIN =================
-            var apiResult = await _apiClient.PostAsync<LoginApiModel>(
+            var apiResult = await _apiClient.PostAsync<LoginApiModel>("api/auth/login", user);
                 "api/auth/login",
                 user
             );

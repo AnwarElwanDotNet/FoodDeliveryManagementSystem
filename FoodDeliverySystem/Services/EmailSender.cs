@@ -17,7 +17,7 @@ namespace FoodDeliverySystem.Services
 
         public async Task SendEmailAsync(string to, string subject, string htmlBody)
         {
-            var smtpServer = _config["Email:SmtpServer"];
+            var smtpServer = _config["Email:SmtpServer"] ?? throw new Exception("SMTP server is not configured");
             var username = _config["Email:Username"];
             var password = _config["Email:Password"];
             var fromEmail = _config["Email:From"];

@@ -7,7 +7,7 @@ namespace FoodDeliverySystem.Areas.Admin.ViewModels
     {
         public Guid Id { get; set; }
 
-        [Required(ErrorMessage = "CategoryAnameRequired")]
+        [Required(ErrorMessage = "اسم الفئة باللغة العربية مطلوب")]
         [StringLength(100, ErrorMessage = "CategoryAnameMaxLength")]
         public string CategoryAname { get; set; } = null!;
 
