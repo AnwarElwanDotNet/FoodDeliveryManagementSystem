@@ -11,6 +11,8 @@ namespace BL.Services
 {
     public class BaseService<T, DTO> : IBaseService<T, DTO> where T : BaseTable
     {
+        // هذه الطبقة تحتوي على منطق الأعمال وتتعامل مع البيانات.
+    {
         // تواصل الطبقات:
         // - طبقة الواجهة (UI) تتواصل مع طبقة التحكم (WebApi).
         // - طبقة التحكم تتواصل مع طبقة الأعمال (BL) من خلال واجهات مثل IBaseService.
