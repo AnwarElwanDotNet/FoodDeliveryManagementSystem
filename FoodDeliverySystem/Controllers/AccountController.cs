@@ -25,7 +25,7 @@ namespace FoodDeliverySystem.Controllers
             _userService = userService;
         }
 
-        // ================= LOGIN =================
+        // ================= تسجيل الدخول =================
         [HttpGet]
         public IActionResult Login() => View();
 
