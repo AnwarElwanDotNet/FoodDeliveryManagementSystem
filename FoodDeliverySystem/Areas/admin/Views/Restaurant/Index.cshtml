@@ -113,7 +113,7 @@
                                                                                  : restaurant.ImageUrl)"
                                          class="restaurant-img" />
                                 </td>
-
+                                
                                 <td class="fw-bold text-start">
                                     @restaurant.RestaurantAname
                                 </td>
@@ -167,6 +167,15 @@
                                            class="btn btn-sm btn-outline-success">
 
                                             ✏ @Actions["Edit"]
+
+                                        </a>
+                                        <a asp-action="RestaurantOrders"
+                                           asp-controller="Restaurant"
+                                           asp-area="Admin"
+                                           asp-route-restaurantId="@restaurant.Id"
+                                           class="btn btn-sm btn-outline-primary">
+
+                                            📦 Orders
 
                                         </a>
 

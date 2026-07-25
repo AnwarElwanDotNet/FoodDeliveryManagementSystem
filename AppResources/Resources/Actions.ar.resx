@@ -150,4 +150,16 @@
   <data name="Arabic" xml:space="preserve">
     <value>العربية</value>
   </data>
+  <data name="Assign" xml:space="preserve">
+    <value>اسناد</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="Set Location" xml:space="preserve">
+    <value>تحديد الموقع</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>حفظ التعديلات</value>
+  </data>
 </root>

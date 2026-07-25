@@ -1,6 +1,11 @@
 ﻿@using BL.Dtos
 @model List<UserAddressDto >
-
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
 @{
     ViewData["Title"] = "My Addresses";
 }
@@ -11,14 +16,14 @@
         <!-- Header -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold text-dark mb-1">My Addresses</h2>
-                <p class="text-muted mb-0">Manage your delivery locations</p>
+                <h2 class="fw-bold text-dark mb-1">@Labels["My Addresses"]</h2>
+                <p class="text-muted mb-0">@Labels["Manage your delivery locations"]</p>
             </div>
 
             <a asp-action="Create" asp-controller="Address"
                class="btn btn-danger shadow-sm">
                 <i class="fas fa-plus me-2"></i>
-                Add New Address
+                @Labels["Add New Address"]
             </a>
         </div>
 
@@ -34,12 +39,12 @@
 
                             <thead class="bg-light">
                                 <tr>
-                                    <th>Full Address (AR)</th>
-                                    <th>Full Address (EN)</th>
-                                    <th>Latitude</th>
-                                    <th>Longitude</th>
-                                    <th>UserName</th>
-                                    <th width="180">Actions</th>
+                                    <th>@TableHeaders["Full AddressAr"]</th>
+                                    <th>@TableHeaders["Full AddressEn"]</th>
+                                    <th>@TableHeaders["Latitude"]</th>
+                                    <th>@TableHeaders["Longitude"]</th>
+                                    <th>@TableHeaders["UserName"]</th>
+                                    <th width="180">@Actions["Actions"]</th>
                                 </tr>
                             </thead>
 
@@ -101,13 +106,13 @@
 
                         <i class="fas fa-map-marker-alt fa-3x text-muted mb-3"></i>
 
-                        <h4 class="text-dark">No Addresses Yet</h4>
-                        <p class="text-muted">Add your first delivery address to continue</p>
+                        <h4 class="text-dark">@UiLabels["No Addresses Yet"]</h4>
+                        <p class="text-muted">@UiLabels["Add your first delivery address to continue"]</p>
 
                         <a asp-action="Index" asp-controller="Home"
                            class="btn btn-danger mt-2">
                             <i class="fas fa-plus me-2"></i>
-                            Add Address
+                            @Labels["Add Address"]
                         </a>
 
                     </div>

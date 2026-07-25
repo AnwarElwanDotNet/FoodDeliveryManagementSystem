@@ -4,6 +4,7 @@ using BL.Dtos;
 using DAL.Contracts;
 using Domain;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 
 namespace BL.Services
 {
@@ -16,7 +17,8 @@ namespace BL.Services
         private readonly ITableRepository<TbMenuItem> _menuItemRepo;
         private readonly ITableRepository<TbCategory> _CategoryRepo;
         private readonly ITableRepository<TbRestaurant> _RestaurantRepo;
-
+        private readonly IUserService _userService;
+        private readonly ITableRepository<TbOrderItem> _orderItemRepo;
         public MenuItemService(
             ITableRepository<TbMenuItem> repo,
             IMapper mapper,
@@ -25,7 +27,7 @@ namespace BL.Services
             IImage imageService,
             ITableRepository<TbCategory> tableRepository,
             ITableRepository<TbRestaurant> RestauranRepo,
-            ITableRepository<TbMenuItemOption> menuItemOptionRepo,IUserService userService)
+            ITableRepository<TbMenuItemOption> menuItemOptionRepo, IUserService userService, ITableRepository<TbOrderItem> orderItemRepo)
             : base(repo, mapper, userService)
         {
             _viewRepository = viewRepository;
@@ -35,6 +37,8 @@ namespace BL.Services
             _menuItemRepo = repo;
             _CategoryRepo = tableRepository;
             _RestaurantRepo = RestauranRepo;
+            _userService = userService;
+            _orderItemRepo = orderItemRepo;
         }
 
         // ================= LIST =================
@@ -114,116 +118,153 @@ namespace BL.Services
         }
 
         // ================= SAVE (FULL OPTIMIZED VERSION) =================
-       public async Task<Guid> SaveAsync(MenuItemDto dto, IFormFile? image)
-{
-    var nameA = dto.MenuItemAname?.Trim();
-    var nameE = dto.MenuItemEname?.Trim();
-
-    if (string.IsNullOrWhiteSpace(nameA) ||
-        string.IsNullOrWhiteSpace(nameE))
-        return Guid.Empty;
-
-    if (dto.Price <= 0)
-        return Guid.Empty;
-
-    var category = await _CategoryRepo.GetFirstOrDefault(x =>
-        x.Id == dto.CategoryId &&
-        x.CurrentState == (int)RecordStatus.Active);
-
-    if (category == null)
-        return Guid.Empty;
-
-    var restaurant = await _RestaurantRepo.GetFirstOrDefault(x =>
-        x.Id == dto.RestaurantId &&
-        x.CurrentState == (int)RecordStatus.Active);
-
-    if (restaurant == null)
-        return Guid.Empty;
-
-    Guid id;
-
-    // ================= CREATE =================
-    if (dto.Id == Guid.Empty)
-    {
-        var duplicate = await _menuItemRepo.GetFirstOrDefault(x =>
-            x.RestaurantId == dto.RestaurantId &&
-            x.CurrentState == (int)RecordStatus.Active &&
-            (x.MenuItemAname == nameA || x.MenuItemEname == nameE));
-
-        if (duplicate != null)
-            return Guid.Empty;
-
-        id = await AddAsync(dto);
-    }
-    // ================= UPDATE =================
-    else
-    {
-        var entity = await _menuItemRepo.GetByIdAsync(dto.Id);
-
-        if (entity == null ||
-            entity.CurrentState == (int)RecordStatus.Deleted)
-            return Guid.Empty;
-
-        var duplicate = await _menuItemRepo.GetFirstOrDefault(x =>
-            x.Id != dto.Id &&
-            x.RestaurantId == dto.RestaurantId &&
-            x.CurrentState == (int)RecordStatus.Active &&
-            (x.MenuItemAname == nameA || x.MenuItemEname == nameE));
-
-        if (duplicate != null)
-            return Guid.Empty;
-
-        entity.MenuItemAname = nameA;
-        entity.MenuItemEname = nameE;
-        entity.Price = dto.Price;
-        entity.CategoryId = dto.CategoryId;
-        entity.RestaurantId = dto.RestaurantId;
-        entity.UpdatedDate = DateTime.UtcNow;
-
-        await _menuItemRepo.UpdateAsync(entity);
-
-        id = entity.Id;
-    }
-
-    // ================= OPTIONS =================
-    var existingOptions = await _menuItemOptionRepo.GetAllAsync();
-
-    var oldOptions = existingOptions
-        .Where(x => x.MenuItemId == id)
-        .ToList();
-
-    foreach (var opt in oldOptions)
-        await _menuItemOptionRepo.DeleteAsync(opt.Id);
-
-    if (dto.Options?.Any() == true)
-    {
-        var selectedOptions = dto.Options
-            .Where(x => x.IsSelected && x.ExtraPrice >= 0)
-            .GroupBy(x => x.OptionId)
-            .Select(x => x.First());
-
-        foreach (var opt in selectedOptions)
+        public async Task<Guid> SaveAsync(MenuItemDto dto, IFormFile? image)
         {
-            await _menuItemOptionRepo.AddAsync(new TbMenuItemOption
+            var nameA = dto.MenuItemAname?.Trim();
+            var nameE = dto.MenuItemEname?.Trim();
+
+            if (string.IsNullOrWhiteSpace(nameA) ||
+                string.IsNullOrWhiteSpace(nameE))
+                return Guid.Empty;
+
+            if (dto.Price <= 0)
+                return Guid.Empty;
+
+            var category = await _CategoryRepo.GetFirstOrDefaultAsync(x =>
+                x.Id == dto.CategoryId &&
+                x.CurrentState == (int)RecordStatus.Active);
+
+            if (category == null)
+                return Guid.Empty;
+
+            var restaurant = await _RestaurantRepo.GetFirstOrDefaultAsync(x =>
+                x.Id == dto.RestaurantId &&
+                x.CurrentState == (int)RecordStatus.Active);
+
+            if (restaurant == null)
+                return Guid.Empty;
+
+            Guid id;
+
+            // ================= CREATE =================
+            if (dto.Id == Guid.Empty)
             {
-                MenuItemId = id,
-                OptionId = opt.OptionId,
-                ExtraPrice = opt.ExtraPrice
-            });
+                var duplicate = await _menuItemRepo.GetFirstOrDefaultAsync(x =>
+                    x.RestaurantId == dto.RestaurantId &&
+                    x.CurrentState == (int)RecordStatus.Active &&
+                    (x.MenuItemAname == nameA || x.MenuItemEname == nameE));
+
+                if (duplicate != null)
+                    return Guid.Empty;
+
+                id = await AddAsync(dto);
+            }
+            // ================= UPDATE =================
+            else
+            {
+                var entity = await _menuItemRepo.GetByIdAsync(dto.Id);
+
+                if (entity == null ||
+                    entity.CurrentState == (int)RecordStatus.Deleted)
+                    return Guid.Empty;
+
+                var duplicate = await _menuItemRepo.GetFirstOrDefaultAsync(x =>
+                    x.Id != dto.Id &&
+                    x.RestaurantId == dto.RestaurantId &&
+                    x.CurrentState == (int)RecordStatus.Active &&
+                    (x.MenuItemAname == nameA || x.MenuItemEname == nameE));
+
+                if (duplicate != null)
+                    return Guid.Empty;
+
+                entity.MenuItemAname = nameA;
+                entity.MenuItemEname = nameE;
+                entity.Price = dto.Price;
+                entity.CategoryId = dto.CategoryId;
+                entity.RestaurantId = dto.RestaurantId;
+                entity.UpdatedDate = DateTime.UtcNow;
+
+                await _menuItemRepo.UpdateAsync(entity);
+
+                id = entity.Id;
+            }
+
+            // ================= OPTIONS =================
+            var existingOptions = await _menuItemOptionRepo.GetAllAsync();
+
+            var oldOptions = existingOptions
+                .Where(x => x.MenuItemId == id)
+                .ToList();
+
+            foreach (var opt in oldOptions)
+                await _menuItemOptionRepo.DeleteAsync(opt.Id);
+            var userId = _userService.GetLoggedInUser();
+
+            if (dto.Options?.Any() == true)
+            {
+                var selectedOptions = dto.Options
+                    .Where(x => x.IsSelected && x.ExtraPrice >= 0)
+                    .GroupBy(x => x.OptionId)
+                    .Select(x => x.First());
+
+                foreach (var opt in selectedOptions)
+                {
+                    await _menuItemOptionRepo.AddAsync(new TbMenuItemOption
+                    {
+                        MenuItemId = id,
+                        OptionId = opt.OptionId,
+                        ExtraPrice = opt.ExtraPrice,
+
+                    }, userId);
+                }
+            }
+
+            // ================= IMAGE =================
+            if (image != null && image.Length > 0)
+            {
+                await _imageService.UploadAsync(
+                    image,
+                    id,
+                    ImageType.MenuItem,
+                    true);
+            }
+
+            return id;
+        }
+        public async Task<List<MenuItemListDto>> GetPopularItemsAsync(double userLat, double userLng, int count = 5)
+        {
+            var allImages = await _imageService.GetAllAsync();
+            var mainImages = allImages
+                .Where(x => x.EntityType == ImageType.MenuItem && x.IsMain)
+                .ToDictionary(x => x.EntityId, x => x.ImageUrl);
+
+            var query = _viewRepository.GetTable()
+                .Join(_orderItemRepo.GetTable(), vw => vw.Id, oi => oi.MenuItemId, (vw, oi) => new { vw, oi });
+
+
+            var popularItems = await query
+                .GroupBy(x => x.vw.Id)
+                .OrderByDescending(g => g.Sum(x => x.oi.Quantity))
+                .Take(count)
+                .Select(g => g.First().vw)
+                .ToListAsync();
+
+            return popularItems.Select(x => new MenuItemListDto
+            {
+                Id = x.Id,
+                MenuItemAname = x.MenuItemAname,
+                MenuItemEname = x.MenuItemEname,
+                Price = x.Price,
+                CategoryId = x.CategoryId,
+                CategoryAname = x.CategoryAname,
+                CategoryEname = x.CategoryEname,
+                RestaurantId = x.RestaurantId,
+                RestaurantAname = x.RestaurantAname,
+                RestaurantEname = x.RestaurantEname,
+                ImageUrl = mainImages.TryGetValue(x.Id, out var url) ? url : "/images/no-image.png"
+            }).ToList();
         }
     }
 
-    // ================= IMAGE =================
-    if (image != null && image.Length > 0)
-    {
-        await _imageService.UploadAsync(
-            image,
-            id,
-            ImageType.MenuItem,
-            true);
-    }
 
-    return id;
-}
-    }
 }

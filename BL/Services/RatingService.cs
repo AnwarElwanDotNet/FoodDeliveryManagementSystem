@@ -5,7 +5,7 @@ using DAL.Contracts;
 using Domain;
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Threading.Tasks;
 
 namespace BL.Services
 {
@@ -13,8 +13,10 @@ namespace BL.Services
     {
         private readonly IViewRepository<VwRating> _repo;
         private readonly IMapper _mapper;
+
         public RatingService(ITableRepository<TbRating> repo, IMapper mapper,
-            IViewRepository<VwRating> viewRepository,IUserService userService) : base(repo, mapper, userService)
+            IViewRepository<VwRating> viewRepository, IUserService userService)
+            : base(repo, mapper, userService)
         {
             _repo = viewRepository;
             _mapper = mapper;
@@ -22,8 +24,24 @@ namespace BL.Services
 
         public async Task<List<RatingListDto>> GetAllRating()
         {
-            var rating = await _repo.GetAllAsync();
-            return _mapper.Map<List<RatingListDto>>(rating);
+            var ratings = await _repo.GetAllAsync();
+            return _mapper.Map<List<RatingListDto>>(ratings);
+        }
+
+        public async Task<List<RatingDto>> GetByRestaurantIdAsync(Guid restaurantId)
+        {
+            var ratings = await _repo.GetListAsync(x => x.RestaurantId == restaurantId);
+            return _mapper.Map<List<RatingDto>>(ratings);
+        }
+
+        public async Task AddRatingWithCheckAsync(RatingDto dto, OrderStatus currentOrderStatus)
+        {
+            if (currentOrderStatus != OrderStatus.Delivered)
+            {
+                throw new Exception("You cannot rate an order that hasn't been delivered yet.");
+            }
+
+            await AddAsync(dto);
         }
     }
 }

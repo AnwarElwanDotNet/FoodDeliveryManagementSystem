@@ -55,7 +55,7 @@ namespace FoodDeliverySystem.Areas.admin.ViewModels
         public string? DriverEname { get; set; }
 
         // =========================
-        // ⭐ EDITABLE FIELD (ONLY ONE)
+        //  EDITABLE FIELD (ONLY ONE)
         // =========================
         [Required(ErrorMessage = "PaymentStatusRequired")]
         public PaymentStatus CurrentState { get; set; }

@@ -12,6 +12,7 @@ namespace Domain
         Ready = 4,
         OnTheWay = 5,
         Delivered = 6,
-        Cancelled = 7
+        Cancelled = 7,
+        Rejected = 8
     }
 }

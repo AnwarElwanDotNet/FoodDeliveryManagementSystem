@@ -4,11 +4,13 @@ using BL.Dtos;
 using Domain;
 using FoodDeliverySystem.Areas.admin.ViewModels;
 using FoodDeliverySystem.Areas.Admin.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FoodDeliverySystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class DriverController : Controller
     {
         private readonly IDriver _driver;
@@ -91,7 +93,7 @@ namespace FoodDeliverySystem.Areas.Admin.Controllers
                     return RedirectToAction("Index", "Error",
                         new { message = "Invalid Driver ID" });
 
-                var result = await _driver.ChangeStatus(id.Value, RecordStatus.Deleted);
+                var result = await _driver.ChangeStatusAsync(id.Value, RecordStatus.Deleted);
 
                 if (!result)
                     return RedirectToAction("Index", "Error",

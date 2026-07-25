@@ -1,21 +1,22 @@
-﻿using Microsoft.AspNetCore.Localization;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using System.Globalization;
 
 namespace FoodDeliverySystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [AllowAnonymous]
     public class CultureController : Controller
     {
         [HttpPost]
         public IActionResult SetCulture(string culture, string returnUrl)
         {
-            // 🔥 السماح باللغات المدعومة فقط
-            var supportedCultures = new[] { "en", "ar", "fr" }; // دعم اللغات المدعومة
+            var supportedCultures = new[] { "en", "ar", "fr" }; 
 
             if (!supportedCultures.Contains(culture))
             {
-                culture = "en"; // fallback آمن
+                culture = "en";
             }
 
             var cultureInfo = new CultureInfo(culture);
@@ -35,7 +36,6 @@ namespace FoodDeliverySystem.Areas.Admin.Controllers
                     SameSite = SameSiteMode.Lax
                 });
 
-            // 🔥 حماية من open redirect
             if (string.IsNullOrEmpty(returnUrl) || !Url.IsLocalUrl(returnUrl))
             {
                 returnUrl = Url.Action("Index", "Home", new { area = "Admin" });

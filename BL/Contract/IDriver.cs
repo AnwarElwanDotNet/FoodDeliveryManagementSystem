@@ -13,6 +13,7 @@ namespace BL.Contract
         Task<Guid> SaveAsync(DriverDto dto, IFormFile? image);
 
         Task<DriverDto?> GetForEditAsync(Guid id);
+        Task<List<DriverDto>> GetAvailableDriversWithImagesAsync();
 
 
     }

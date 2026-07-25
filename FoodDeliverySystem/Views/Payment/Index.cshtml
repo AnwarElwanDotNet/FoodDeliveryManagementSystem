@@ -1,0 +1,19 @@
+﻿@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+
+
+<div id="paypal-button-container"
+     style="margin-top: 100px;"
+     data-order-id="@(ViewBag.OrderId ?? "")"
+     data-amount="@(ViewBag.TotalAmount != null ? ((decimal)ViewBag.TotalAmount).ToString("F2", System.Globalization.CultureInfo.InvariantCulture) : "0.00")">
+</div>
+<p id="result-message"></p>
+
+@section Scripts
+{
+    <script src="~/js/core/app-helper.js"></script>
+    <script src="~/js/core/api-client.js"></script>
+
+    <script src="https://www.paypal.com/sdk/js?client-id=@Configuration["PayPal:ClientId"]&buyer-country=US&currency=USD&components=buttons&enable-funding=venmo,paylater,card&commit=true"
+            data-sdk-integration-source="developer-studio"></script>
+    <script src="~/js/pages/PayPal.js"></script>
+}

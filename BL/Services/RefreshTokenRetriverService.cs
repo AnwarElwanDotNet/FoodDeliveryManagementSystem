@@ -20,7 +20,7 @@ namespace BL.Services
         }
         public async Task<RefreshTokenDto> GetByToken(string token)
         {
-            var refreshToken = await _repo.GetFirstOrDefault(a => a.Token == token);
+            var refreshToken = await _repo.GetFirstOrDefaultAsync(a => a.Token == token);
             return _mapper.Map<TbRefreshTokens, RefreshTokenDto>(refreshToken);
         }
     }

@@ -1,10 +1,12 @@
 ﻿using BL.Contract;
 using Domain;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FoodDeliverySystem.Areas.admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class RatingController : Controller
     {
         private readonly IRating _rating;
@@ -93,7 +95,7 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
                 if (rating == null)
                     throw new Exception("Rating not found");
 
-                await _rating.ChangeStatus(id, RecordStatus.Deleted); // soft delete
+                await _rating.ChangeStatusAsync(id, RecordStatus.Deleted); // soft delete
 
                 return RedirectToAction(nameof(Index));
             }

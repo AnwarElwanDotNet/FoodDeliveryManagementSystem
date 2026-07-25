@@ -80,7 +80,7 @@ namespace Ui.Services
             return request;
         }
 
-        // ================= TOKEN (FIX IMPORTANT 🔥) =================
+        // ================= TOKEN (FIX IMPORTANT ) =================
         private void AttachToken(HttpRequestMessage request)
         {
             var httpContext = _httpContextAccessor.HttpContext;

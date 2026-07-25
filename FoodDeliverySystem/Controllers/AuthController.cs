@@ -1,12 +1,13 @@
 ﻿using BL.ViewModels;
 using DAL.UserModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Ui.Services;
-
 namespace FoodDeliverySystem.Controllers
 {
     [Route("Auth")]
+    [AllowAnonymous]
     public class AuthController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;

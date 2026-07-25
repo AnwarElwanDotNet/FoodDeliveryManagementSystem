@@ -1,12 +1,12 @@
-﻿using DAL.Contracts;
-using DAL.DBContext;
-using Domain;
-using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
+using DAL.Contracts;
+using DAL.DBContext;
+using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Repositories
 {
@@ -21,19 +21,18 @@ namespace DAL.Repositories
             _dbSet = foodContext.Set<T>();
         }
 
-        // ================= ADD =================
-        public async Task AddAsync(T entity)
+        public async Task AddAsync(T entity, Guid userId)
         {
             if (entity == null)
                 throw new ArgumentNullException(nameof(entity));
 
             entity.CreatedDate = DateTime.UtcNow;
             entity.CurrentState = 1;
+            entity.CreatedBy = userId;
             await _dbSet.AddAsync(entity);
             await _context.SaveChangesAsync();
         }
 
-        // ================= SOFT DELETE / STATUS =================
         public async Task ChangeStatusAsync(Guid id, Guid userId, RecordStatus recordStatus = RecordStatus.Deleted)
         {
             var entity = await _dbSet
@@ -42,13 +41,12 @@ namespace DAL.Repositories
             if (entity == null)
                 throw new Exception("Entity not found");
 
-            entity.CurrentState = (int)RecordStatus.Deleted;
+            entity.CurrentState = (int)recordStatus;
             entity.UpdatedDate = DateTime.UtcNow;
-
+            entity.UpdatedBy = userId;
             await _context.SaveChangesAsync();
         }
 
-        // ================= HARD DELETE =================
         public async Task DeleteAsync(Guid id)
         {
             var entity = await _dbSet
@@ -61,7 +59,6 @@ namespace DAL.Repositories
             await _context.SaveChangesAsync();
         }
 
-        // ================= GET ALL (ACTIVE ONLY) =================
         public async Task<List<T>> GetAllAsync()
         {
             return await _dbSet
@@ -70,9 +67,7 @@ namespace DAL.Repositories
                 .ToListAsync();
         }
 
-        // ================= GET WITH INCLUDE =================
-        public async Task<List<T>> GetAllWithIncludeAsync(
-            params Expression<Func<T, object>>[] includes)
+        public async Task<List<T>> GetAllWithIncludeAsync(params Expression<Func<T, object>>[] includes)
         {
             IQueryable<T> query = _dbSet
                 .AsNoTracking()
@@ -84,7 +79,6 @@ namespace DAL.Repositories
             return await query.ToListAsync();
         }
 
-        // ================= GET BY ID (ACTIVE ONLY) =================
         public async Task<T?> GetByIdAsync(Guid id)
         {
             return await _dbSet
@@ -92,8 +86,7 @@ namespace DAL.Repositories
                 .FirstOrDefaultAsync(a => a.Id == id && a.CurrentState > 0);
         }
 
-        // ================= GET FIRST (SAFE) =================
-        public async Task<T?> GetFirstOrDefault(Expression<Func<T, bool>> filter)
+        public async Task<T?> GetFirstOrDefaultAsync(Expression<Func<T, bool>> filter)
         {
             return await _dbSet
                 .AsNoTracking()
@@ -102,8 +95,7 @@ namespace DAL.Repositories
                 .FirstOrDefaultAsync();
         }
 
-        // ================= LIST FILTER =================
-        public async Task<List<T>> GetList(Expression<Func<T, bool>> filter)
+        public async Task<List<T>> GetListAsync(Expression<Func<T, bool>> filter)
         {
             return await _dbSet
                 .AsNoTracking()
@@ -112,7 +104,6 @@ namespace DAL.Repositories
                 .ToListAsync();
         }
 
-        // ================= UPDATE (FIXED STATE CONSISTENCY) =================
         public async Task UpdateAsync(T entity)
         {
             if (entity == null)
@@ -123,15 +114,15 @@ namespace DAL.Repositories
 
             if (data == null)
                 throw new Exception("Entity not found");
-            if(data.CurrentState == (int)RecordStatus.Deleted)
-            {
-                throw new Exception("Entity Olredy Deleted");
 
+            if (data.CurrentState == (int)RecordStatus.Deleted)
+            {
+                throw new Exception("Entity Already Deleted");
             }
 
-            // نحافظ على الـ state القديم (مهم جدًا للـ soft delete)
             entity.CurrentState = data.CurrentState;
-
+            entity.UpdatedDate = data.UpdatedDate;
+            entity.UpdatedBy = data.UpdatedBy;
             _context.Entry(data).CurrentValues.SetValues(entity);
 
             data.UpdatedDate = DateTime.UtcNow;

@@ -1,9 +1,11 @@
 ﻿using BL.Contract;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FoodDeliverySystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class CartController : Controller
     {
         private readonly ICart _cart;
@@ -30,7 +32,7 @@ namespace FoodDeliverySystem.Areas.Admin.Controllers
             }
             catch
             {
-                throw; // يروح لل global MVC exception handler
+                throw; 
             }
         }
     }

@@ -1,0 +1,497 @@
+﻿@using BL.Dtos
+@model OrderDetailsDto
+
+@{
+    ViewData["Title"] = $"Order #{Model.Id.ToString().Substring(0, 8)}";
+    Layout = "_Layout";
+}
+
+<style>
+    /* ============================================================
+               ORDER DETAILS PAGE - PREMIUM DESIGN
+               ============================================================ */
+    .order-details-wrapper {
+        padding-top: 30px;
+        padding-bottom: 60px;
+        min-height: calc(100vh - 200px);
+    }
+
+        .order-details-wrapper .page-header {
+            margin-bottom: 32px;
+        }
+
+            .order-details-wrapper .page-header h1 {
+                font-size: 28px;
+                font-weight: 900;
+                color: #1a1a2e;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+                .order-details-wrapper .page-header h1 i {
+                    color: #ff6b35;
+                }
+
+            .order-details-wrapper .page-header .back-link {
+                color: #6b7280;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+                .order-details-wrapper .page-header .back-link:hover {
+                    color: #ff6b35;
+                    transform: translateX(-4px);
+                }
+
+    .order-details-card {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: 1px solid #e5e7eb;
+        overflow: hidden;
+        padding: 32px;
+    }
+
+        .order-details-card .order-status-badge {
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+            .order-details-card .order-status-badge.pending {
+                background: #fff5e0;
+                color: #ff9f0d;
+            }
+
+            .order-details-card .order-status-badge.accepted {
+                background: #e0f7fa;
+                color: #00838f;
+            }
+
+            .order-details-card .order-status-badge.preparing {
+                background: #e3f2fd;
+                color: #1565c0;
+            }
+
+            .order-details-card .order-status-badge.delivered {
+                background: #e8f5e9;
+                color: #2e7d32;
+            }
+
+            .order-details-card .order-status-badge.cancelled {
+                background: #fce4ec;
+                color: #c62828;
+            }
+
+            .order-details-card .order-status-badge.outfordelivery {
+                background: #fff3e0;
+                color: #e65100;
+            }
+
+            .order-details-card .order-status-badge.pickedup {
+                background: #f3e5f5;
+                color: #6a1b9a;
+            }
+
+        .order-details-card .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+            .order-details-card .info-grid .info-item {
+                padding: 12px 0;
+                border-bottom: 1px solid #f3f4f6;
+            }
+
+                .order-details-card .info-grid .info-item .label {
+                    font-size: 13px;
+                    color: #9ca3af;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    display: block;
+                    margin-bottom: 4px;
+                }
+
+                .order-details-card .info-grid .info-item .value {
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: #1a1a2e;
+                }
+
+        .order-details-card .order-items-table {
+            margin-top: 24px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .order-details-card .order-items-table th {
+                text-align: left;
+                padding: 12px 16px;
+                background: #f9fafb;
+                font-weight: 700;
+                font-size: 13px;
+                color: #6b7280;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                border-bottom: 2px solid #e5e7eb;
+            }
+
+            .order-details-card .order-items-table td {
+                padding: 12px 16px;
+                border-bottom: 1px solid #f3f4f6;
+                font-size: 14px;
+                color: #1a1a2e;
+            }
+
+            .order-details-card .order-items-table .item-total {
+                font-weight: 700;
+                color: #ff6b35;
+            }
+
+        .order-details-card .totals-box {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+            .order-details-card .totals-box .total-row {
+                display: flex;
+                justify-content: space-between;
+                width: 280px;
+                padding: 4px 0;
+                font-size: 15px;
+                color: #6b7280;
+            }
+
+                .order-details-card .totals-box .total-row .amount {
+                    font-weight: 600;
+                }
+
+                .order-details-card .totals-box .total-row.total {
+                    font-size: 20px;
+                    font-weight: 900;
+                    color: #1a1a2e;
+                    padding-top: 8px;
+                    border-top: 2px solid #e5e7eb;
+                    margin-top: 4px;
+                }
+
+                    .order-details-card .totals-box .total-row.total .amount {
+                        color: #ff6b35;
+                    }
+
+        .order-details-card .actions-box {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+            flex-wrap: wrap;
+        }
+
+            .order-details-card .actions-box .btn-delete {
+                padding: 10px 24px;
+                background: #ef4444;
+                color: #ffffff;
+                border: none;
+                border-radius: 10px;
+                font-weight: 700;
+                font-size: 14px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .order-details-card .actions-box .btn-delete:hover {
+                    background: #dc2626;
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.35);
+                }
+
+                .order-details-card .actions-box .btn-delete:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                    transform: none;
+                    box-shadow: none;
+                }
+
+            .order-details-card .actions-box .btn-back {
+                padding: 10px 24px;
+                background: #f3f4f6;
+                color: #1a1a2e;
+                border: none;
+                border-radius: 10px;
+                font-weight: 700;
+                font-size: 14px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .order-details-card .actions-box .btn-back:hover {
+                    background: #e5e7eb;
+                    transform: translateY(-2px);
+                }
+
+        .order-details-card .empty-options {
+            color: #9ca3af;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+    @@media (max-width: 768px) {
+        .order-details-wrapper {
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+
+            .order-details-wrapper .page-header h1 {
+                font-size: 22px;
+            }
+
+        .order-details-card {
+            padding: 20px;
+        }
+
+            .order-details-card .info-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .order-details-card .order-items-table {
+                font-size: 13px;
+            }
+
+                .order-details-card .order-items-table th,
+                .order-details-card .order-items-table td {
+                    padding: 8px 10px;
+                }
+
+            .order-details-card .totals-box .total-row {
+                width: 100%;
+            }
+
+            .order-details-card .actions-box {
+                flex-direction: column;
+            }
+
+                .order-details-card .actions-box .btn-delete,
+                .order-details-card .actions-box .btn-back {
+                    width: 100%;
+                    justify-content: center;
+                }
+    }
+</style>
+
+<!-- ============================================================
+    ORDER DETAILS - MAIN CONTENT
+    ============================================================ -->
+<div class="order-details-wrapper">
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="page-header">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div>
+                    <h1>
+                        <i class="fas fa-receipt"></i>
+                        Order #@Model.Id.ToString().Substring(0, 8)
+                    </h1>
+                    <p class="text-muted small mb-0">Placed on @Model.CreatedDate.ToString("MMMM dd, yyyy - h:mm tt")</p>
+                </div>
+                <a href="/orders" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Back to Orders
+                </a>
+            </div>
+        </div>
+
+        <!-- ===== ORDER CARD ===== -->
+        <div class="order-details-card">
+
+            <!-- Status -->
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <span class="order-status-badge @Model.Status.ToString().ToLower()">
+                    @Model.Status
+                </span>
+                @if (Model.Status == Domain.OrderStatus.Pending)
+                {
+                    <span class="text-muted small">
+                        <i class="fas fa-clock"></i> Waiting for restaurant confirmation
+                    </span>
+                }
+                else if (Model.Status == Domain.OrderStatus.Delivered)
+                {
+                    <span class="text-success small">
+                        <i class="fas fa-check-circle"></i> Delivered successfully
+                    </span>
+                }
+            </div>
+
+            <!-- Info Grid -->
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Restaurant</span>
+                    <span class="value">@Model.RestaurantAname</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Payment Method</span>
+                    <span class="value">@Model.PaymentMethod</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Delivery Address</span>
+                    <span class="value">@Model.FullAaddress</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Payment Status</span>
+                    <span class="value">@Model.PaymentStatus</span>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.DriverAname))
+                {
+                    <div class="info-item">
+                        <span class="label">Driver</span>
+                        <span class="value">@Model.DriverAname</span>
+                    </div>
+                }
+            </div>
+
+            <!-- Order Items -->
+            <h5 class="fw-bold mt-4 mb-3">Order Items</h5>
+
+            <table class="order-items-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@item.MenuItemAname</strong>
+                                @if (!string.IsNullOrEmpty(item.OptionsSnapshot))
+                                {
+                                    <br />
+                                    <small class="text-muted">Options: @item.OptionsSnapshot</small>
+                                }
+                            </td>
+                            <td>@item.PriceAtTime.ToString("F2") EGP</td>
+                            <td>@item.Quantity</td>
+                            <td class="item-total">@((item.PriceAtTime * item.Quantity).ToString("F2")) EGP</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Totals -->
+            <div class="totals-box">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span class="amount">@Model.SubTotal.ToString("F2") EGP</span>
+                </div>
+                <div class="total-row">
+                    <span>Delivery Fee</span>
+                    <span class="amount">@Model.DeliveryFee.ToString("F2") EGP</span>
+                </div>
+                <div class="total-row total">
+                    <span>Total</span>
+                    <span class="amount">@Model.TotalPrice.ToString("F2") EGP</span>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions-box">
+                @if (Model.Status == Domain.OrderStatus.Pending)
+                {
+                    <button class="btn-delete" id="cancelOrderBtn" data-order-id="@Model.Id">
+                        <i class="fas fa-trash-alt"></i> Cancel Order
+                    </button>
+                }
+                <a href="/orders" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Back to Orders
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+@section Scripts {
+    <script src="~/js/shared/constants.js"></script>
+    <script src="~/js/core/api-client.js"></script>
+    <script src="~/js/core/app-helper.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+        // ============================================================
+        // CANCEL ORDER 🔥 (المعدل النهائي)
+        // ============================================================
+        const cancelBtn = document.getElementById('cancelOrderBtn');
+
+        if (cancelBtn) {
+        cancelBtn.addEventListener('click', async function() {
+        const orderId = this.dataset.orderId;
+
+        const confirmCancel = confirm(
+        '⚠️ Are you sure you want to cancel this order?\n\n' +
+        'This action cannot be undone.'
+        );
+
+        if (!confirmCancel) return;
+
+        try {
+        this.disabled = true;
+        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cancelling...';
+
+        const response = await ApiClient.patch(`/api/Order/Cancel/${orderId}`);
+
+        console.log("📦 Cancel Response:", response);
+
+        if (response?.success) {
+        alert('✅ Order cancelled successfully!');
+        } else {
+        alert('⚠️ ' + (response?.message || 'Order cancelled, redirecting...'));
+        }
+
+        // 🔥强制执行 التوجيه (دائماً)
+        window.location.replace('/orders');
+
+        } catch (error) {
+        console.error('❌ Cancel error:', error);
+        alert('❌ Failed to cancel order. Please try again.');
+        this.disabled = false;
+        this.innerHTML = '<i class="fas fa-trash-alt"></i> Cancel Order';
+        }
+        });
+        }
+
+        });
+    </script>
+}

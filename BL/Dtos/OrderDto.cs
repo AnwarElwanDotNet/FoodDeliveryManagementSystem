@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Domain;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
@@ -32,6 +33,7 @@ namespace BL.Dtos
 
         [Range(0, 1000000, ErrorMessage = "TotalPriceRange")]
         public decimal TotalPrice { get; set; }
+        public OrderStatus Status { get; set; }
 
         public DateTime? AcceptedAt { get; set; }
         public DateTime? PreparingAt { get; set; }

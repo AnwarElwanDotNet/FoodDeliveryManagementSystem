@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using BL.Contract;
 using BL.Services;
+using BL.Services.Payment;
 using DAL.Contracts;
 using DAL.DBContext;
 using DAL.Repositories;
@@ -91,8 +92,12 @@ namespace WebApi.Services
             builder.Services.AddScoped<TokenService>();
             builder.Services.AddScoped<BL.Contract.IEmailSender, EmailSender>();
             builder.Services.AddHttpClient<ITranslationService, TranslationService>();
+            #endregion
 
-
+            #region PAYMENT GATEWAYS (مثل القديم بالضبط)
+            builder.Services.AddHttpClient<PayPalGateway>();
+            builder.Services.AddHttpClient<PaymobGateway>();
+            builder.Services.AddScoped<PaymentFactory>();
             #endregion
         }
     }

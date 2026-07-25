@@ -10,14 +10,13 @@ namespace DAL.Contracts
     {
         Task<T> GetByIdAsync(Guid id);
         Task<List<T>> GetAllAsync();
-        Task<T?> GetFirstOrDefault(Expression<Func<T, bool>> filter);
-        Task<List<T>> GetList(Expression<Func<T, bool>> filter);
+        Task<T?> GetFirstOrDefaultAsync(Expression<Func<T, bool>> filter);
+        Task<List<T>> GetListAsync(Expression<Func<T, bool>> filter);
         Task<List<T>> GetAllWithIncludeAsync(params Expression<Func<T, object>>[] includes);
-        Task AddAsync(T entity);
+        Task AddAsync(T entity, Guid userId);
         Task UpdateAsync(T entity);
         Task DeleteAsync(Guid id);
         Task ChangeStatusAsync(Guid id, Guid userId, RecordStatus recordStatus = RecordStatus.Deleted);
         IQueryable<T> GetTable();
-
     }
 }

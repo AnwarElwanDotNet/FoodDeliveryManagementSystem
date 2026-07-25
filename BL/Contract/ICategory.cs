@@ -12,6 +12,6 @@ namespace BL.Contract
         Task<List<CategoryDto>> GetAllWithImagesAsync();
         Task<Guid> SaveAsync(CategoryDto dto, IFormFile? image);
         Task<CategoryDto?> GetForEditAsync(Guid id);
-
+        Task<List<CategoryDto>> GetPromotionalBannersAsync(int count = 3);
     }
 }

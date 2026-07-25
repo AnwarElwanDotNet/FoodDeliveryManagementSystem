@@ -3,19 +3,23 @@ using BL.Contract;
 using BL.Dtos;
 using Domain;
 using FoodDeliverySystem.Areas.admin.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FoodDeliverySystem.Areas.admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin,Restaurant")]
     public class RestaurantController : Controller
     {
         private readonly IRestaurant _restaurant;
         private readonly IMapper _mapper;
-        public RestaurantController(IRestaurant restaurant, IMapper mapper)
+        private readonly Iorder _orderService;
+        public RestaurantController(IRestaurant restaurant, IMapper mapper, Iorder orderService)
         {
             _restaurant = restaurant;
             _mapper = mapper;
+            _orderService = orderService;
         }
         public async Task<IActionResult> Index()
         {
@@ -33,6 +37,7 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
 
 
         // ================= EDIT (GET) =================
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(Guid? id)
         {
             try
@@ -56,9 +61,29 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
             }
         }
 
+
+        // ================= RESTAURANT ORDERS =================
+        [Authorize(Roles = "Admin,Restaurant")]
+        public async Task<IActionResult> RestaurantOrders(Guid restaurantId)
+        {
+            try
+            {
+                var orders = await _orderService.GetOrdersByRestaurantAsync(restaurantId);
+
+                ViewBag.RestaurantId = restaurantId;
+
+                return View(orders);
+            }
+            catch
+            {
+                throw;
+            }
+        }
+
         // ================= SAVE =================
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Save(RestaurantCreateVM vm)
         {
             try
@@ -80,6 +105,7 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
 
 
         // ================= SOFT DELETE =================
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(Guid? id)
         {
             try
@@ -88,7 +114,7 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
                     return RedirectToAction("Index", "Error",
                         new { message = "Invalid Restaurant ID" });
 
-                var result = await _restaurant.ChangeStatus(id.Value, RecordStatus.Deleted);
+                var result = await _restaurant.ChangeStatusAsync(id.Value, RecordStatus.Deleted);
 
                 if (!result)
                     return RedirectToAction("Index", "Error",

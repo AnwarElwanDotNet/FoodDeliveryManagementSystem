@@ -3,14 +3,21 @@
 @{
     ViewData["Title"] = "Edit Profile";
 }
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+@inject IStringLocalizer<Messages> Messages
 
 <div class="edit-profile-page">
 
     <!-- HERO -->
     <section class="hero-section">
         <div class="container">
-            <h1>Edit Profile</h1>
-            <p>Update your personal information</p>
+            <h1>@UiLabels["Edit Profile"]</h1>
+            <p>@UiLabels["Update your personal information"]</p>
         </div>
     </section>
 
@@ -28,29 +35,29 @@
 
                         <!-- First Name -->
                         <div class="input-box">
-                            <label>First Name</label>
-                            <input asp-for="FirstName" class="input" placeholder="Enter first name" />
+                            <label>@Labels["First Name"]</label>
+                            <input asp-for="FirstName" class="input" placeholder="@UiLabels["Enter first name"]" />
                             <span asp-validation-for="FirstName" class="error"></span>
                         </div>
 
                         <!-- Last Name -->
                         <div class="input-box">
-                            <label>Last Name</label>
-                            <input asp-for="LastName" class="input" placeholder="Enter last name" />
+                            <label>@Labels["Last Name"]</label>
+                            <input asp-for="LastName" class="input" placeholder="@UiLabels["Enter last name"]" />
                             <span asp-validation-for="LastName" class="error"></span>
                         </div>
 
                         <!-- Phone -->
                         <div class="input-box full">
-                            <label>Phone</label>
-                            <input asp-for="Phone" class="input" placeholder="Enter phone number" />
+                            <label>@Labels["Phone"]</label>
+                            <input asp-for="Phone" class="input" placeholder="@UiLabels["Enter phone number"]" />
                             <span asp-validation-for="Phone" class="error"></span>
                         </div>
 
                     </div>
 
                     <button type="submit" class="save-btn">
-                        Save Changes
+                        @Labels["Save Changes"]
                     </button>
 
                 </form>

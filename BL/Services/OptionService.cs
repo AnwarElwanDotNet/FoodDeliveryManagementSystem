@@ -9,13 +9,14 @@ namespace BL.Services
     public class OptionService : BaseService<TbOption, OptionDto>, IOption
     {
         private readonly ITableRepository<TbOption> _optionRepo;
-
+        private readonly IUserService _userService;
         public OptionService(
             ITableRepository<TbOption> repo,
             IMapper mapper,IUserService userService)
             : base(repo, mapper, userService)
         {
             _optionRepo = repo;
+            _userService = userService;
         }
 
         // ===================== SAVE =====================
@@ -32,7 +33,7 @@ namespace BL.Services
             // ===================== CREATE =====================
             if (dto.Id == Guid.Empty)
             {
-                var exists = await _optionRepo.GetFirstOrDefault(x =>
+                var exists = await _optionRepo.GetFirstOrDefaultAsync(x =>
                     x.Name == name &&
                     x.CurrentState == (int)RecordStatus.Active);
 
@@ -45,8 +46,8 @@ namespace BL.Services
                     CurrentState = (int)RecordStatus.Active,
                     CreatedDate = DateTime.UtcNow
                 };
-
-                await _optionRepo.AddAsync(newEntity);
+                var userId = _userService.GetLoggedInUser();
+                await _optionRepo.AddAsync(newEntity, userId);
 
                 return newEntity.Id;
             }
@@ -57,7 +58,7 @@ namespace BL.Services
             if (entity == null || entity.CurrentState == (int)RecordStatus.Deleted)
                 return Guid.Empty;
 
-            var duplicate = await _optionRepo.GetFirstOrDefault(x =>
+            var duplicate = await _optionRepo.GetFirstOrDefaultAsync(x =>
                 x.Id != dto.Id &&
                 x.Name == name &&
                 x.CurrentState == (int)RecordStatus.Active);

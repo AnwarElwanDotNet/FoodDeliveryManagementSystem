@@ -32,10 +32,10 @@ namespace BL.Services
         public async Task<List<DriverDto>> GetAllWithImagesAsync()
         {
             var drivers = await _repo.GetAllAsync();
-            
+
             var images = await _imageService.GetAllAsync();
 
-            // 🔥 Safe + no duplicate crash
+            //  Safe + no duplicate crash
             var driverImages = images
                 .Where(i => i.EntityType == ImageType.Driver && i.IsMain)
                 .GroupBy(i => i.EntityId)
@@ -109,7 +109,7 @@ namespace BL.Services
             // ================= CREATE =================
             if (dto.Id == Guid.Empty)
             {
-                var GetDriver = await _repo.GetFirstOrDefault(a =>
+                var GetDriver = await _repo.GetFirstOrDefaultAsync(a =>
                     a.DriverAname == nameA ||
                     a.DriverEname == nameE ||
                     a.Phone == phone
@@ -123,7 +123,7 @@ namespace BL.Services
             // ================= UPDATE =================
             else
             {
-                var CheckDriver = await _repo.GetFirstOrDefault(a => a.Id == dto.Id);
+                var CheckDriver = await _repo.GetFirstOrDefaultAsync(a => a.Id == dto.Id);
 
                 if (CheckDriver == null)
                     return Guid.Empty;
@@ -131,7 +131,7 @@ namespace BL.Services
                 if (CheckDriver.CurrentState == (int)RecordStatus.Deleted)
                     return Guid.Empty;
 
-                var CheckDuplicate = await _repo.GetFirstOrDefault(a =>
+                var CheckDuplicate = await _repo.GetFirstOrDefaultAsync(a =>
           (
               a.Phone == phone
               || (a.DriverAname == nameA && a.DriverEname == nameE)
@@ -159,6 +159,30 @@ namespace BL.Services
             }
 
             return id;
+        }
+
+        // ===================== GET AVAILABLE DRIVERS WITH IMAGES =====================
+        public async Task<List<DriverDto>> GetAvailableDriversWithImagesAsync()
+        {
+            var availableDrivers = await _repo.GetListAsync(d =>
+                d.CurrentState == (int)RecordStatus.Active &&
+                d.IsOnline == true &&
+                d.IsBusy == false
+            );
+
+            var images = await _imageService.GetAllAsync();
+
+            var driverImages = images
+                .Where(i => i.EntityType == ImageType.Driver && i.IsMain)
+                .GroupBy(i => i.EntityId)
+                .ToDictionary(g => g.Key, g => g.First().ImageUrl);
+
+            return availableDrivers.Select(c => new DriverDto
+            {
+                Id = c.Id,
+                DriverAname = c.DriverAname,
+                ImageUrl = driverImages.TryGetValue(c.Id, out var img) ? img : "/images/no-image.png"
+            }).ToList();
         }
     }
 }

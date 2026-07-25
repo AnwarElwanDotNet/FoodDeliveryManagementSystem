@@ -2,11 +2,13 @@
 using BL.Contract;
 using BL.Dtos;
 using FoodDeliverySystem.Areas.Admin.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FoodDeliverySystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class CategoryController : Controller
     {
         private readonly ICategory _category;
@@ -70,7 +72,6 @@ namespace FoodDeliverySystem.Areas.Admin.Controllers
 
                 var result = await _category.SaveAsync(dto, vm.ImageFile);
 
-                // 🔥 تحسين مهم: التعامل مع الفشل بدل ما نكمل silently
                 if (result == Guid.Empty)
                     return RedirectToAction("Index", "Error",
                         new { message = "Failed to save category (duplicate or invalid data)" });

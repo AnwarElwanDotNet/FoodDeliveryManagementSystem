@@ -315,4 +315,25 @@
   <data name="PaymentStatus" xml:space="preserve">
     <value>حالة الدفع</value>
   </data>
+  <data name="Full AddressAr" xml:space="preserve">
+    <value>العنوان بالكامل بالعربية</value>
+  </data>
+  <data name="Full AddressEn" xml:space="preserve">
+    <value>العنوان بالكامل بالانجليزية</value>
+  </data>
+  <data name="User Name" xml:space="preserve">
+    <value>اسم المستخدم</value>
+  </data>
+  <data name="Order ID" xml:space="preserve">
+    <value>معرف الطلب</value>
+  </data>
+  <data name="Customer &amp; Contact" xml:space="preserve">
+    <value>العميل وبيانات الاتصال</value>
+  </data>
+  <data name="User (Email Address)" xml:space="preserve">
+    <value>المستخدم (البريد الإلكتروني)</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>الصلاحية / الدور (Roles)</value>
+  </data>
 </root>

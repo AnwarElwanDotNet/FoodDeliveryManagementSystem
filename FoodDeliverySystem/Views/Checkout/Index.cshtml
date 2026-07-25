@@ -1,0 +1,588 @@
+﻿@using BL.Dtos
+@{
+    ViewData["Title"] = "Checkout";
+    Layout = "_Layout";
+    var addresses = ViewBag.Addresses as List<AddressDto> ?? new List<AddressDto>();
+}
+
+<style>
+    /* ============================================================
+                   CHECKOUT PAGE - PREMIUM DESIGN (نفس التصميم بالضبط)
+                   ============================================================ */
+    :root {
+        --primary: #ff6b35;
+        --primary-dark: #e55a2b;
+        --primary-light: #fff0e8;
+        --secondary: #2d2d3f;
+        --accent: #ffd700;
+        --text-primary: #1a1a2e;
+        --text-secondary: #6b7280;
+        --text-light: #9ca3af;
+        --bg: #f8f9fc;
+        --white: #ffffff;
+        --border: #e5e7eb;
+        --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+        --shadow-md: 0 8px 30px rgba(0,0,0,0.10);
+        --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+        --radius: 16px;
+        --radius-sm: 10px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+                   FIX: Adjust spacing for fixed navbar
+                   ============================================================ */
+    .checkout-page-wrapper {
+        padding-top: 20px;
+        padding-bottom: 50px;
+        min-height: calc(100vh - 180px);
+    }
+
+    /* ============================================================
+                   HEADER (نفس التصميم)
+                   ============================================================ */
+    .checkout-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--border);
+    }
+
+        .checkout-header .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--text-primary);
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+            .checkout-header .logo span {
+                color: var(--primary);
+            }
+
+        .checkout-header .steps {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+            .checkout-header .steps .step {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .checkout-header .steps .step .circle {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    background: var(--border);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--text-light);
+                    transition: var(--transition);
+                }
+
+                .checkout-header .steps .step.active .circle {
+                    background: var(--primary);
+                    color: var(--white);
+                    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+                }
+
+                .checkout-header .steps .step .line {
+                    width: 40px;
+                    height: 2px;
+                    background: var(--border);
+                }
+
+                .checkout-header .steps .step.active .line {
+                    background: var(--primary);
+                }
+
+    /* ============================================================
+                   GRID (نفس التصميم)
+                   ============================================================ */
+    .checkout-grid {
+        display: grid;
+        grid-template-columns: 1fr 480px;
+        gap: 32px;
+    }
+
+    /* ============================================================
+                   LEFT COLUMN (نفس التصميم)
+                   ============================================================ */
+    .checkout-left {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    /* ===== SECTION CARD (نفس التصميم) ===== */
+    .section-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+        transition: var(--transition);
+    }
+
+        .section-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: transparent;
+        }
+
+        .section-card .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .section-card .section-title i {
+                color: var(--primary);
+                font-size: 20px;
+            }
+
+            .section-card .section-title .badge-count {
+                background: var(--primary-light);
+                color: var(--primary);
+                font-size: 12px;
+                font-weight: 700;
+                padding: 2px 12px;
+                border-radius: 20px;
+                margin-left: auto;
+            }
+
+    /* ===== PAYMENT METHOD (نفس التصميم) ===== */
+    .payment-methods {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .payment-method {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+        .payment-method:hover {
+            border-color: var(--primary);
+        }
+
+        .payment-method.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .payment-method i {
+            font-size: 20px;
+            color: var(--text-secondary);
+        }
+
+        .payment-method.active i {
+            color: var(--primary);
+        }
+
+    /* ============================================================
+                   RIGHT COLUMN - ORDER SUMMARY (نفس التصميم)
+                   ============================================================ */
+    .order-summary {
+        position: sticky;
+        top: 100px;
+        align-self: flex-start;
+    }
+
+        .order-summary .summary-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        .order-summary .summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+            .order-summary .summary-header h3 {
+                font-size: 20px;
+                font-weight: 800;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .order-summary .summary-header .item-count {
+                background: var(--primary);
+                color: var(--white);
+                font-size: 12px;
+                font-weight: 700;
+                padding: 2px 12px;
+                border-radius: 20px;
+            }
+
+    .order-items {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 200px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+        .order-items::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .order-items::-webkit-scrollbar-track {
+            background: var(--bg);
+            border-radius: 4px;
+        }
+
+        .order-items::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        font-size: 14px;
+        color: var(--text-secondary);
+    }
+
+        .order-item .item-name {
+            font-weight: 500;
+        }
+
+        .order-item .item-price {
+            font-weight: 600;
+        }
+
+    /* ===== TOTALS (نفس التصميم) ===== */
+    .totals {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 2px solid var(--border);
+    }
+
+        .totals .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+            .totals .row.subtotal {
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+
+            .totals .row.delivery {
+                border-bottom: 1px dashed var(--border);
+                padding-bottom: 10px;
+            }
+
+            .totals .row.total {
+                font-size: 22px;
+                font-weight: 900;
+                color: var(--text-primary);
+                padding-top: 10px;
+                border-top: 2px solid var(--border);
+                margin-top: 4px;
+            }
+
+                .totals .row.total .amount {
+                    color: var(--primary);
+                }
+
+            .totals .row .label {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+                .totals .row .label i {
+                    font-size: 14px;
+                    color: var(--text-light);
+                }
+
+    /* ===== CONFIRM BUTTON (نفس التصميم) ===== */
+    .confirm-btn {
+        width: 100%;
+        padding: 16px;
+        background: var(--primary);
+        color: var(--white);
+        border: none;
+        border-radius: var(--radius-sm);
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+        box-shadow: 0 4px 20px rgba(255, 107, 53, 0.35);
+    }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.45);
+            background: var(--primary-dark);
+        }
+
+        .confirm-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .confirm-btn .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top: 2px solid var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+            .confirm-btn .spinner.active {
+                display: inline-block;
+            }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .secure-text {
+        text-align: center;
+        font-size: 12px;
+        color: var(--text-light);
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+        .secure-text i {
+            color: var(--primary);
+        }
+
+    /* ============================================================
+                   RESPONSIVE (نفس التصميم)
+                   ============================================================ */
+    @@media (max-width: 1024px) {
+        .checkout-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .order-summary {
+            position: static;
+        }
+    }
+
+    @@media (max-width: 640px) {
+        .checkout-page-wrapper {
+            padding-top: 16px;
+            padding-bottom: 30px;
+        }
+
+        .checkout-header {
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+            .checkout-header .steps {
+                flex-wrap: wrap;
+                gap: 8px;
+                font-size: 12px;
+            }
+
+                .checkout-header .steps .step .line {
+                    width: 20px;
+                }
+
+        .section-card {
+            padding: 20px;
+        }
+
+        .payment-methods {
+            grid-template-columns: 1fr;
+        }
+
+        .order-summary .summary-card {
+            padding: 20px;
+        }
+
+        .totals .row.total {
+            font-size: 18px;
+        }
+
+        .checkout-header .logo {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<!-- ============================================================
+    CHECKOUT PAGE - MAIN CONTENT (نفس التصميم)
+    ============================================================ -->
+<div class="checkout-page-wrapper">
+
+    <div class="container">
+
+        <!-- ===== HEADER (نفس التصميم) ===== -->
+        <header class="checkout-header">
+            <a href="/" class="logo text-decoration-none">
+                <i class="fas fa-utensils" style="color:var(--primary);"></i>
+                Food<span>Wagon</span>
+            </a>
+            <div class="steps">
+                <div class="step active">
+                    <span class="circle">1</span>
+                    <span>Cart</span>
+                </div>
+                <span class="line"></span>
+                <div class="step">
+                    <span class="circle">2</span>
+                    <span>Checkout</span>
+                </div>
+                <span class="line"></span>
+                <div class="step">
+                    <span class="circle">3</span>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== GRID (نفس التصميم) ===== -->
+        <div class="checkout-grid">
+
+            <!-- ===== LEFT COLUMN (نفس التصميم) ===== -->
+            <div class="checkout-left">
+
+                <!-- ===== PAYMENT METHOD ===== -->
+                <section class="section-card">
+                    <div class="section-title">
+                        <i class="fas fa-credit-card"></i>
+                        Payment Method
+                    </div>
+
+                    <div class="payment-methods" id="paymentMethods">
+                        <div class="payment-method active" data-method="CASH">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Cash on Delivery
+                        </div>
+                        <div class="payment-method" data-method="ONLINE">
+                            <i class="fas fa-credit-card"></i>
+                            Online Payment
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- ===== RIGHT COLUMN - ORDER SUMMARY (نفس التصميم) ===== -->
+            <aside class="order-summary">
+                <div class="summary-card">
+
+                    <div class="summary-header">
+                        <h3><i class="fas fa-receipt" style="color:var(--primary);"></i> Order Summary</h3>
+                        <span class="item-count" id="itemCount">0 items</span>
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="order-items" id="checkoutSummary">
+                        <!-- سيتم ملؤها بواسطة JS -->
+                    </div>
+
+                    <!-- 🔥 العنصر المضاف (مخفي) -->
+                    <div id="checkoutTotal" style="display: none;"></div>
+
+                    <!-- Totals -->
+                    <div class="totals" id="totalsContainer">
+                        <div class="row subtotal">
+                            <span class="label"><i class="fas fa-shopping-bag"></i> Subtotal</span>
+                            <span id="subtotalAmount">0.00 EGP</span>
+                        </div>
+                        <div class="row delivery">
+                            <span class="label"><i class="fas fa-truck"></i> Delivery Fee</span>
+                            <span id="deliveryFeeAmount">0.00 EGP</span>
+                        </div>
+                        <div class="row total">
+                            <span class="label"><i class="fas fa-total"></i> Total</span>
+                            <span class="amount" id="totalAmount">0.00 EGP</span>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Button -->
+                    <button class="confirm-btn" id="confirmOrderBtn">
+                        <i class="fas fa-lock"></i>
+                        <span id="confirmBtnText">Confirm Order</span>
+                        <span class="spinner" id="confirmSpinner"></span>
+                    </button>
+
+                    <div class="secure-text">
+                        <i class="fas fa-shield-alt"></i>
+                        Your order is secure and protected
+                    </div>
+
+                </div>
+            </aside>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+@section Scripts{
+    <script src="~/js/shared/constants.js"></script>
+    <script src="~/js/core/api-client.js"></script>
+    <script src="~/js/core/app-helper.js"></script>
+    <script src="~/js/services/order-service.js"></script>
+    <script src="~/js/services/cart-service.js"></script>
+    <script src="~/js/services/payment-service.js"></script>
+    <script src="~/js/pages/checkout-page.js"></script>
+    }

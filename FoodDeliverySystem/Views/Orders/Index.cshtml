@@ -1,0 +1,264 @@
+﻿@{
+    ViewData["Title"] = "My Orders";
+    Layout = "_Layout";
+}
+
+<style>
+    /* ============================================================
+           ORDERS PAGE - PREMIUM DESIGN
+           ============================================================ */
+    .orders-page-wrapper {
+        padding-top: 30px;
+        padding-bottom: 60px;
+        min-height: calc(100vh - 200px);
+    }
+
+        .orders-page-wrapper .page-header {
+            margin-bottom: 32px;
+        }
+
+            .orders-page-wrapper .page-header h1 {
+                font-size: 28px;
+                font-weight: 900;
+                color: #1a1a2e;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+                .orders-page-wrapper .page-header h1 i {
+                    color: #ff6b35;
+                }
+
+            .orders-page-wrapper .page-header p {
+                color: #6b7280;
+                font-size: 15px;
+                margin-top: 4px;
+            }
+
+    .order-card {
+        transition: all 0.3s ease;
+        border: 1px solid #e5e7eb;
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 16px;
+    }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+            border-color: #ff6b35;
+        }
+
+        .order-card .order-number {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1a1a2e;
+        }
+
+            .order-card .order-number small {
+                font-weight: 400;
+                font-size: 13px;
+                color: #9ca3af;
+            }
+
+        .order-card .order-status {
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+            .order-card .order-status.pending {
+                background: #fff5e0;
+                color: #ff9f0d;
+            }
+
+            .order-card .order-status.accepted {
+                background: #e0f7fa;
+                color: #00838f;
+            }
+
+            .order-card .order-status.preparing {
+                background: #e3f2fd;
+                color: #1565c0;
+            }
+
+            .order-card .order-status.delivered {
+                background: #e8f5e9;
+                color: #2e7d32;
+            }
+
+            .order-card .order-status.cancelled {
+                background: #fce4ec;
+                color: #c62828;
+            }
+
+        .order-card .order-total {
+            font-weight: 800;
+            font-size: 18px;
+            color: #ff6b35;
+        }
+
+        .order-card .order-date {
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        .order-card .btn-details {
+            padding: 8px 20px;
+            border: 2px solid #ff6b35;
+            border-radius: 10px;
+            color: #ff6b35;
+            font-weight: 700;
+            font-size: 13px;
+            background: transparent;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .order-card .btn-details:hover {
+                background: #ff6b35;
+                color: #ffffff;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 20px rgba(255, 107, 53, 0.35);
+            }
+
+        .order-card .order-items-preview {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+            .order-card .order-items-preview .item-tag {
+                background: #f3f4f6;
+                padding: 2px 12px;
+                border-radius: 12px;
+                font-size: 12px;
+                color: #6b7280;
+            }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+        .empty-state i {
+            font-size: 72px;
+            color: #e5e7eb;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .empty-state h3 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .empty-state .btn-browse {
+            display: inline-block;
+            padding: 14px 40px;
+            background: #ff6b35;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.35);
+        }
+
+            .empty-state .btn-browse:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 30px rgba(255, 107, 53, 0.45);
+            }
+
+    /* ===== RESPONSIVE ===== */
+    @@media (max-width: 768px) {
+        .orders-page-wrapper {
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+
+            .orders-page-wrapper .page-header h1 {
+                font-size: 22px;
+            }
+
+        .order-card .card-body {
+            padding: 16px !important;
+        }
+
+        .order-card .order-total {
+            font-size: 16px;
+        }
+
+        .order-card .btn-details {
+            padding: 6px 16px;
+            font-size: 12px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .orders-page-wrapper .page-header h1 {
+            font-size: 20px;
+        }
+
+        .order-card .d-flex {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 8px;
+        }
+    }
+</style>
+
+<!-- ============================================================
+    ORDERS PAGE - MAIN CONTENT
+    ============================================================ -->
+<div class="orders-page-wrapper">
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="page-header">
+            <h1>
+                <i class="fas fa-list"></i>
+                My Orders
+            </h1>
+            <p>Track and manage all your orders</p>
+        </div>
+
+        <!-- ===== ORDERS CONTAINER ===== -->
+        <div id="ordersContainer">
+            <!-- سيتم ملؤها بواسطة JS -->
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+@section Scripts {
+    <script src="~/js/shared/constants.js"></script>
+    <script src="~/js/core/api-client.js"></script>
+    <script src="~/js/core/app-helper.js"></script>
+    <script src="~/js/services/order-service.js"></script>
+    <script src="~/js/pages/orders-page.js"></script>
+}

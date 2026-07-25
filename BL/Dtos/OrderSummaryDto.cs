@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Domain;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
@@ -24,5 +25,7 @@ namespace BL.Dtos
 
         [Required(ErrorMessage = "CreatedDateRequired")]
         public DateTime CreatedDate { get; set; }
+        public OrderStatus Status { get; set; }
+
     }
 }

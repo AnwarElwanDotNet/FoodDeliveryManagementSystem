@@ -1,10 +1,13 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<Labels> Labels
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Restaurant Details | FoodWagon</title>
+    <title>@Labels["Restaurant Details"] | FoodWagon</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
             :root {
@@ -320,7 +323,8 @@
                 transition: all .2s;
             }
 
-                .cat-tab.active, .cat-tab:hover {
+                .cat-tab.active,
+                .cat-tab:hover {
                     background: var(--orange);
                     border-color: var(--orange);
                     color: #fff;
@@ -799,6 +803,8 @@
 
             .modal-body {
                 padding: 24px;
+                max-height: 70vh;
+                overflow-y: auto;
             }
 
             .modal-name {
@@ -821,11 +827,33 @@
                 margin: 18px 0 10px;
             }
 
+            /* ✅ التعديل الأساسي - Scroll للـ Options */
             .modal-opts {
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
+                max-height: 200px;
+                overflow-y: auto;
+                padding-right: 6px;
             }
+
+                .modal-opts::-webkit-scrollbar {
+                    width: 5px;
+                }
+
+                .modal-opts::-webkit-scrollbar-track {
+                    background: #f1f1f1;
+                    border-radius: 4px;
+                }
+
+                .modal-opts::-webkit-scrollbar-thumb {
+                    background: var(--orange);
+                    border-radius: 4px;
+                }
+
+                    .modal-opts::-webkit-scrollbar-thumb:hover {
+                        background: var(--orange-dark);
+                    }
 
             .modal-opt {
                 display: flex;
@@ -836,9 +864,11 @@
                 border-radius: 10px;
                 cursor: pointer;
                 transition: all .15s;
+                flex-shrink: 0;
             }
 
-                .modal-opt:hover, .modal-opt.selected {
+                .modal-opt:hover,
+                .modal-opt.selected {
                     border-color: var(--orange);
                     background: var(--orange-light);
                 }
@@ -856,6 +886,7 @@
                 accent-color: var(--orange);
                 width: 16px;
                 height: 16px;
+                cursor: pointer;
             }
 
             .modal-opt-price {
@@ -864,12 +895,18 @@
                 color: var(--orange);
             }
 
+            /* ✅ تثبيت الـ Footer في أسفل المودال */
             .modal-footer {
                 display: flex;
                 align-items: center;
                 gap: 14px;
                 padding: 16px 24px;
                 border-top: 1px solid var(--border);
+                background: var(--white);
+                position: sticky;
+                bottom: 0;
+                z-index: 5;
+                border-radius: 0 0 18px 18px;
             }
 
             .modal-qty {
@@ -889,7 +926,19 @@
                     cursor: pointer;
                     color: var(--text-dark);
                     padding: 0 4px;
+                    width: 28px;
+                    height: 28px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 4px;
+                    transition: background 0.2s;
                 }
+
+                    .modal-qty button:hover {
+                        background: var(--orange-light);
+                        color: var(--orange);
+                    }
 
                 .modal-qty span {
                     font-size: 16px;
@@ -935,7 +984,12 @@
                 align-items: center;
                 justify-content: center;
                 z-index: 10;
+                transition: background 0.2s;
             }
+
+                .modal-close:hover {
+                    background: rgba(0,0,0,.6);
+                }
 
             /* ===== TOAST ===== */
             .toast {
@@ -966,7 +1020,7 @@
                 }
 
             /* ===== RESPONSIVE ===== */
-           @@media (max-width: 900px) {
+            @@media (max-width: 900px) {
                 .content-grid {
                     grid-template-columns: 1fr;
                 }
@@ -999,6 +1053,41 @@
                 .rating-overview {
                     flex-direction: column;
                     gap: 20px;
+                }
+
+                .modal-body {
+                    padding: 16px;
+                    max-height: 60vh;
+                }
+
+                .modal-opts {
+                    max-height: 150px;
+                }
+
+                .modal-footer {
+                    flex-direction: column;
+                    gap: 10px;
+                    padding: 12px 16px;
+                }
+
+                .modal-qty {
+                    width: 100%;
+                    justify-content: center;
+                }
+
+                .modal-add-btn {
+                    width: 100%;
+                }
+
+                .modal {
+                    max-width: 95%;
+                    margin: 10px;
+                }
+            }
+
+            @@media (max-width: 400px) {
+                .modal-opts {
+                    max-height: 120px;
                 }
             }
     </style>
@@ -1183,14 +1272,8 @@
 </body>
 </html>
 
-
-
-
 @section Scripts {
-   
-
-
-    <script src="~/js/core/constants.js"></script>
+    <script src="~/js/shared/constants.js"></script>
     <script src="~/js/core/api-client.js"></script>
     <script src="~/js/core/app-helper.js"></script>
     <script src="~/js/core/debug.js"></script>
@@ -1198,7 +1281,6 @@
     <script src="~/js/services/restaurant-service.js"></script>
     <script src="~/js/services/menu-service.js"></script>
     <script src="~/js/services/cart-service.js"></script>
-    <script src="~/js/pages/cart-page.js"></script>
 
     <script src="~/js/pages/restaurant-details-page.js"></script>
 }

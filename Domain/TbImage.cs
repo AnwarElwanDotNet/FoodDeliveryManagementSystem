@@ -8,9 +8,9 @@ namespace Domain
     {
         public string ImageUrl { get; set; } = null!;
 
-        public ImageType EntityType { get; set; } // نوع الكيان
+        public ImageType EntityType { get; set; }
 
-        public Guid EntityId { get; set; } // Id الكيان
+        public Guid EntityId { get; set; } 
 
         public bool IsMain { get; set; }
 

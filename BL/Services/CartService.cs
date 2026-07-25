@@ -12,12 +12,14 @@ namespace BL.Services
         private readonly ITableRepository<TbCartItem> _cartItemRepo;
         private readonly ITableRepository<TbCartItemOption> _cartItemOptionRepo;
         private readonly IViewRepository<CartSummaryView> _viewRepo;
-
+        private readonly ITableRepository<TbOption> _optionRepo; 
+        private readonly IUserService _userService;
         public CartService(
             ITableRepository<TbCart> repo,
             ITableRepository<TbCartItem> cartItemRepo,
             ITableRepository<TbCartItemOption> cartItemOptionRepo,
             IViewRepository<CartSummaryView> viewRepository,
+            ITableRepository<TbOption> optionRepo, 
             IMapper mapper,
             IUserService userService
         ) : base(repo, mapper, userService)
@@ -26,11 +28,14 @@ namespace BL.Services
             _cartItemRepo = cartItemRepo;
             _cartItemOptionRepo = cartItemOptionRepo;
             _viewRepo = viewRepository;
+            _optionRepo = optionRepo; 
+            _userService = userService;
         }
 
         public async Task<List<CartSummaryView>> GetAllCarts()
         {
             return await _viewRepo.GetAllAsync();
+
         }
 
         // ===================== SAVE CART (ONE CALL) =====================
@@ -39,8 +44,7 @@ namespace BL.Services
             if (userId == Guid.Empty || dto == null || dto.RestaurantId == Guid.Empty)
                 return Guid.Empty;
 
-            // ===== 1. شوف لو فيه cart موجود للـ user والـ restaurant ده =====
-            var existingCart = await _repo.GetFirstOrDefault(c =>
+            var existingCart = await _repo.GetFirstOrDefaultAsync(c =>
                 c.UserId == userId &&
                 c.RestaurantId == dto.RestaurantId &&
                 c.CurrentState == (int)RecordStatus.Active
@@ -50,16 +54,13 @@ namespace BL.Services
 
             if (existingCart != null)
             {
-                // كارت موجود → امسح الـ items القديمة
-                var oldItems = await _cartItemRepo.GetAllAsync();
-                var itemsToDelete = oldItems.Where(i => i.CartId == existingCart.Id).ToList();
+                var oldItems = await _cartItemRepo.GetListAsync(i => i.CartId == existingCart.Id);
 
-                foreach (var oldItem in itemsToDelete)
+                foreach (var oldItem in oldItems)
                 {
-                    var oldOptions = await _cartItemOptionRepo.GetAllAsync();
-                    var optionsToDelete = oldOptions.Where(o => o.CartItemId == oldItem.Id).ToList();
+                    var oldOptions = await _cartItemOptionRepo.GetListAsync(o => o.CartItemId == oldItem.Id);
 
-                    foreach (var opt in optionsToDelete)
+                    foreach (var opt in oldOptions)
                         await _cartItemOptionRepo.DeleteAsync(opt.Id);
 
                     await _cartItemRepo.DeleteAsync(oldItem.Id);
@@ -69,21 +70,20 @@ namespace BL.Services
             }
             else
             {
-                // ===== 2. إنشاء Cart جديد =====
                 var newCart = new TbCart
                 {
                     Id = Guid.NewGuid(),
                     UserId = userId,
                     RestaurantId = dto.RestaurantId,
                     CreatedDate = DateTime.UtcNow,
+                    CreatedBy = userId,
                     CurrentState = (int)RecordStatus.Active
                 };
-
-                await _repo.AddAsync(newCart);
+                var UserId = _userService.GetLoggedInUser();
+                await _repo.AddAsync(newCart, UserId);
                 cartId = newCart.Id;
             }
 
-            // ===== 3. أضف الـ items والـ options =====
             foreach (var item in dto.Items)
             {
                 var cartItem = new TbCartItem
@@ -93,23 +93,33 @@ namespace BL.Services
                     MenuItemId = item.MenuItemId,
                     Quantity = item.Quantity,
                     CreatedDate = DateTime.UtcNow,
+                    CreatedBy = userId,
                     CurrentState = (int)RecordStatus.Active
                 };
-
-                await _cartItemRepo.AddAsync(cartItem);
+                var UserId = _userService.GetLoggedInUser();
+                await _cartItemRepo.AddAsync(cartItem, UserId);
 
                 foreach (var optionId in item.OptionIds)
                 {
-                    var cartItemOption = new TbCartItemOption
+                    var optionExists = await _optionRepo.GetByIdAsync(optionId);
+                    if (optionExists != null)
                     {
-                        Id = Guid.NewGuid(),
-                        CartItemId = cartItem.Id,
-                        OptionId = optionId,
-                        CreatedDate = DateTime.UtcNow,
-                        CurrentState = (int)RecordStatus.Active
-                    };
+                        var cartItemOption = new TbCartItemOption
+                        {
+                            Id = Guid.NewGuid(),
+                            CartItemId = cartItem.Id,
+                            OptionId = optionId,
+                            CreatedDate = DateTime.UtcNow,
+                            CreatedBy = userId,
+                            CurrentState = (int)RecordStatus.Active
+                        };
 
-                    await _cartItemOptionRepo.AddAsync(cartItemOption);
+                        await _cartItemOptionRepo.AddAsync(cartItemOption, UserId);
+                    }
+                    else
+                    {
+                        Console.WriteLine($"⚠️ OptionId {optionId} not found in database. Skipping...");
+                    }
                 }
             }
 

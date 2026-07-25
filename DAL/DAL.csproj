@@ -1,12 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+		<NoWarn>NU1903</NoWarn>
+		<!-- تجاهل تحذير AutoMapper مؤقتاً -->
 	</PropertyGroup>
 
 	<ItemGroup>
+		<!-- AutoMapper (معدل للإصدار 12.0.1) -->
 		<PackageReference Include="AutoMapper" Version="12.0.1" />
 	</ItemGroup>
 

@@ -348,4 +348,142 @@
   <data name="CloseTime" xml:space="preserve">
     <value>وقت الإغلاق</value>
   </data>
+  <data name="Customer Name" xml:space="preserve">
+    <value>اسم السائق</value>
+  </data>
+  <data name="Available Drivers" xml:space="preserve">
+    <value>السائقين المتاحين</value>
+  </data>
+  <data name="Choose a driver" xml:space="preserve">
+    <value>اختيار السائقين</value>
+  </data>
+  <data name="Update Email" xml:space="preserve">
+    <value>تعديل البريد الالكتروني</value>
+  </data>
+  <data name="New Email" xml:space="preserve">
+    <value>بريد الكتروني جديد</value>
+  </data>
+  <data name="Enter your new email" xml:space="preserve">
+    <value>ادخل بريد الكتروني جديد</value>
+  </data>
+  <data name="Back to Profile" xml:space="preserve">
+    <value>الرجوع الي الملف الشخصي</value>
+  </data>
+  <data name="Update Password" xml:space="preserve">
+    <value>تعديل كلمة المرور</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>حفظ الخيارات</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>الصلاحية</value>
+  </data>
+  <data name="Account Settings" xml:space="preserve">
+    <value>اعدادات الحساب</value>
+  </data>
+  <data name="My Addresses" xml:space="preserve">
+    <value>عنواني</value>
+  </data>
+  <data name="Manage your delivery locations" xml:space="preserve">
+    <value>إدارة عناوين التوصيل</value>
+  </data>
+  <data name="Add New Address" xml:space="preserve">
+    <value>اضافة عنوان جديد</value>
+  </data>
+  <data name="Add Address" xml:space="preserve">
+    <value>اضافة عنوان</value>
+  </data>
+  <data name="Enter your address" xml:space="preserve">
+    <value>ادخل عنوانك</value>
+  </data>
+  <data name="Find Food" xml:space="preserve">
+    <value>اكتشف الطعام</value>
+  </data>
+  <data name="ال" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="Cart" xml:space="preserve">
+    <value>السلة</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>تسجيل خروج</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>الملف الشخصي</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>تسجيل دخول</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>اشتراك</value>
+  </data>
+  <data name="Restaurant Details" xml:space="preserve">
+    <value>تفاصيل المطعم</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="Today's Orders" xml:space="preserve">
+    <value>طلبات اليوم</value>
+  </data>
+  <data name="Total Active Orders" xml:space="preserve">
+    <value>الطلبات النشطة</value>
+  </data>
+  <data name="Today's Sales" xml:space="preserve">
+    <value>مبيعات اليوم</value>
+  </data>
+  <data name="Current Total Revenue" xml:space="preserve">
+    <value>إجمالي الدخل الحالي</value>
+  </data>
+  <data name="Active Orders" xml:space="preserve">
+    <value>الطلبات النشطة</value>
+  </data>
+  <data name="Preparing &amp; Delivering" xml:space="preserve">
+    <value>قيد التجهيز والتوصيل</value>
+  </data>
+  <data name="Completed Orders" xml:space="preserve">
+    <value>الطلبات المكتملة</value>
+  </data>
+  <data name="Delivered to Customers" xml:space="preserve">
+    <value>تم تسليمها للعملاء</value>
+  </data>
+  <data name="SalesStatisticsOverview" xml:space="preserve">
+    <value>نظرة عامة على إحصائيات المبيعات</value>
+  </data>
+  <data name="Trackyourdailyrevenueandsalesperformance" xml:space="preserve">
+    <value>تابع إيراداتك اليومية وأداء المبيعات</value>
+  </data>
+  <data name="Total Orders" xml:space="preserve">
+    <value>إجمالي الطلبات</value>
+  </data>
+  <data name="Total Revenue" xml:space="preserve">
+    <value>إجمالي الإيرادات</value>
+  </data>
+  <data name="Recent Orders" xml:space="preserve">
+    <value>الطلبات الأخيرة</value>
+  </data>
+  <data name="Latestactiveordersinthesystem" xml:space="preserve">
+    <value>أحدث الطلبات الجارية في النظام</value>
+  </data>
+  <data name="Show All" xml:space="preserve">
+    <value>عرض الكل</value>
+  </data>
+  <data name="Customer &amp; Contact" xml:space="preserve">
+    <value>العميل وبيانات الاتصال</value>
+  </data>
+  <data name="Delivery" xml:space="preserve">
+    <value>التوصيل</value>
+  </data>
+  <data name="No Role Assigned" xml:space="preserve">
+    <value>بدون صلاحية</value>
+  </data>
+  <data name="Edit Role" xml:space="preserve">
+    <value>تعديل الصلاحية</value>
+  </data>
+  <data name="Delete User" xml:space="preserve">
+    <value>حذف المستخدم</value>
+  </data>
+  <data name="No users have been registered yet." xml:space="preserve">
+    <value>لا يوجد مستخدمين مسجلين حتى الآن.</value>
+  </data>
 </root>

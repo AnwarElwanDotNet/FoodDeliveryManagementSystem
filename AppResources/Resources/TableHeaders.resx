@@ -315,4 +315,25 @@
   <data name="PaymentStatus" xml:space="preserve">
     <value>PaymentStatus</value>
   </data>
+  <data name="Full AddressAr" xml:space="preserve">
+    <value>Full AddressAr</value>
+  </data>
+  <data name="Full AddressEn" xml:space="preserve">
+    <value>Full AddressEn</value>
+  </data>
+  <data name="User Name" xml:space="preserve">
+    <value>User Name</value>
+  </data>
+  <data name="Order ID" xml:space="preserve">
+    <value>Order ID</value>
+  </data>
+  <data name="Customer &amp; Contact" xml:space="preserve">
+    <value>Customer &amp; Contact</value>
+  </data>
+  <data name="User (Email Address)" xml:space="preserve">
+    <value>User (Email Address)</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
 </root>

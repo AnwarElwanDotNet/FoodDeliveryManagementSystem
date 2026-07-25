@@ -48,6 +48,17 @@
     API: {
         AUTH: "/api/auth",
 
+        // تمت إضافة الـ Category هنا لتوحيد المسارات
+        CATEGORY: {
+            BASE: "/api/Category",
+            GET_ALL_WITH_IMAGES: "/api/Category/GetAllWithImages"
+        },
+
+        MENU_ITEM: {
+            BASE: "/api/MenuItem",
+            BY_CATEGORY: "/api/MenuItem/GetByCategory" // مجهز للفلترة اللي هنعملها
+        },
+
         RESTAURANT: {
             BASE: "/api/Restaurant",
             NEARBY: "/api/Restaurant/nearby"
@@ -73,6 +84,14 @@
         DEFAULT_PAGE_SIZE: 10,
         MAX_PAGE_SIZE: 50,
         DEFAULT_RADIUS_KM: 50
+    },
+
+    // =========================
+    // UI CONFIGURATION
+    // =========================
+    UI_CONFIG: {
+        CAROUSEL_INTERVAL: 10000,
+        DEFAULT_IMAGE_PLACEHOLDER: "/images/placeholder.png"
     },
 
     // =========================

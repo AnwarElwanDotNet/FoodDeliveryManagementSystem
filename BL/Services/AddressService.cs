@@ -41,12 +41,12 @@ namespace BL.Services
             var fullaAddress = dto.FullAaddress?.Trim();
             var fulleAddress = dto.FullEaddress?.Trim();
 
-            // 🔴 VALIDATION 1: required fields
+            //  VALIDATION 1: required fields
             if (string.IsNullOrWhiteSpace(fullaAddress) ||
                 string.IsNullOrWhiteSpace(fulleAddress))
                 return Guid.Empty;
 
-            // 🔴 VALIDATION 2: GPS MUST be valid
+            //  VALIDATION 2: GPS MUST be valid
             if (!GeoHelper.IsValidCoordinate(dto.Latitude, dto.Longitude))
                 return Guid.Empty;
 
@@ -55,10 +55,9 @@ namespace BL.Services
             // ================= CREATE =================
             if (dto.Id == Guid.Empty)
             {
-                // ✅ بيشيك بس على عناوين الـ user نفسه
                 dto.UserId = _userService.GetLoggedInUser();
 
-                var duplicate = await _repo.GetFirstOrDefault(a =>
+                var duplicate = await _repo.GetFirstOrDefaultAsync(a =>
                     a.UserId == dto.UserId &&
                     (a.FullAaddress == fullaAddress ||
                      a.FullEaddress == fulleAddress) &&
@@ -77,9 +76,9 @@ namespace BL.Services
                     existing.CurrentState == (int)RecordStatus.Deleted)
                     return Guid.Empty;
 
-                var duplicate = await _repo.GetFirstOrDefault(a =>
+                var duplicate = await _repo.GetFirstOrDefaultAsync(a =>
       a.Id != dto.Id &&
-      a.UserId == existing.UserId &&  // أضف السطر ده
+      a.UserId == existing.UserId && 
       (a.FullAaddress == fullaAddress ||
        a.FullEaddress == fulleAddress) &&
       a.CurrentState == (int)RecordStatus.Active);
@@ -111,7 +110,7 @@ namespace BL.Services
             if (address.CurrentState == 0)
                 return DeleteAddressResult.AlreadyDeleted;
 
-            var hasActiveOrders = await _orderRepo.GetFirstOrDefault(
+            var hasActiveOrders = await _orderRepo.GetFirstOrDefaultAsync(
                 o => o.AddressId == id &&
                      o.Status != OrderStatus.Delivered &&
                      o.Status != OrderStatus.Cancelled
@@ -120,14 +119,14 @@ namespace BL.Services
             if (hasActiveOrders != null)
                 return DeleteAddressResult.HasActiveOrders;
 
-            await ChangeStatus(address.Id, (int)RecordStatus.Deleted);
+            await ChangeStatusAsync(address.Id, (int)RecordStatus.Deleted);
 
             return DeleteAddressResult.Success;
         }
 
         public async Task<List<AddressDto>> GetAddressByUserId(Guid userId)
         {
-            var address = await _repo.GetList(a => a.UserId == userId);
+            var address = await _repo.GetListAsync(a => a.UserId == userId);
             return _mapper.Map<List<TbAddress>, List<AddressDto>>(address);
         }
 
@@ -136,7 +135,7 @@ namespace BL.Services
             if (userId == Guid.Empty)
                 return null;
 
-            var address = await _repo.GetFirstOrDefault(a =>
+            var address = await _repo.GetFirstOrDefaultAsync(a =>
                 a.UserId == userId &&
                 a.CurrentState == (int)RecordStatus.Active
             );
@@ -149,7 +148,7 @@ namespace BL.Services
 
         public async Task<List<UserAddressDto>> GetUserAddressListAsync(Guid userId)
         {
-            var addresses = await _repo.GetList(a => a.UserId == userId);
+            var addresses = await _repo.GetListAsync(a => a.UserId == userId);
             var users = await _userManager.Users.ToListAsync();
 
             var result = (from a in addresses

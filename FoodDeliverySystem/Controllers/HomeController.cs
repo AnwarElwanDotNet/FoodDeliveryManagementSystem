@@ -1,11 +1,13 @@
 using BL.Contract;
 using BL.Dtos;
 using FoodDeliverySystem.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
 namespace FoodDeliverySystem.Controllers
 {
+    [AllowAnonymous]
     public class HomeController : Controller
     {
         private readonly IAddress _address;

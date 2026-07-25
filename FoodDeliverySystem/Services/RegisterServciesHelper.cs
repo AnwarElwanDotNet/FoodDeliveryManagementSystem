@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using BL.Contract;
 using BL.Services;
+using BL.Services.Payment;
 using DAL.Contracts;
 using DAL.DBContext;
 using DAL.Repositories;
@@ -16,13 +17,6 @@ namespace FoodDeliverySystem.Services
     {
         public static void RegisteredServices(WebApplicationBuilder builder)
         {
-            #region DbContext
-            builder.Services.AddDbContext<FoodContext>(options =>
-                options.UseSqlServer(
-                    builder.Configuration.GetConnectionString("DefaultConnection")
-                )
-            );
-            #endregion
 
             #region AutoMapper
             builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
@@ -31,6 +25,7 @@ namespace FoodDeliverySystem.Services
             #region Repositories
             builder.Services.AddScoped(typeof(ITableRepository<>), typeof(TableRepository<>));
             builder.Services.AddScoped(typeof(IViewRepository<>), typeof(ViewRepository<>));
+            builder.Services.AddScoped<ITableRepository<TbOption>, TableRepository<TbOption>>();
             #endregion
 
             #region Base Service
@@ -71,6 +66,13 @@ namespace FoodDeliverySystem.Services
             builder.Services.AddScoped<IRefreshTokens, RefreshTokenService>();
             builder.Services.AddScoped<IRefreshTokenRetriver, RefreshTokenRetriverService>();
             builder.Services.AddScoped<CurrentUserService>();
+
+            // ============================================================
+            // PAYMENT GATEWAYS 
+            // ============================================================
+            builder.Services.AddHttpClient<PayPalGateway>();
+            builder.Services.AddHttpClient<PaymobGateway>();
+            builder.Services.AddScoped<PaymentFactory>();
             #endregion
         }
     }

@@ -17,7 +17,7 @@ namespace DAL.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.8")
+                .HasAnnotation("ProductVersion", "8.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -45,6 +45,9 @@ namespace DAL.Migrations
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -248,12 +251,6 @@ namespace DAL.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.Property<Guid?>("TbCartId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("TbMenuItemId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -262,9 +259,9 @@ namespace DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TbCartId");
+                    b.HasIndex("CartId");
 
-                    b.HasIndex("TbMenuItemId");
+                    b.HasIndex("MenuItemId");
 
                     b.ToTable("TbCartItem");
                 });
@@ -290,12 +287,6 @@ namespace DAL.Migrations
                     b.Property<Guid>("OptionId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("TbCartItemId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("TbOptionId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid?>("UpdatedBy")
                         .HasColumnType("uniqueidentifier");
 
@@ -304,9 +295,9 @@ namespace DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TbCartItemId");
+                    b.HasIndex("CartItemId");
 
-                    b.HasIndex("TbOptionId");
+                    b.HasIndex("OptionId");
 
                     b.ToTable("TbCartItemOption");
                 });
@@ -1072,6 +1063,9 @@ namespace DAL.Migrations
                     b.Property<Guid>("RestaurantId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("SubTotal")
                         .HasColumnType("decimal(18,2)");
 
@@ -1399,11 +1393,15 @@ namespace DAL.Migrations
                 {
                     b.HasOne("Domain.TbCart", "TbCart")
                         .WithMany("TbCartItem")
-                        .HasForeignKey("TbCartId");
+                        .HasForeignKey("CartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Domain.TbMenuItem", "TbMenuItem")
                         .WithMany("TbCartItem")
-                        .HasForeignKey("TbMenuItemId");
+                        .HasForeignKey("MenuItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("TbCart");
 
@@ -1414,11 +1412,15 @@ namespace DAL.Migrations
                 {
                     b.HasOne("Domain.TbCartItem", "TbCartItem")
                         .WithMany("TbCartItemOption")
-                        .HasForeignKey("TbCartItemId");
+                        .HasForeignKey("CartItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Domain.TbOption", "TbOption")
                         .WithMany("TbCartItemOption")
-                        .HasForeignKey("TbOptionId");
+                        .HasForeignKey("OptionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("TbCartItem");
 

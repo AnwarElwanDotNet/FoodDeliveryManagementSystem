@@ -31,9 +31,9 @@ namespace BL.Services
         // ===================== GET ALL WITH IMAGES =====================
         public async Task<List<CategoryDto>> GetAllWithImagesAsync()
         {
-            var categories = await _repo.GetList(a=>a.CurrentState == (int)RecordStatus.Active);
+            var categories = await _repo.GetListAsync(a => a.CurrentState == (int)RecordStatus.Active);
             var images = await _imageService.GetAllAsync();
-            
+
 
             var categoryImages = images
                 .Where(i => i.EntityType == ImageType.Category && i.IsMain)
@@ -86,14 +86,14 @@ namespace BL.Services
 
             if (dto.Id == Guid.Empty)
             {
-               
 
-                var GetCartgory = await _repo.GetFirstOrDefault(a =>
+
+                var GetCartgory = await _repo.GetFirstOrDefaultAsync(a =>
                     (a.CategoryAname == CategoryAname ||
                      a.CategoryEname == CategoryEname)
                     && a.CurrentState == (int)RecordStatus.Active
                 );
-                
+
                 if (GetCartgory != null)
                 {
                     return Guid.Empty;
@@ -102,20 +102,20 @@ namespace BL.Services
             }
             else
             {
-                var GetCategory = await _repo.GetFirstOrDefault(a => a.Id == dto.Id);
-                if(GetCategory == null)
+                var GetCategory = await _repo.GetFirstOrDefaultAsync(a => a.Id == dto.Id);
+                if (GetCategory == null)
                 {
                     return Guid.Empty;
                 }
-                if(GetCategory.CurrentState == (int)RecordStatus.Deleted)
+                if (GetCategory.CurrentState == (int)RecordStatus.Deleted)
                 {
                     return Guid.Empty;
                 }
-               var CheckDuplicate = await _repo.GetFirstOrDefault(a =>
-                    (a.CategoryAname == CategoryAname ||
-                     a.CategoryEname == CategoryEname)&& a.Id != dto.Id
-                    && a.CurrentState == (int)RecordStatus.Active
-                    );
+                var CheckDuplicate = await _repo.GetFirstOrDefaultAsync(a =>
+                     (a.CategoryAname == CategoryAname ||
+                      a.CategoryEname == CategoryEname) && a.Id != dto.Id
+                     && a.CurrentState == (int)RecordStatus.Active
+                     );
                 if (CheckDuplicate != null)
                 {
                     return Guid.Empty;
@@ -124,7 +124,6 @@ namespace BL.Services
                 await UpdateAsync(dto);
             }
 
-            // ✅ تحسين بسيط مهم: upload فقط لو فعلاً فيه ملف
             if (image is not null && image.Length > 0)
             {
                 await _imageService.UploadAsync(
@@ -136,6 +135,15 @@ namespace BL.Services
             }
 
             return id;
+
+        }
+
+        // ===================== GET PROMOTIONAL BANNERS =====================
+        public async Task<List<CategoryDto>> GetPromotionalBannersAsync(int count = 3)
+        {
+            var allCategoriesWithImages = await GetAllWithImagesAsync();
+
+            return allCategoriesWithImages.Take(count).ToList();
         }
     }
 }

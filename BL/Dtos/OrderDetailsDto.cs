@@ -49,6 +49,15 @@ namespace BL.Dtos
         public DateTime? PickedUpAt { get; set; }
         public DateTime? DeliveredAt { get; set; }
 
+        // ================= STATUS =================
+
+        public Domain.OrderStatus Status { get; set; } // ✅ جديد
+
+        // ================= PAYMENT =================
+
+        public string? PaymentMethod { get; set; }    // ✅ جديد
+        public string? PaymentStatus { get; set; }    // ✅ جديد
+
         // ================= AUDIT =================
 
         public Guid? UpdatedBy { get; set; }

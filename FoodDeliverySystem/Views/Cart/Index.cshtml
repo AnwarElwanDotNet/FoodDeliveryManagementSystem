@@ -1,0 +1,213 @@
+﻿@{
+    ViewData["Title"] = "My Cart";
+    Layout = "_Layout";
+}
+
+<style>
+    /* ============================================================
+           FIX: Adjust spacing for fixed navbar
+           ============================================================ */
+    .cart-page-wrapper {
+        padding-top: 40px;
+        padding-bottom: 60px;
+        min-height: calc(100vh - 200px);
+    }
+
+        .cart-page-wrapper .cart-header-section {
+            margin-bottom: 32px;
+        }
+
+            .cart-page-wrapper .cart-header-section h1 {
+                font-size: 28px;
+            }
+
+    .cart-item-card {
+        transition: all 0.2s ease;
+    }
+
+        .cart-item-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+        }
+
+    .qty-btn {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 700;
+        background: transparent;
+        border: none;
+        transition: all 0.2s ease;
+    }
+
+        .qty-btn:hover {
+            background: #fff5e0;
+            color: #ff9f0d;
+        }
+
+    .remove-btn {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.2s ease;
+    }
+
+        .remove-btn:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+    .summary-items-scroll {
+        max-height: 160px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+        .summary-items-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .summary-items-scroll::-webkit-scrollbar-thumb {
+            background: #ff9f0d;
+            border-radius: 4px;
+        }
+
+        .summary-items-scroll::-webkit-scrollbar-track {
+            background: #f3f4f6;
+            border-radius: 4px;
+        }
+
+    .hover-text-warning:hover {
+        color: #ff9f0d !important;
+    }
+
+    .empty-state-icon {
+        font-size: 64px;
+        color: #e5e7eb;
+    }
+
+    @@media (max-width: 768px) {
+        .cart-page-wrapper {
+            padding-top: 20px;
+            padding-bottom: 40px;
+        }
+
+            .cart-page-wrapper .cart-header-section h1 {
+                font-size: 22px;
+            }
+    }
+</style>
+
+<!-- ============================================================
+    CART PAGE - PREMIUM DESIGN
+    ============================================================ -->
+<div class="cart-page-wrapper">
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="cart-header-section d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div>
+                <h1 class="fw-bold mb-0 d-flex align-items-center gap-2">
+                    <i class="fas fa-shopping-cart text-warning"></i>
+                    Your Cart
+                </h1>
+                <p class="text-muted small mb-0" id="cartItemsBadge">0 items</p>
+            </div>
+            <button class="btn btn-outline-danger btn-sm px-3" id="clearCartBtn" style="display:none;">
+                <i class="fas fa-trash-alt me-1"></i> Clear All
+            </button>
+        </div>
+
+        <!-- ===== GRID ===== -->
+        <div class="row g-4 mt-1">
+
+            <!-- LEFT COLUMN - CART ITEMS -->
+            <div class="col-lg-8">
+
+                <!-- Cart Items Container -->
+                <div id="cartContainer">
+                    <!-- Will be rendered by JS -->
+                </div>
+
+                <!-- Continue Shopping -->
+                <div class="mt-4">
+                    <a href="/" class="text-decoration-none text-muted hover-text-warning">
+                        <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN - ORDER SUMMARY -->
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-lg rounded-4 p-4 sticky-top" style="top: 100px;">
+
+                    <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="fas fa-receipt text-warning"></i>
+                        Order Summary
+                    </h4>
+
+                    <!-- Items List (small preview) -->
+                    <div id="summaryItemsContainer" class="summary-items-scroll mb-3">
+                        <!-- Will be rendered by JS -->
+                    </div>
+
+                    <hr class="my-2" />
+
+                    <!-- Totals -->
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span class="fw-semibold" id="subtotalAmount">0.00 EGP</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Delivery Fee</span>
+                        <span class="fw-semibold" id="deliveryFeeAmount">0.00 EGP</span>
+                    </div>
+
+                    <hr class="my-2" />
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="h5 fw-bold">Total</span>
+                        <span class="h5 fw-bold text-warning" id="totalAmount">0.00 EGP</span>
+                    </div>
+
+                    <!-- Checkout Button -->
+                    <button class="btn btn-warning btn-lg w-100 fw-bold shadow-sm py-3" id="checkoutBtn" disabled>
+                        <i class="fas fa-lock me-2"></i> Proceed to Checkout
+                    </button>
+
+                    <!-- Secure Badge -->
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt text-warning me-1"></i>
+                            Your order is secure and protected
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+@section Scripts {
+    <script src="~/js/core/constants.js"></script>
+    <script src="~/js/core/api-client.js"></script>
+    <script src="~/js/core/app-helper.js"></script>
+    <script src="~/js/services/cart-service.js"></script>
+    <script src="~/js/pages/cart-page.js"></script>
+}

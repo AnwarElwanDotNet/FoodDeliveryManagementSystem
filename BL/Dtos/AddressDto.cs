@@ -22,6 +22,7 @@ namespace BL.Dtos
         public double Longitude { get; set; } = 0;
 
         public Guid UserId { get; set; }
+        public bool IsDefault { get; set; } = false;
 
     }
 }

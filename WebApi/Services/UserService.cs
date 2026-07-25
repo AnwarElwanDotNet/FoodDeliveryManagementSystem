@@ -436,11 +436,9 @@ namespace WebApi.Services
             if (string.IsNullOrWhiteSpace(newEmail))
                 return false;
 
-            // نفس الإيميل
             if (user.Email?.ToLower() == newEmail)
                 return false;
 
-            // مستخدم موجود بالفعل
             var existingUser = await _userManager.FindByEmailAsync(newEmail);
             if (existingUser != null)
                 return false;
@@ -493,22 +491,22 @@ namespace WebApi.Services
             if (newPassword != confirmPassword)
                 return false;
 
-            // 🔐 1. Verify current password using Identity ONLY (secure & recommended)
+            //  1. Verify current password using Identity ONLY (secure & recommended)
             var isCurrentPasswordValid = await _userManager.CheckPasswordAsync(user, currentPassword);
 
             if (!isCurrentPasswordValid)
             {
-                // ❗ optional: increment failed access count (security hardening)
+                //  optional: increment failed access count (security hardening)
                 await _userManager.AccessFailedAsync(user);
 
                 return false;
             }
 
-            // 🔐 2. Prevent weak redundancy: same password reuse
+            //  2. Prevent weak redundancy: same password reuse
             if (await _userManager.CheckPasswordAsync(user, newPassword))
                 return false;
 
-            // 🔐 3. Change password using Identity flow (secure hash + security stamp update)
+            //  3. Change password using Identity flow (secure hash + security stamp update)
             var result = await _userManager.ChangePasswordAsync(
                 user,
                 currentPassword,
@@ -521,7 +519,7 @@ namespace WebApi.Services
                 return false;
             }
 
-            // 🔐 4. Reset lockout / security state (best practice)
+            //  4. Reset lockout / security state (best practice)
             await _userManager.ResetAccessFailedCountAsync(user);
 
             return true;
@@ -581,7 +579,7 @@ namespace WebApi.Services
 
             try
             {
-                // ✅ الإيميل كله من الـ Template (النظيف)
+                //  الإيميل كله من الـ Template (النظيف)
                 html = await RenderViewAsync(
                     "EmailTemplates/WelcomeResetPassword",
                     new ResetPasswordViewModel
@@ -593,7 +591,7 @@ namespace WebApi.Services
             }
             catch
             {
-                // ❌ fallback آمن جدًا (بدون HTML UI)
+                //  fallback آمن جدًا (بدون HTML UI)
                 html = $"Reset Password Link: {resetUrl}";
             }
 
@@ -631,16 +629,16 @@ namespace WebApi.Services
             if (newPassword != confirmPassword)
                 return false;
 
-            // 🔐 Find user
+            //  Find user
             var user = await _userManager.FindByEmailAsync(email);
             if (user == null)
                 return false;
 
-            // 🔥 Security: check if password is same as old one
+            //  Security: check if password is same as old one
             if (await _userManager.CheckPasswordAsync(user, newPassword))
                 return false;
 
-            // 🔐 Reset password using Identity token system
+            //  Reset password using Identity token system
             var result = await _userManager.ResetPasswordAsync(user, token, newPassword);
 
             if (!result.Succeeded)
@@ -649,7 +647,7 @@ namespace WebApi.Services
                 return false;
             }
 
-            // 🔐 Extra security cleanup
+            //  Extra security cleanup
             await _userManager.ResetAccessFailedCountAsync(user);
 
             return true;

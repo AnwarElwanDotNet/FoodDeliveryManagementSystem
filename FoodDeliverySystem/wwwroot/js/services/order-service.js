@@ -1,66 +1,82 @@
 ﻿const OrderService = {
 
-    createOrder(addressId, paymentMethod) {
-
-        // ✅ FIX: support object or params
-        if (typeof addressId === "object") {
-            const dto = addressId;
-
-            const cart = CartService.getCart();
-
-            if (!cart || cart.length === 0) {
-                throw new Error("Cart is empty");
-            }
-
-            const totalPrice = CartService.getTotal();
-
-            const orderDto = {
-                userId: AppHelper.getCookie("UserId"),
-                restaurantId: cart[0].restaurantId,
-                addressId: dto.addressId,
-                paymentMethod: dto.paymentMethod,
-                totalPrice: totalPrice,
-                items: (dto.items || cart).map(item => ({
-                    menuItemId: item.id,
-                    quantity: item.quantity,
-                    price: item.price
-                }))
-            };
-
-            return ApiClient.post("/api/Order", orderDto);
-        }
-
-        // old style (backward compatibility)
+    // ============================================================
+    // CREATE ORDER 🔥
+    // ============================================================
+    createOrder(orderData) {
         const cart = CartService.getCart();
 
         if (!cart || cart.length === 0) {
             throw new Error("Cart is empty");
         }
 
-        const totalPrice = CartService.getTotal();
-
-        const orderDto = {
-            userId: AppHelper.getCookie("UserId"),
-            restaurantId: cart[0].restaurantId,
-            addressId,
-            paymentMethod,
-            totalPrice: totalPrice,
-            items: cart.map(item => ({
-                menuItemId: item.id,
+        const payload = {
+            paymentMethod: orderData.paymentMethod || CONSTANTS.PAYMENT_METHODS.CASH,
+            items: (orderData.items || cart).map(item => ({
+                menuItemId: item.id || item.menuItemId,
                 quantity: item.quantity,
-                price: item.price
+                price: item.price,
+                optionIds: item.options?.map(o => o.id) || item.optionIds || []
             }))
         };
 
-        return ApiClient.post("/api/Order", orderDto);
+        console.log("🔄 Creating order:", payload);
+
+        // ✅ التعديل: استخدام Promise جديد مع回调
+        return new Promise((resolve, reject) => {
+            ApiClient.post(
+                "/api/Order",
+                payload,
+                (response) => {
+                    console.log("✅ Order API Response:", response);
+                    resolve(response);
+                },
+                (error) => {
+                    console.error("❌ Order API Error:", error);
+                    reject(error);
+                },
+                true
+            );
+        });
     },
 
-    getUserOrders(page = 1, pageSize = 10) {
-        return ApiClient.get(`/api/Order/GetAll`);
+    // ============================================================
+    // GET USER ORDERS 🔥
+    // ============================================================
+    getUserOrders() {
+        return ApiClient.get("/api/Order/User");
     },
 
-    getById(id) {
+    // ============================================================
+    // GET ORDER BY ID
+    // ============================================================
+    getOrderById(id) {
         if (!id) throw new Error("Order Id is required");
         return ApiClient.get(`/api/Order/${id}`);
+    },
+
+    // ============================================================
+    // GET ALL ORDERS (Admin)
+    // ============================================================
+    getAllOrders() {
+        return ApiClient.get("/api/Order/GetAll");
+    },
+
+    // ============================================================
+    // UPDATE ORDER STATUS 🔥
+    // ============================================================
+    updateOrderStatus(orderId, status) {
+        if (!orderId) throw new Error("Order Id is required");
+        if (!status) throw new Error("Status is required");
+        return ApiClient.patch(`/api/Order/${orderId}/status`, { status });
+    },
+
+    // ============================================================
+    // ASSIGN DRIVER
+    // ============================================================
+    assignDriver(orderId, driverId) {
+        if (!orderId) throw new Error("Order Id is required");
+        if (!driverId) throw new Error("Driver Id is required");
+        return ApiClient.patch(`/api/Order/AssignDriver/${orderId}`, { driverId });
     }
 };

@@ -11,6 +11,7 @@ namespace Domain
         public Guid UserId { get; set; }
 
         public Guid RestaurantId { get; set; }
+        public OrderStatus Status { get; set; }
 
         public Guid? DriverId { get; set; }
 

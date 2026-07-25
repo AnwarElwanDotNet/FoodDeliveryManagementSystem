@@ -2,11 +2,16 @@
 using BL.Services;
 using Domain;
 using FoodDeliverySystem.Areas.admin.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace FoodDeliverySystem.Areas.admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class PaymentController : Controller
     {
         private readonly IPayment _payment;
@@ -30,7 +35,6 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
             {
                 throw;
             }
-          
         }
 
         // =========================
@@ -40,55 +44,52 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
         {
             try
             {
+                var payments = await _payment.GetAllPayments();
+                var payment = payments.FirstOrDefault(x => x.Id == id);
 
-            
-            var payments = await _payment.GetAllPayments();
+                if (payment == null)
+                    throw new Exception("Payment not found");
 
-            var payment = payments.FirstOrDefault(x => x.Id == id);
+                var vm = new PaymentEditVm
+                {
+                    Id = payment.Id,
+                    OrderId = payment.OrderId,
+                    Amount = payment.Amount,
+                    PaymentMethod = payment.PaymentMethod,
+                    CreatedDate = payment.CreatedDate,
 
-            if (payment == null)
-                throw new Exception("Payment not found");
+                    SubTotal = payment.SubTotal,
+                    DeliveryFee = payment.DeliveryFee,
+                    TotalPrice = payment.TotalPrice,
 
-            var vm = new PaymentEditVm
-            {
-                Id = payment.Id,
-                OrderId = payment.OrderId,
-                Amount = payment.Amount,
-                PaymentMethod = payment.PaymentMethod,
-                CreatedDate = payment.CreatedDate,
+                    AcceptedAt = payment.AcceptedAt,
+                    PreparingAt = payment.PreparingAt,
+                    PickedUpAt = payment.PickedUpAt,
+                    DeliveredAt = payment.DeliveredAt,
 
-                SubTotal = payment.SubTotal,
-                DeliveryFee = payment.DeliveryFee,
-                TotalPrice = payment.TotalPrice,
+                    Latitude = payment.Latitude,
+                    Longitude = payment.Longitude,
+                    AddressId = payment.AddressId,
 
-                AcceptedAt = payment.AcceptedAt,
-                PreparingAt = payment.PreparingAt,
-                PickedUpAt = payment.PickedUpAt,
-                DeliveredAt = payment.DeliveredAt,
+                    UserId = payment.UserId,
+                    FirstName = payment.FirstName,
+                    LastName = payment.LastName,
+                    Phone = payment.Phone,
+                    UserName = payment.UserName,
+                    Email = payment.Email,
 
-                Latitude = payment.Latitude,
-                Longitude = payment.Longitude,
-                AddressId = payment.AddressId,
+                    RestaurantId = payment.RestaurantId,
+                    RestaurantAname = payment.RestaurantAname,
+                    RestaurantEname = payment.RestaurantEname,
 
-                UserId = payment.UserId,
-                FirstName = payment.FirstName,
-                LastName = payment.LastName,
-                Phone = payment.Phone,
-                UserName = payment.UserName,
-                Email = payment.Email,
+                    DriverId = payment.DriverId,
+                    DriverAname = payment.DriverAname,
+                    DriverEname = payment.DriverEname,
 
-                RestaurantId = payment.RestaurantId,
-                RestaurantAname = payment.RestaurantAname,
-                RestaurantEname = payment.RestaurantEname,
+                    CurrentState = (PaymentStatus)(payment.PaymentMethod == "PayPal" ? (int)PaymentStatus.Paid : (int)PaymentStatus.Pending)
+                };
 
-                DriverId = payment.DriverId,
-                DriverAname = payment.DriverAname,
-                DriverEname = payment.DriverEname,
-
-                CurrentState = (PaymentStatus)payment.CurrentState
-            };
-
-            return View(vm);
+                return View(vm);
             }
             catch
             {
@@ -105,22 +106,18 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
         {
             try
             {
+                if (!ModelState.IsValid)
+                    return View(vm);
 
-            
-            if (!ModelState.IsValid)
-                return View(vm);
+                var entity = await _payment.GetByIdAsync(vm.Id);
 
-            var entity = await _payment.GetByIdAsync(vm.Id);
+                if (entity == null)
+                    throw new Exception("Payment not found");
 
-            if (entity == null)
-                throw new Exception("Payment not found");
+                entity.PaymentMethod = vm.CurrentState == PaymentStatus.Paid ? "PayPal" : "Cash";
+                await _payment.UpdateAsync(entity);
 
-            // ONLY STATUS UPDATE
-            entity.CurrentState = (int)vm.CurrentState;
-
-            await _payment.UpdateAsync(entity);
-
-            return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index));
             }
             catch
             {
@@ -128,6 +125,9 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
             }
         }
 
+        // =========================
+        // DELETE
+        // =========================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(Guid id)
@@ -142,7 +142,8 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
                 if (payment == null)
                     throw new Exception("Payment not found");
 
-                await _payment.ChangeStatus(id, RecordStatus.Deleted); // soft delete
+                payment.PaymentMethod = "Cancelled";
+                await _payment.UpdateAsync(payment);
 
                 return RedirectToAction(nameof(Index));
             }
@@ -151,6 +152,5 @@ namespace FoodDeliverySystem.Areas.admin.Controllers
                 throw;
             }
         }
-
     }
 }

@@ -12,6 +12,6 @@ namespace BL.Contract
         Task<Guid> AddAsync(DTO dto);
         Task UpdateAsync(DTO dto);
         Task DeleteAsync(Guid id);
-        Task<bool> ChangeStatus(Guid id, RecordStatus recordStatus = RecordStatus.Deleted);
+        Task<bool> ChangeStatusAsync(Guid id, RecordStatus recordStatus = RecordStatus.Deleted);
     }
 }

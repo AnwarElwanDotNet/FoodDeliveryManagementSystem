@@ -1,12 +1,14 @@
 ﻿using BL.Contract;
 using BL.Dtos;
 using Domain;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace FoodDeliverySystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin,Restaurant")]
     public class MenuItemController : Controller
     {
         private readonly IMenuItem _menuItem;
@@ -112,7 +114,7 @@ namespace FoodDeliverySystem.Areas.Admin.Controllers
                 if (!id.HasValue)
                     throw new Exception("Invalid ID");
 
-                var result = await _menuItem.ChangeStatus(id.Value, RecordStatus.Deleted);
+                var result = await _menuItem.ChangeStatusAsync(id.Value, RecordStatus.Deleted);
 
                 if (!result)
                     throw new Exception("Delete failed - item not found");

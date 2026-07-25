@@ -18,6 +18,7 @@ namespace BL.Services
         private readonly ITableRepository<TbImage> _repo;
         private readonly string _webRootPath;
         private readonly IMapper _mapper;
+        private readonly IUserService _userService;
 
         private static readonly HashSet<string> AllowedExtensions =
             new(StringComparer.OrdinalIgnoreCase)
@@ -43,6 +44,7 @@ namespace BL.Services
             _repo = repo;
             _mapper = mapper;
             _webRootPath = webRootPath;
+            _userService = userService;
         }
 
         public async Task<string> UploadAsync(
@@ -102,7 +104,7 @@ namespace BL.Services
 
             if (isMain)
             {
-                var oldMain = await _repo.GetFirstOrDefault(
+                var oldMain = await _repo.GetFirstOrDefaultAsync(
                     x => x.EntityId == entityId && x.IsMain);
 
                 if (oldMain != null)
@@ -123,8 +125,9 @@ namespace BL.Services
                 CreatedDate = DateTime.UtcNow,
                 CurrentState = 1
             };
+            var userId = _userService.GetLoggedInUser();
 
-            await _repo.AddAsync(image);
+            await _repo.AddAsync(image, userId);
 
             return image.ImageUrl;
         }
@@ -133,22 +136,22 @@ namespace BL.Services
         public async Task<List<TbImage>> GetByEntityAsync(
          ImageType entityType,
          Guid entityId)
-            {
-                return await _repo.GetList(i =>
-                    i.EntityType == entityType &&
-                    i.EntityId == entityId
-                );
-            }
+        {
+            return await _repo.GetListAsync(i =>
+                i.EntityType == entityType &&
+                i.EntityId == entityId
+            );
+        }
 
-            public async Task<TbImage?> GetMainImageAsync(
-        ImageType entityType,
-        Guid entityId)
-            {
-                return await _repo.GetFirstOrDefault(i =>
-                    i.EntityType == entityType &&
-                    i.EntityId == entityId &&
-                    i.IsMain
-                );
+        public async Task<TbImage?> GetMainImageAsync(
+    ImageType entityType,
+    Guid entityId)
+        {
+            return await _repo.GetFirstOrDefaultAsync(i =>
+                i.EntityType == entityType &&
+                i.EntityId == entityId &&
+                i.IsMain
+            );
         }
     }
 }

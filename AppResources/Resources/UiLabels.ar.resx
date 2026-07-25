@@ -334,7 +334,7 @@
     <value>حفظ المطعم </value>
   </data>
   <data name="UpdateRestaurant" xml:space="preserve">
-    <value>UpdateRestaurant </value>
+    <value>تعديل المطعم</value>
   </data>
   <data name="Image" xml:space="preserve">
     <value>صورة</value>
@@ -467,5 +467,113 @@
   </data>
   <data name="RestaurantTable" xml:space="preserve">
     <value>جدول المطاعم</value>
+  </data>
+  <data name="Dispatch" xml:space="preserve">
+    <value>إسناد</value>
+  </data>
+  <data name="Change Password" xml:space="preserve">
+    <value>اختيار كلمة المرور</value>
+  </data>
+  <data name="Current Password" xml:space="preserve">
+    <value>كلمة المرور الحالية</value>
+  </data>
+  <data name="New Password" xml:space="preserve">
+    <value>كلمة مرور جديدة</value>
+  </data>
+  <data name="Confirm New Password" xml:space="preserve">
+    <value>تاكيد كلمة المرور الجديدة</value>
+  </data>
+  <data name="Update Password" xml:space="preserve">
+    <value>تعديل كلمة المرور</value>
+  </data>
+  <data name="Edit Profile" xml:space="preserve">
+    <value>تعديل الملف الشخصي</value>
+  </data>
+  <data name="Update your personal information" xml:space="preserve">
+    <value>تحديث معلومات الملف الشخصي</value>
+  </data>
+  <data name="Enter first name" xml:space="preserve">
+    <value>ادخل الاسم الاول</value>
+  </data>
+  <data name="Enter last name" xml:space="preserve">
+    <value>ادخل الاسم الاخير</value>
+  </data>
+  <data name="Enter phone number" xml:space="preserve">
+    <value>ادخل رقم الهاتف</value>
+  </data>
+  <data name="My Account" xml:space="preserve">
+    <value>حسابي الشخصي</value>
+  </data>
+  <data name="Manage your profile, personal info, and account settings" xml:space="preserve">
+    <value>إدارة ملفك الشخصي، ومعلوماتك الشخصية، وإعدادات الحساب</value>
+  </data>
+  <data name="Personal Information" xml:space="preserve">
+    <value>المعلومات الشخصية</value>
+  </data>
+  <data name="Change Email" xml:space="preserve">
+    <value>اختيار البريد الالكتروني</value>
+  </data>
+  <data name="Update your email address" xml:space="preserve">
+    <value>تحديث البريد الالكتروني</value>
+  </data>
+  <data name="Secure your account" xml:space="preserve">
+    <value>تأمين حسابك</value>
+  </data>
+  <data name="No Addresses Yet" xml:space="preserve">
+    <value>لا توجد عناوين حتى الآن</value>
+  </data>
+  <data name="Add your first delivery address to continue" xml:space="preserve">
+    <value>أضف عنوان التوصيل الأول للمتابعة</value>
+  </data>
+  <data name="Select location" xml:space="preserve">
+    <value>تحديد الموقع</value>
+  </data>
+  <data name="Set your delivery address to view restaurants in your area." xml:space="preserve">
+    <value>اختر عنوان التوصيل لنعرض لك المطاعم المتاحة في منطقتك</value>
+  </data>
+  <data name="Select your meal" xml:space="preserve">
+    <value>اختر وجبتك</value>
+  </data>
+  <data name="Explore our menu and customize your favorite meal" xml:space="preserve">
+    <value>تصفح قوائم الطعام المتنوعة واختار وجبتك المفضلة بإضافاتك الخاصة</value>
+  </data>
+  <data name="Confirm your order and pay" xml:space="preserve">
+    <value>أكد طلبك وادفع</value>
+  </data>
+  <data name="Complete your order and choose your preferred payment method: cash or online." xml:space="preserve">
+    <value>أكمل طلبك بسهولة واختر وسيلة الدفع المناسبة لك، سواء نقداً أو إلكترونياً</value>
+  </data>
+  <data name="Enjoy your meal" xml:space="preserve">
+    <value>استمتع بوجبتك</value>
+  </data>
+  <data name="We’re preparing your order for quick delivery to your doorstep." xml:space="preserve">
+    <value>سنقوم بتجهيز طلبك وتوصيله لك حتى باب منزلك في أسرع وقت</value>
+  </data>
+  <data name="User &amp; Role Management" xml:space="preserve">
+    <value>إدارة المستخدمين والصلاحيات</value>
+  </data>
+  <data name="Provides complete control over user accounts and their assigned roles across the system" xml:space="preserve">
+    <value>تحكم كامل في حسابات المستخدمين والأدوار المسندة لهم داخل النظام</value>
+  </data>
+  <data name="Search for a User..." xml:space="preserve">
+    <value>بحث عن مستخدم...</value>
+  </data>
+  <data name="Edit User Roles" xml:space="preserve">
+    <value>تعديل صلاحيات المستخدم</value>
+  </data>
+  <data name="Edit User Permissions" xml:space="preserve">
+    <value>تعديل صلاحيات المستخدم</value>
+  </data>
+  <data name="Email Address:" xml:space="preserve">
+    <value>البريد الإلكتروني:</value>
+  </data>
+  <data name="Select the available roles for the user:" xml:space="preserve">
+    <value>اختر الأدوار المتاحة للمستخدم:</value>
+  </data>
+  <data name="No roles are defined in the system yet." xml:space="preserve">
+    <value>لا توجد أدوار معرفة في النظام حالياً.</value>
+  </data>
+  <data name="RoleManagementTable" xml:space="preserve">
+    <value>جدول إدارة الأدوار</value>
   </data>
 </root>

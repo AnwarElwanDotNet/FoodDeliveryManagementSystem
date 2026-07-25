@@ -110,5 +110,23 @@ namespace WebApi.Api
 
             return Ok(ApiResponse<object>.Ok(null, "Category deleted successfully"));
         }
+
+        // GET: api/Category/GetAllWithImages
+        [HttpGet("GetAllWithImages")]
+        public async Task<IActionResult> GetAllWithImages()
+        {
+            var categories = await _service.GetAllWithImagesAsync();
+
+            return Ok(ApiResponse<List<CategoryDto>>.Ok(categories, "Categories with images retrieved successfully"));
+        }
+
+        // GET: api/Category/GetPromotionalBanners
+        [HttpGet("GetPromotionalBanners")]
+        public async Task<IActionResult> GetPromotionalBanners([FromQuery] int count = 3)
+        {
+            var banners = await _service.GetPromotionalBannersAsync(count);
+
+            return Ok(ApiResponse<List<CategoryDto>>.Ok(banners, "Promotional banners retrieved successfully"));
+        }
     }
 }

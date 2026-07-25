@@ -3,11 +3,13 @@ using BL.Contract;
 using BL.Dtos;
 using Domain;
 using FoodDeliverySystem.Areas.Admin.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FoodDeliverySystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin,Restaurant")]
     public class OptionController : Controller
     {
         private readonly IOption _option;

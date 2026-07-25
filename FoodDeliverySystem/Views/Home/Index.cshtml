@@ -1,4 +1,12 @@
 ﻿@model FoodDeliverySystem.Models.HomeViewModel
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+@inject IStringLocalizer<Messages> Messages
+
 @section Styles
 {
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
@@ -9,13 +17,13 @@
         <div class="row flex-center">
             <div class="col-md-5 col-lg-6 order-0 order-md-1 mt-8 mt-md-0"><a class="img-landing-banner" href="#!"><img class="img-fluid" src="~/Ui/assets/img/gallery/hero-header.png" alt="hero-header" /></a></div>
             <div class="col-md-7 col-lg-6 py-8 text-md-start text-center">
-                <h1 class="display-1 fs-md-5 fs-lg-6 fs-xl-8 text-light">Are you starving?</h1>
-                <h1 class="text-800 mb-5 fs-4">Within a few clicks, find meals that<br class="d-none d-xxl-block" />are accessible near you</h1>
+                <h1 class="display-1 fs-md-5 fs-lg-6 fs-xl-8 text-light">@Messages["Are you starving?"]</h1>
+                <h1 class="text-800 mb-5 fs-4">@Messages["Within a few clicks, find meals that"]<br class="d-none d-xxl-block" />@Messages["are accessible near you"]</h1>
                 <div class="card w-xxl-75">
                     <div class="card-body">
                         <nav>
                             <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                                <button class="nav-link active mb-3" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true"><i class="fas fa-motorcycle me-2"></i>Delivery</button>
+                                <button class="nav-link active mb-3" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true"><i class="fas fa-motorcycle me-2"></i>@Labels["Delivery"]</button>
                             </div>
                         </nav>
                         <div class="tab-content mt-3" id="nav-tabContent">
@@ -45,7 +53,7 @@
                                                    class="form-control"
                                                    id="inputDelivery"
                                                    type="text"
-                                                   placeholder="Enter your address" />
+                                                   placeholder="@Labels["Enter your address"]" />
 
                                             <!-- LOCATION BUTTON -->
                                             <button type="button"
@@ -59,7 +67,7 @@
 
                                     <div class="d-grid gap-3 col-sm-auto">
                                         <button class="btn btn-danger" type="submit">
-                                            Find Food
+                                            @Labels["Enter your address"]  
                                         </button>
                                     </div>
 
@@ -73,11 +81,11 @@
 
                                         <div class="map-actions">
                                             <button type="button" id="closeMap" class="btn btn-light btn-sm">
-                                                Cancel
+                                                @Actions["Cancel"]
                                             </button>
 
                                             <button type="button" id="setLocation" class="btn btn-danger btn-sm">
-                                                Set Location
+                                                @Actions["Set Location"]
                                             </button>
                                         </div>
 
@@ -99,92 +107,6 @@
 <section class="py-0">
 
     <div class="container">
-        <div class="row h-100 gx-2 mt-7">
-            <div class="col-sm-6 col-lg-3 mb-3 mb-md-0 h-100 pb-4">
-                <div class="card card-span h-100">
-                    <div class="position-relative">
-                        <img class="img-fluid rounded-3 w-100" src="~/Ui/assets/img/gallery/discount-item-1.png" alt="..." />
-                        <div class="card-actions">
-                            <div class="badge badge-foodwagon bg-primary p-4">
-                                <div class="d-flex flex-between-center">
-                                    <div class="text-white fs-7">15</div>
-                                    <div class="d-block text-white fs-2">
-                                        % <br />
-                                        <div class="fw-normal fs-1 mt-2">Off</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body px-0">
-                        <h5 class="fw-bold text-1000 text-truncate">Flat Hill Slingback</h5><span class="badge bg-soft-danger py-2 px-3"><span class="fs-1 text-danger">6 days Remaining</span></span>
-                    </div><a class="stretched-link" href="#"></a>
-                </div>
-            </div>
-            <div class="col-sm-6 col-lg-3 mb-3 mb-md-0 h-100 pb-4">
-                <div class="card card-span h-100">
-                    <div class="position-relative">
-                        <img class="img-fluid rounded-3 w-100" src="~/Ui/assets/img/gallery/discount-item-2.png" alt="..." />
-                        <div class="card-actions">
-                            <div class="badge badge-foodwagon bg-primary p-4">
-                                <div class="d-flex flex-between-center">
-                                    <div class="text-white fs-7">10</div>
-                                    <div class="d-block text-white fs-2">
-                                        % <br />
-                                        <div class="fw-normal fs-1 mt-2">Off</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body px-0">
-                        <h5 class="fw-bold text-1000 text-truncate">Ocean Blue Ring</h5><span class="badge bg-soft-danger py-2 px-3"><span class="fs-1 text-danger">6 days Remaining</span></span>
-                    </div><a class="stretched-link" href="#"></a>
-                </div>
-            </div>
-            <div class="col-sm-6 col-lg-3 mb-3 mb-md-0 h-100 pb-4">
-                <div class="card card-span h-100">
-                    <div class="position-relative">
-                        <img class="img-fluid rounded-3 w-100" src="~/Ui/assets/img/gallery/discount-item-3.png" alt="..." />
-                        <div class="card-actions">
-                            <div class="badge badge-foodwagon bg-primary p-4">
-                                <div class="d-flex flex-between-center">
-                                    <div class="text-white fs-7">25</div>
-                                    <div class="d-block text-white fs-2">
-                                        % <br />
-                                        <div class="fw-normal fs-1 mt-2">Off</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body px-0">
-                        <h5 class="fw-bold text-1000 text-truncate">Brown Leathered Wallet</h5><span class="badge bg-soft-danger py-2 px-3"><span class="fs-1 text-danger">6 days Remaining</span></span>
-                    </div><a class="stretched-link" href="#"></a>
-                </div>
-            </div>
-            <div class="col-sm-6 col-lg-3 mb-3 mb-md-0 h-100 pb-4">
-                <div class="card card-span h-100">
-                    <div class="position-relative">
-                        <img class="img-fluid rounded-3 w-100" src="~/Ui/assets/img/gallery/discount-item-4.png" alt="..." />
-                        <div class="card-actions">
-                            <div class="badge badge-foodwagon bg-primary p-4">
-                                <div class="d-flex flex-between-center">
-                                    <div class="text-white fs-7">20</div>
-                                    <div class="d-block text-white fs-2">
-                                        % <br />
-                                        <div class="fw-normal fs-1 mt-2">Off</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body px-0">
-                        <h5 class="fw-bold text-1000 text-truncate">Silverside Wristwatch</h5><span class="badge bg-soft-danger py-2 px-3"><span class="fs-1 text-danger">6 days Remaining</span></span>
-                    </div><a class="stretched-link" href="#"></a>
-                </div>
-            </div>
-        </div>
     </div><!-- end of .container-->
 
 </section>
@@ -198,35 +120,35 @@
         <div class="row justify-content-center g-0">
             <div class="col-xl-9">
                 <div class="col-lg-6 text-center mx-auto mb-3 mb-md-5 mt-4">
-                    <h5 class="fw-bold text-danger fs-3 fs-lg-5 lh-sm my-6">How does it work</h5>
+                    <h5 class="fw-bold text-danger fs-3 fs-lg-5 lh-sm my-6">@Messages["How does it work"]</h5>
                 </div>
                 <div class="row">
                     <div class="col-sm-6 col-md-3 mb-6">
                         <div class="text-center">
                             <img class="shadow-icon" src="~/Ui/assets/img/gallery/location.png" height="112" alt="..." />
-                            <h5 class="mt-4 fw-bold">Select location</h5>
-                            <p class="mb-md-0">Choose the location where your food will be delivered.</p>
+                            <h5 class="mt-4 fw-bold">@UiLabels["Select location"]</h5>
+                            <p class="mb-md-0">@UiLabels["Set your delivery address to view restaurants in your area."]</p>
                         </div>
                     </div>
                     <div class="col-sm-6 col-md-3 mb-6">
                         <div class="text-center">
                             <img class="shadow-icon" src="~/Ui/assets/img/gallery/order.png" height="112" alt="..." />
-                            <h5 class="mt-4 fw-bold">Choose order</h5>
-                            <p class="mb-md-0">Check over hundreds of menus to pick your favorite food</p>
+                            <h5 class="mt-4 fw-bold">@UiLabels["Select your meal"]</h5>
+                            <p class="mb-md-0">@UiLabels["Explore our menu and customize your favorite meal"]</p>
                         </div>
                     </div>
                     <div class="col-sm-6 col-md-3 mb-6">
                         <div class="text-center">
                             <img class="shadow-icon" src="~/Ui/assets/img/gallery/pay.png" height="112" alt="..." />
-                            <h5 class="mt-4 fw-bold">Pay advanced</h5>
-                            <p class="mb-md-0">It's quick, safe, and simple. Select several methods of payment</p>
+                            <h5 class="mt-4 fw-bold">@UiLabels["Confirm your order and pay"]</h5>
+                            <p class="mb-md-0">@UiLabels["Complete your order and choose your preferred payment method: cash or online."]</p>
                         </div>
                     </div>
                     <div class="col-sm-6 col-md-3 mb-6">
                         <div class="text-center">
                             <img class="shadow-icon" src="~/Ui/assets/img/gallery/meals.png" height="112" alt="..." />
-                            <h5 class="mt-4 fw-bold">Enjoy meals</h5>
-                            <p class="mb-md-0">Food is made and delivered directly to your home.</p>
+                            <h5 class="mt-4 fw-bold">@UiLabels["Enjoy your meal"]</h5>
+                            <p class="mb-md-0">@UiLabels["We’re preparing your order for quick delivery to your doorstep."]</p>
                         </div>
                     </div>
                 </div>
@@ -239,6 +161,7 @@
 <!-- ============================================-->
 <!-- ============================================-->
 <!-- <section> begin ============================-->
+
 <section class="py-4 overflow-hidden">
 
     <div class="container">
@@ -248,222 +171,22 @@
             </div>
             <div class="col-12">
                 <div class="carousel slide" id="carouselPopularItems" data-bs-touch="false" data-bs-interval="false">
-                    <div class="carousel-inner">
+                    <div class="carousel-inner" id="popularItemsContainer">
                         <div class="carousel-item active" data-bs-interval="10000">
                             <div class="row gx-3 h-100 align-items-center">
                                 <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
                                     <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/cheese-burger.png" alt="..." />
+                                        <img class="img-fluid rounded-3 h-100" src="" alt="..." />
                                         <div class="card-body ps-0">
                                             <h5 class="fw-bold text-1000 text-truncate mb-1">Cheese Burger</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Burger Arena</span></div><span class="text-1000 fw-bold">₹389</span>
+                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary"></span></div><span class="text-1000 fw-bold"></span>
                                         </div>
                                     </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
+                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button"></a></div>
                                 </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/toffes-cake.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Toffe's Cake</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Top Sticks</span></div><span class="text-1000 fw-bold">₹449</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/dancake.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Dancake</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Cake World</span></div><span class="text-1000 fw-bold">₹199</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/crispy-sandwitch.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Crispy Sandwitch</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Fastfood Dine</span></div><span class="text-1000 fw-bold">₹329</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/thai-soup.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Thai Soup</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Foody Man</span></div><span class="text-1000 fw-bold">₹279</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item" data-bs-interval="5000">
-                            <div class="row gx-3 h-100 align-items-center">
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/cheese-burger.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Cheese Burger</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Burger Arena</span></div><span class="text-1000 fw-bold">₹329</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/toffes-cake.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Toffe's Cake</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Top Sticks</span></div><span class="text-1000 fw-bold">₹449</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/dancake.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Dancake</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Cake World</span></div><span class="text-1000 fw-bold">₹199</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/crispy-sandwitch.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Crispy Sandwitch</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Fastfood Dine</span></div><span class="text-1000 fw-bold">₹349</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/thai-soup.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Thai Soup</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Foody Man</span></div><span class="text-1000 fw-bold">₹279</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item" data-bs-interval="3000">
-                            <div class="row gx-3 h-100 align-items-center">
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/cheese-burger.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Cheese Burger</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Burger Arena</span></div><span class="text-1000 fw-bold">₹389</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/toffes-cake.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Toffe's Cake</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Top Sticks</span></div><span class="text-1000 fw-bold">₹429</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/dancake.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Dancake</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Cake World</span></div><span class="text-1000 fw-bold">₹199</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/crispy-sandwitch.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Crispy Sandwitch</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Fastfood Dine</span></div><span class="text-1000 fw-bold">₹349</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/thai-soup.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Thai Soup</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Foody Man</span></div><span class="text-1000 fw-bold">₹279</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="row gx-3 h-100 align-items-center">
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/cheese-burger.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Cheese Burger</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Burger Arena</span></div><span class="text-1000 fw-bold">₹389</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/toffes-cake.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Toffe's Cake</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Top Sticks</span></div><span class="text-1000 fw-bold">₹429</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/dancake.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Dancake</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Cake World</span></div><span class="text-1000 fw-bold">₹199</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/crispy-sandwitch.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Crispy Sandwitch</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Fastfood Dine</span></div><span class="text-1000 fw-bold">₹329</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-3">
-                                        <img class="img-fluid rounded-3 h-100" src="~/Ui/assets/img/gallery/thai-soup.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="fw-bold text-1000 text-truncate mb-1">Thai Soup</h5>
-                                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Foody Man</span></div><span class="text-1000 fw-bold">₹279</span>
-                                        </div>
-                                    </div>
-                                    <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                                </div>
-                            </div>
+                                
+                              
+                            
                         </div>
                     </div>
                     <button class="carousel-control-prev carousel-icon" type="button" data-bs-target="#carouselPopularItems" data-bs-slide="prev"><span class="carousel-control-prev-icon hover-top-shadow" aria-hidden="true"></span><span class="visually-hidden">Previous</span></button>
@@ -474,6 +197,7 @@
     </div><!-- end of .container-->
 
 </section>
+
 <!-- <section> close ============================-->
 <!-- ============================================-->
 
@@ -507,7 +231,7 @@
 
 <!-- ============================================-->
 <!-- <section> begin ============================-->
-<section class="py-8 overflow-hidden">
+<section class="py-4 overflow-hidden">
 
     <div class="container">
         <div class="row flex-center mb-6">
@@ -523,213 +247,20 @@
         <div class="row flex-center">
             <div class="col-12">
                 <div class="carousel slide" id="carouselSearchByFood" data-bs-touch="false" data-bs-interval="false">
-                    <div class="carousel-inner">
+                    <div class="carousel-inner" id="foodCategoriesContainer">
                         <div class="carousel-item active" data-bs-interval="10000">
                             <div class="row h-100 align-items-center">
                                 <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
                                     <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/search-pizza.png" alt="..." />
+                                        <img class="img-fluid rounded-circle h-100" src="" alt="..." />
                                         <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">pizza</h5>
+                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2"></h5>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/burger.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Burger</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/noodles.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Noodles</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/sub-sandwich.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Sub-sandwiches</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/chowmein.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Chowmein</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/steak.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Steak</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item" data-bs-interval="5000">
-                            <div class="row h-100 align-items-center">
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/search-pizza.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">pizza</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/burger.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Burger</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/noodles.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Noodles</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/sub-sandwich.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Sub-sandwiches</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/chowmein.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Chowmein</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/steak.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Steak</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item" data-bs-interval="3000">
-                            <div class="row h-100 align-items-center">
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/search-pizza.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">pizza</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/burger.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Burger</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/noodles.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Noodles</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/sub-sandwich.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Sub-sandwiches</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/chowmein.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Chowmein</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/steak.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Steak</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="row h-100 align-items-center">
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/search-pizza.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">pizza</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/burger.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Burger</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/noodles.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Noodles</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/sub-sandwich.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Sub-sandwiches</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/chowmein.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Chowmein</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-                                    <div class="card card-span h-100 rounded-circle">
-                                        <img class="img-fluid rounded-circle h-100" src="~/Ui/assets/img/gallery/steak.png" alt="..." />
-                                        <div class="card-body ps-0">
-                                            <h5 class="text-center fw-bold text-1000 text-truncate mb-2">Steak</h5>
-                                        </div>
-                                    </div>
-                                </div>
+
+                              
+                               
                             </div>
                         </div>
                     </div>
@@ -794,84 +325,74 @@
 </section>
 
 
-<!-- ============================================-->
-<!-- <section> begin ============================-->
-<section class="pb-5 pt-8">
+    <!-- ============================================-->
+    <!-- <section> begin ============================-->
+    <section class="pb-5 pt-8" id="promo-1">
 
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <div class="card card-span mb-3 shadow-lg">
-                    <div class="card-body py-0">
-                        <div class="row justify-content-center">
-                            <div class="col-md-5 col-xl-7 col-xxl-8 g-0 order-0 order-md-1"><img class="img-fluid w-100 fit-cover h-100 rounded-top rounded-md-end rounded-md-top-0" src="~/Ui/assets/img/gallery/crispy-sandwiches.png" alt="..." /></div>
-                            <div class="col-md-7 col-xl-5 col-xxl-4 p-4 p-lg-5">
-                                <h1 class="card-title mt-xl-5 mb-4">Best deals <span class="text-primary"> Crispy Sandwiches</span></h1>
-                                <p class="fs-1">Enjoy the large size of sandwiches. Complete your meal with the perfect slice of sandwiches.</p>
-                                <div class="d-grid bottom-0"><a class="btn btn-lg btn-primary mt-xl-6" href="#!">PROCEED TO ORDER<i class="fas fa-chevron-right ms-2"></i></a></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-span mb-3 shadow-lg">
+                        <div class="card-body py-0">
+                            <div class="row justify-content-center">
+                                <div class="col-md-5 col-xl-7 col-xxl-8 g-0 order-0 order-md-1"><img class="promo-img img-fluid w-100 fit-cover h-100 rounded-top rounded-md-end rounded-md-top-0" src="" alt="..." /></div>
+                                <div class="col-md-7 col-xl-5 col-xxl-4 p-4 p-lg-5">
+                                    <h1 class="card-title mt-xl-5 mb-4 promo-title"><span class="text-primary"></span></h1>
+                                    <p class="fs-1 promo-desc"></p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div><!-- end of .container-->
+        </div><!-- end of .container-->
+    </section><!-- <section> close ============================-->
+    <!-- ============================================-->
+    <!-- ============================================-->
+    <!-- <section> begin ============================-->
+    <section class="py-0" id="promo-2">
 
-</section>
-<!-- <section> close ============================-->
-<!-- ============================================-->
-<!-- ============================================-->
-<!-- <section> begin ============================-->
-<section class="py-0">
-
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <div class="card card-span mb-3 shadow-lg">
-                    <div class="card-body py-0">
-                        <div class="row justify-content-center">
-                            <div class="col-md-5 col-xl-7 col-xxl-8 g-0 order-md-0"><img class="img-fluid w-100 fit-cover h-100 rounded-top rounded-md-start rounded-md-top-0" src="~/Ui/assets/img/gallery/fried-chicken.png" alt="..." /></div>
-                            <div class="col-md-7 col-xl-5 col-xxl-4 p-4 p-lg-5">
-                                <h1 class="card-title mt-xl-5 mb-4">Celebrate parties with <span class="text-primary">Fried Chicken</span></h1>
-                                <p class="fs-1">Get the best fried chicken smeared with a lip smacking lemon chili flavor. Check out best deals for fried chicken.</p>
-                                <div class="d-grid bottom-0"><a class="btn btn-lg btn-primary mt-xl-6" href="#!">PROCEED TO ORDER<i class="fas fa-chevron-right ms-2"></i></a></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-span mb-3 shadow-lg">
+                        <div class="card-body py-0">
+                            <div class="row justify-content-center">
+                                <div class="col-md-5 col-xl-7 col-xxl-8 g-0 order-md-0"><img class="promo-img img-fluid w-100 fit-cover h-100 rounded-top rounded-md-start rounded-md-top-0" src="" alt="..." /></div>
+                                <div class="col-md-7 col-xl-5 col-xxl-4 p-4 p-lg-5">
+                                    <h1 class="card-title mt-xl-5 mb-4 promo-title"><span class="text-primary"></span></h1>
+                                    <p class="fs-1 promo-desc"></p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div><!-- end of .container-->
+        </div><!-- end of .container-->
+    </section><!-- <section> close ============================-->
+    <!-- ============================================-->
+    <!-- ============================================-->
+    <!-- <section> begin ============================-->
+    <section class="pt-5" id="promo-3">
 
-</section>
-<!-- <section> close ============================-->
-<!-- ============================================-->
-<!-- ============================================-->
-<!-- <section> begin ============================-->
-<section class="pt-5">
-
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <div class="card card-span mb-3 shadow-lg">
-                    <div class="card-body py-0">
-                        <div class="row justify-content-center">
-                            <div class="col-md-5 col-xl-7 col-xxl-8 g-0 order-0 order-md-1"><img class="img-fluid w-100 fit-cover h-100 rounded-top rounded-md-end rounded-md-top-0" src="~/Ui/assets/img/gallery/pizza.png" alt="..." /></div>
-                            <div class="col-md-7 col-xl-5 col-xxl-4 p-4 p-lg-5">
-                                <h1 class="card-title mt-xl-5 mb-4">Wanna eat hot & <span class="text-primary">spicy Pizza?</span></h1>
-                                <p class="fs-1">Pair up with a friend and enjoy the hot and crispy pizza pops. Try it with the best deals.</p>
-                                <div class="d-grid bottom-0"><a class="btn btn-lg btn-primary mt-xl-6" href="#!">PROCEED TO ORDER<i class="fas fa-chevron-right ms-2"></i></a></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-span mb-3 shadow-lg">
+                        <div class="card-body py-0">
+                            <div class="row justify-content-center">
+                                <div class="col-md-5 col-xl-7 col-xxl-8 g-0 order-0 order-md-1"><img class="promo-img img-fluid w-100 fit-cover h-100 rounded-top rounded-md-end rounded-md-top-0" src="" alt="..." /></div>
+                                <div class="col-md-7 col-xl-5 col-xxl-4 p-4 p-lg-5">
+                                    <h1 class="card-title mt-xl-5 mb-4 promo-title"><span class="text-primary"></span></h1>
+                                    <p class="fs-1 promo-desc"></p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div><!-- end of .container-->
-
-</section>
-<!-- <section> close ============================-->
-<!-- ============================================-->
+        </div><!-- end of .container-->
+    </section><!-- <section> close ============================-->
 
 
 <section class="py-0">
@@ -1103,12 +624,93 @@
         });
 
         })();
+        //*************************************************** */
+        document.addEventListener('DOMContentLoaded', function() {
+        function updateCartBadge() {
+        const badge = document.getElementById('cartBadge');
+        if (!badge) return;
+
+        let cart = [];
+        try {
+        const cartData = localStorage.getItem('cart');
+        cart = cartData ? JSON.parse(cartData) : [];
+        } catch (e) {
+        cart = [];
+        }
+
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+        badge.textContent = totalItems;
+
+        if (totalItems > 0) {
+        badge.style.display = 'flex';
+        badge.style.alignItems = 'center';
+        badge.style.justifyContent = 'center';
+        } else {
+        badge.style.display = 'none';
+        }
+        }
+
+        updateCartBadge();
+
+        window.addEventListener('storage', function(e) {
+        if (e.key === 'cart') {
+        updateCartBadge();
+        }
+        });
+
+        document.addEventListener('cartUpdated', updateCartBadge);
+        });
+
+        window.updateCartBadge = function() {
+        document.dispatchEvent(new Event('cartUpdated'));
+        };
+
+        // ============================================================
+        // UPDATE ORDERS BADGE 🔥
+        // ============================================================
+        function updateOrdersBadge() {
+        const badge = document.getElementById('ordersBadge');
+        if (!badge) return;
+
+        // جيب عدد الأوردرات من الـ API
+        fetch('/api/Order/User')
+        .then(res => res.json())
+        .then(data => {
+        const orders = data?.data || data || [];
+        const count = orders.length;
+        badge.textContent = count;
+
+        if (count > 0) {
+        badge.style.display = 'flex';
+        badge.style.alignItems = 'center';
+        badge.style.justifyContent = 'center';
+        } else {
+        badge.style.display = 'none';
+        }
+        })
+        .catch(() => {
+        badge.style.display = 'none';
+        });
+        }
+
+        // استدعي الدالة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+        // ... الكود الموجود ...
+        updateOrdersBadge();
+        });
+
     </script>
 
-    <script src="~/js/core/constants.js"></script>
+    <script src="~/js/shared/constants.js"></script>
     <script src="~/js/core/api-client.js"></script>
     <script src="~/js/core/app-helper.js"></script>
     <script src="~/js/core/debug.js"></script>
     <script src="~/js/services/restaurant-service.js"></script>
+    <script src="~/js/services/MenuItemService.js"></script>
+    <script src="~/js/services/cart-service.js"></script>
+    <script src="~/js/services/categoryService.js"></script>
+        <script src="~/js/pages/PromotionalBannersController.js"></script>
+    <script src="~/js/pages/PopularItemsPage.js"></script>
     <script src="~/js/pages/home-page.js"></script>
+    <script src="~/js/pages/categoriesUI.js"></script>
 }

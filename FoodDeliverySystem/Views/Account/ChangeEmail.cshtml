@@ -3,6 +3,13 @@
 @{
     ViewData["Title"] = "Change Email";
 }
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+
 
 <div class="container d-flex align-items-center justify-content-center min-vh-100">
 
@@ -10,7 +17,7 @@
 
         <!-- Header -->
         <div class="card-header text-center bg-white border-0 pt-4">
-            <h3 class="fw-bold mb-1" style="color:#ffb30e;">Update Email</h3>
+            <h3 class="fw-bold mb-1" style="color:#ffb30e;">@Labels["Update Email"]</h3>
             <p class="text-muted small mb-0">Keep your account information up to date</p>
         </div>
 
@@ -22,20 +29,20 @@
                 @Html.AntiForgeryToken()
 
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">New Email</label>
+                    <label class="form-label fw-semibold">@Labels["New Email"] </label>
                     <div class="input-group">
                         <span class="input-group-text bg-white">
                             <i class="fas fa-envelope text-warning"></i>
                         </span>
                         <input asp-for="NewEmail" class="form-control form-control-lg"
-                               placeholder="Enter your new email" />
+                               placeholder="@Labels["Enter your new email"]" />
                     </div>
                     <span asp-validation-for="NewEmail" class="text-danger small"></span>
                 </div>
 
                 <button type="submit" class="btn btn-warning w-100 btn-lg fw-bold"
                         style="border-radius: 12px;">
-                    Update Email
+                    @Labels["Update Email"]
                 </button>
 
             </form>
@@ -45,7 +52,7 @@
         <!-- Footer -->
         <div class="card-footer text-center bg-white border-0 pb-4">
             <a asp-action="Profile" class="text-decoration-none text-muted small">
-                ← Back to Profile
+                ← @Labels["Back to Profile"]
             </a>
         </div>
 

@@ -130,6 +130,43 @@
     },
 
     // ======================
+    // PATCH 🔥 (جديد)
+    // ======================
+
+    patch(url, data, onSuccess, onError, useAuth = true) {
+
+        const accessToken = this.getToken();
+
+        const headers = useAuth && accessToken
+            ? { 'Authorization': 'Bearer ' + accessToken }
+            : {};
+
+        $.ajax({
+            url: this.baseUrl + url,
+            type: 'PATCH',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            headers: headers,
+            xhrFields: {
+                withCredentials: true
+            },
+            success: onSuccess,
+            error: (xhr) => {
+
+                if (useAuth && xhr.status === 401) {
+
+                    this.refreshToken(() => {
+                        this.patch(url, data, onSuccess, onError, useAuth);
+                    }, onError);
+
+                } else if (onError) {
+                    onError(xhr);
+                }
+            }
+        });
+    },
+
+    // ======================
     // DELETE
     // ======================
 

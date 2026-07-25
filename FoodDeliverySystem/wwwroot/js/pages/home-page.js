@@ -37,7 +37,6 @@
 
         try {
 
-            // 1️⃣ Reset state
             if (reset) {
                 this.state.page = 1;
                 this.state.items = [];
@@ -45,7 +44,6 @@
                 this.clearUI();
             }
 
-            // 2️⃣ Call API
             const response = await RestaurantService.getNearby(
                 this.state.page,
                 this.state.pageSize
@@ -53,32 +51,20 @@
 
             console.log("FULL RESPONSE:", response);
 
-            // 3️⃣ Safe extraction (handles any API shape)
-            const apiData =
-                response?.data ??
-                response ??
-                {};
+            // ✅ FIX: استخراج البيانات من الـ Response الصحيح
+            const apiData = response?.data ?? response ?? {};
 
-            const restaurants =
-                apiData?.data ??
-                apiData?.items ??
-                [];
+            // ✅ FIX: المطاعم موجودة في apiData.data (مش apiData نفسها)
+            const restaurants = apiData?.data ?? apiData?.items ?? [];
 
-            const totalPages =
-                apiData?.totalPages ??
-                1;
+            const totalPages = apiData?.totalPages ?? 1;
+            const totalCount = apiData?.totalCount ?? null;
 
-            const totalCount =
-                apiData?.totalCount ??
-                null;
-
-            // 4️⃣ Stop if empty
             if (!Array.isArray(restaurants) || restaurants.length === 0) {
                 this.state.hasMore = false;
                 return;
             }
 
-            // 5️⃣ Normalize IDs
             const getId = x => x?.id ?? x?.Id;
 
             const existingIds = new Set(
@@ -90,17 +76,14 @@
                 return id && !existingIds.has(id);
             });
 
-            // 6️⃣ Append + render only new items
             if (newItems.length > 0) {
                 this.state.items.push(...newItems);
                 this.render(newItems);
             }
 
-            // 7️⃣ Pagination logic (100% stable)
             const currentPage = this.state.page;
             const nextPage = currentPage + 1;
 
-            // لو API رجّع count نستخدمه (أدق)
             if (typeof totalCount === "number") {
                 const loadedCount = this.state.items.length;
                 this.state.hasMore = loadedCount < totalCount;
@@ -118,6 +101,10 @@
             this.state.isLoading = false;
         }
     },
+
+
+
+
     clearUI() {
         const container = document.getElementById("restaurantsContainer");
         if (container) container.innerHTML = "";

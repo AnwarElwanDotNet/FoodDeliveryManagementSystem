@@ -468,4 +468,112 @@
   <data name="RestaurantTable" xml:space="preserve">
     <value>RestaurantTable</value>
   </data>
+  <data name="Dispatch" xml:space="preserve">
+    <value>Dispatch</value>
+  </data>
+  <data name="Change Password" xml:space="preserve">
+    <value>Change Password</value>
+  </data>
+  <data name="Current Password" xml:space="preserve">
+    <value>Current Password</value>
+  </data>
+  <data name="New Password" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="Confirm New Password" xml:space="preserve">
+    <value>Confirm New Password</value>
+  </data>
+  <data name="Update Password" xml:space="preserve">
+    <value>Update Password</value>
+  </data>
+  <data name="Edit Profile" xml:space="preserve">
+    <value>Edit Profile</value>
+  </data>
+  <data name="Update your personal information" xml:space="preserve">
+    <value>Update your personal information</value>
+  </data>
+  <data name="Enter first name" xml:space="preserve">
+    <value>Enter first name</value>
+  </data>
+  <data name="Enter last name" xml:space="preserve">
+    <value>Enter last name</value>
+  </data>
+  <data name="Enter phone number" xml:space="preserve">
+    <value>Enter phone number</value>
+  </data>
+  <data name="My Account" xml:space="preserve">
+    <value>My Account</value>
+  </data>
+  <data name="Manage your profile, personal info, and account settings" xml:space="preserve">
+    <value>Manage your profile, personal info, and account settings</value>
+  </data>
+  <data name="Personal Information" xml:space="preserve">
+    <value>Personal Information</value>
+  </data>
+  <data name="Change Email" xml:space="preserve">
+    <value>Change Email</value>
+  </data>
+  <data name="Update your email address" xml:space="preserve">
+    <value>Update your email address</value>
+  </data>
+  <data name="Secure your account" xml:space="preserve">
+    <value>Secure your account</value>
+  </data>
+  <data name="No Addresses Yet" xml:space="preserve">
+    <value>No Addresses Yet</value>
+  </data>
+  <data name="Add your first delivery address to continue" xml:space="preserve">
+    <value>Add your first delivery address to continue</value>
+  </data>
+  <data name="Select location" xml:space="preserve">
+    <value>Select location</value>
+  </data>
+  <data name="Set your delivery address to view restaurants in your area." xml:space="preserve">
+    <value>Set your delivery address to view restaurants in your area.</value>
+  </data>
+  <data name="Select your meal" xml:space="preserve">
+    <value>Select your meal</value>
+  </data>
+  <data name="Explore our menu and customize your favorite meal" xml:space="preserve">
+    <value>Explore our menu and customize your favorite meal</value>
+  </data>
+  <data name="Confirm your order and pay" xml:space="preserve">
+    <value>Confirm your order and pay</value>
+  </data>
+  <data name="Complete your order and choose your preferred payment method: cash or online." xml:space="preserve">
+    <value>Complete your order and choose your preferred payment method: cash or online.</value>
+  </data>
+  <data name="Enjoy your meal" xml:space="preserve">
+    <value>Enjoy your meal</value>
+  </data>
+  <data name="We’re preparing your order for quick delivery to your doorstep." xml:space="preserve">
+    <value>We’re preparing your order for quick delivery to your doorstep.</value>
+  </data>
+  <data name="User &amp; Role Management" xml:space="preserve">
+    <value>User &amp; Role Management</value>
+  </data>
+  <data name="Provides complete control over user accounts and their assigned roles across the system" xml:space="preserve">
+    <value>Provides complete control over user accounts and their assigned roles across the system</value>
+  </data>
+  <data name="Search for a User..." xml:space="preserve">
+    <value>Search for a User...</value>
+  </data>
+  <data name="Edit User Roles" xml:space="preserve">
+    <value>Edit User Roles</value>
+  </data>
+  <data name="Edit User Permissions" xml:space="preserve">
+    <value>Edit User Permissions</value>
+  </data>
+  <data name="Email Address:" xml:space="preserve">
+    <value>Email Address:</value>
+  </data>
+  <data name="Select the available roles for the user:" xml:space="preserve">
+    <value>Select the available roles for the user:</value>
+  </data>
+  <data name="No roles are defined in the system yet." xml:space="preserve">
+    <value>No roles are defined in the system yet.</value>
+  </data>
+  <data name="RoleManagementTable" xml:space="preserve">
+    <value>RoleManagementTable</value>
+  </data>
 </root>

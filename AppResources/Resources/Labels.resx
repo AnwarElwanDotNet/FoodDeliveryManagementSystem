@@ -348,4 +348,142 @@
   <data name="CloseTime" xml:space="preserve">
     <value>CloseTime</value>
   </data>
+  <data name="Customer Name" xml:space="preserve">
+    <value>Customer Name</value>
+  </data>
+  <data name="Available Drivers" xml:space="preserve">
+    <value>Available Drivers</value>
+  </data>
+  <data name="Choose a driver" xml:space="preserve">
+    <value>Choose a driver</value>
+  </data>
+  <data name="Update Email" xml:space="preserve">
+    <value>Update Email</value>
+  </data>
+  <data name="New Email" xml:space="preserve">
+    <value>New Email</value>
+  </data>
+  <data name="Enter your new email" xml:space="preserve">
+    <value>Enter your new email</value>
+  </data>
+  <data name="Back to Profile" xml:space="preserve">
+    <value>Back to Profile</value>
+  </data>
+  <data name="Update Password" xml:space="preserve">
+    <value>Update Password</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Account Settings" xml:space="preserve">
+    <value>Account Settings</value>
+  </data>
+  <data name="My Addresses" xml:space="preserve">
+    <value>My Addresses</value>
+  </data>
+  <data name="Manage your delivery locations" xml:space="preserve">
+    <value>Manage your delivery locations</value>
+  </data>
+  <data name="Add New Address" xml:space="preserve">
+    <value>Add New Address</value>
+  </data>
+  <data name="Add Address" xml:space="preserve">
+    <value>Add Address</value>
+  </data>
+  <data name="Enter your address" xml:space="preserve">
+    <value>Enter your address</value>
+  </data>
+  <data name="Find Food" xml:space="preserve">
+    <value>Find Food</value>
+  </data>
+  <data name="ال" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Cart" xml:space="preserve">
+    <value>Cart</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Restaurant Details" xml:space="preserve">
+    <value>Restaurant Details</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Today's Orders" xml:space="preserve">
+    <value>Today's Orders</value>
+  </data>
+  <data name="Total Active Orders" xml:space="preserve">
+    <value>Total Active Orders</value>
+  </data>
+  <data name="Today's Sales" xml:space="preserve">
+    <value>Today's Sales</value>
+  </data>
+  <data name="Current Total Revenue" xml:space="preserve">
+    <value>Current Total Revenue</value>
+  </data>
+  <data name="Active Orders" xml:space="preserve">
+    <value>Active Orders</value>
+  </data>
+  <data name="Preparing &amp; Delivering" xml:space="preserve">
+    <value>Preparing &amp; Delivering</value>
+  </data>
+  <data name="Completed Orders" xml:space="preserve">
+    <value>Completed Orders</value>
+  </data>
+  <data name="Delivered to Customers" xml:space="preserve">
+    <value>Delivered to Customers</value>
+  </data>
+  <data name="SalesStatisticsOverview" xml:space="preserve">
+    <value>SalesStatisticsOverview</value>
+  </data>
+  <data name="Trackyourdailyrevenueandsalesperformance" xml:space="preserve">
+    <value>Trackyourdailyrevenueandsalesperformance</value>
+  </data>
+  <data name="Total Orders" xml:space="preserve">
+    <value>Total Orders</value>
+  </data>
+  <data name="Total Revenue" xml:space="preserve">
+    <value>Total Revenue</value>
+  </data>
+  <data name="Recent Orders" xml:space="preserve">
+    <value>Recent Orders</value>
+  </data>
+  <data name="Latestactiveordersinthesystem" xml:space="preserve">
+    <value>Latestactiveordersinthesystem</value>
+  </data>
+  <data name="Show All" xml:space="preserve">
+    <value>Show All</value>
+  </data>
+  <data name="Customer &amp; Contact" xml:space="preserve">
+    <value>Customer &amp; Contact</value>
+  </data>
+  <data name="Delivery" xml:space="preserve">
+    <value>Delivery</value>
+  </data>
+  <data name="No Role Assigned" xml:space="preserve">
+    <value>No Role Assigned</value>
+  </data>
+  <data name="Edit Role" xml:space="preserve">
+    <value>Edit Role</value>
+  </data>
+  <data name="Delete User" xml:space="preserve">
+    <value>Delete User</value>
+  </data>
+  <data name="No users have been registered yet." xml:space="preserve">
+    <value>No users have been registered yet.</value>
+  </data>
 </root>

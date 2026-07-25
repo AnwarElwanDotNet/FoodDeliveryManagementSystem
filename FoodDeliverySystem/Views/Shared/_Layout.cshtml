@@ -1,6 +1,22 @@
-﻿
+﻿@using System.Globalization
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+@inject IStringLocalizer<Messages> Messages
+
+@inject IStringLocalizer<UiLabels> UiLabels
+@{
+    var cultureName = CultureInfo.CurrentUICulture.Name; // en / ar / ar-EG
+    var isArabic = cultureName.StartsWith("ar");
+}
+
 <!DOCTYPE html>
-<html lang="en-US" dir="ltr">
+<html lang="@cultureName" dir="@(isArabic ? "rtl" : "ltr")">
+
 
 <head>
     <meta charset="utf-8">
@@ -44,58 +60,68 @@
             <div class="container">
                 <a class="navbar-brand d-inline-flex" href="index.html"><img class="d-inline-block" src="~/Ui/assets/img/gallery/logo.svg" alt="logo" /><span class="text-1000 fs-3 fw-bold ms-2 text-gradient">foodwaGon</span></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"> </span></button>
-                <div class="collapse navbar-collapse border-top border-lg-0 my-2 mt-lg-0" id="navbarSupportedContent">
-                    <div class="mx-auto pt-5 pt-lg-0 d-block d-lg-none d-xl-block">
-                        <p class="mb-0 fw-bold text-lg-center">Deliver to: <i class="fas fa-map-marker-alt text-warning mx-2"></i><span class="fw-normal">Current Location </span><span>DN 37, Salt Lake City, Sector 5, Kolkata</span></p>
+                <div class="d-flex mt-4 mt-lg-0 ms-lg-auto ms-xl-0 align-items-center gap-2">
+
+                    <div class="input-group-icon">
+                        <i class="fas fa-search input-box-icon text-primary"></i>
+                        <input class="form-control border-0 input-box bg-100" type="search" placeholder="Search Food" aria-label="Search" />
                     </div>
-                    <form class="d-flex mt-4 mt-lg-0 ms-lg-auto ms-xl-0">
-                        <div class="input-group-icon pe-2">
-                            <i class="fas fa-search input-box-icon text-primary"></i>
-                            <input class="form-control border-0 input-box bg-100" type="search" placeholder="Search Food" aria-label="Search" />
+
+                    <div class="dropdown">
+                        <button class="btn btn-white shadow-warning text-warning dropdown-toggle" type="button" id="langDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-globe me-1"></i> @(isArabic ? "العربية" : "English")
+                        </button>
+                        <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="langDropdown">
+                            <li>
+                                <form asp-controller="Culture" asp-action="SetCulture" method="post" class="m-0">
+                                    <input type="hidden" name="culture" value="en" />
+                                    <input type="hidden" name="returnUrl" value="@($"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}")" />
+                                    <button type="submit" class="dropdown-item">English</button>
+                                </form>
+                            </li>
+                            <li>
+                                <form asp-controller="Culture" asp-action="SetCulture" method="post" class="m-0">
+                                    <input type="hidden" name="culture" value="ar" />
+                                    <input type="hidden" name="returnUrl" value="@($"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}")" />
+                                    <button type="submit" class="dropdown-item">العربية</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <div class="d-flex align-items-center gap-2">
+                            <a href="/orders" class="btn btn-primary btn-sm shadow text-white position-relative" id="ordersBtn">
+                                <i class="fas fa-list me-2"></i> @Labels["Orders"]
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="ordersBadge" style="font-size: 10px; min-width: 20px; height: 20px; display: none; border: 2px solid white;">0</span>
+                            </a>
+                            <a href="/cart" class="btn btn-warning btn-sm shadow-warning text-white position-relative" id="cartBtn">
+                                <i class="fas fa-shopping-cart me-2"></i> @Labels["Cart"]
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartBadge" style="font-size: 10px; min-width: 20px; height: 20px; display: none; border: 2px solid white;">0</span>
+                            </a>
+                            <a asp-controller="Account" asp-action="Logout" class="btn btn-danger btn-sm shadow-warning text-white">
+                                <i class="fas fa-sign-out-alt me-2"></i> @Labels["Logout"]
+                            </a>
+                            <a asp-controller="Account" asp-action="Profile" class="btn btn-primary btn-sm shadow text-white">
+                                <i class="fas fa-user me-2"></i> @Labels["Profile"]
+                            </a>
+                            <a asp-controller="Address" asp-action="Index" class="btn btn-primary btn-sm shadow text-white">
+                                <i class="fas fa-location-dot me-2"></i> @Labels["Address"]
+                            </a>
                         </div>
-                        @if (User.Identity != null && User.Identity.IsAuthenticated)
-                        {
-                            <div class="d-flex align-items-center gap-2">
-
-                                <a asp-controller="Account" asp-action="Logout"
-                                   class="btn btn-danger shadow-warning text-white">
-                                    <i class="fas fa-sign-out-alt me-2"></i>
-                                    Logout
-                                </a>
-
-                                <a asp-controller="Account" asp-action="Profile"
-                                   class="btn btn-primary shadow text-white">
-                                    <i class="fas fa-user me-2"></i>
-                                    Profile
-                                </a>
-
-                                <a asp-controller="Address" asp-action="Index"
-                                   class="btn btn-primary shadow text-white">
-                                    <i class="fas fa-location-dot me-2"></i>
-                                    Address
-                                </a>
-
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="d-flex align-items-center gap-2">
-
-                                <a asp-controller="Account" asp-action="Login"
-                                   class="btn btn-white shadow-warning text-warning">
-                                    <i class="fas fa-user me-2"></i>
-                                    Login
-                                </a>
-
-                                <a asp-controller="Account" asp-action="Register"
-                                   class="btn btn-white shadow-warning text-warning">
-                                    <i class="fas fa-user-plus me-2"></i>
-                                    Register
-                                </a>
-
-                            </div>
-                        }
-                    </form>
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center gap-2">
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-white btn-sm shadow-warning text-warning">
+                                <i class="fas fa-user me-2"></i> @Labels["Login"]
+                            </a>
+                            <a asp-controller="Account" asp-action="Register" class="btn btn-white btn-sm shadow-warning text-warning">
+                                <i class="fas fa-user-plus me-2"></i> @Labels["Register"]
+                            </a>
+                        </div>
+                    }
                 </div>
             </div>
         </nav>
@@ -265,7 +291,14 @@
 <script src="~/Ui/assets/js/theme.js"></script>
 
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@200;300;400;600;700;900&amp;display=swap" rel="stylesheet">
+
+
+
+
+
 @RenderSection("Scripts", false);
+
+
 </body>
 
 </html>

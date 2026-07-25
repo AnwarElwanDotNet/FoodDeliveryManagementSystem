@@ -1,0 +1,16 @@
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\bin\Debug\net8.0\DAL.deps.json
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\bin\Debug\net8.0\DAL.dll
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\bin\Debug\net8.0\DAL.pdb
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\bin\Debug\net8.0\Domain.dll
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\bin\Debug\net8.0\Domain.pdb
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\DAL.csproj.AssemblyReference.cache
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\DAL.AssemblyInfoInputs.cache
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\DAL.AssemblyInfo.cs
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\DAL.csproj.CoreCompileInputs.cache
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\DAL.sourcelink.json
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\DAL.csproj.Up2Date
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\DAL.dll
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\refint\DAL.dll
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\DAL.pdb
+C:\Users\win10\source\repos\FoodDeliverySystem\DAL\obj\Debug\net8.0\ref\DAL.dll

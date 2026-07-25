@@ -17,13 +17,12 @@ namespace WebApi.Api
             _service = service;
         }
 
-        // GET: api/MenuItem/GetAll
         [HttpGet("GetAll")]
         public async Task<IActionResult> GetAll()
         {
-            var items = await _service.GetAllAsync();
+            var items = await _service.GetAllWithImagesAsync();
 
-            return Ok(ApiResponse<List<MenuItemDto>>.Ok(items, "Menu items retrieved successfully"));
+            return Ok(ApiResponse<List<MenuItemListDto>>.Ok(items, "Menu items retrieved successfully"));
         }
 
         // GET: api/MenuItem/{id}
@@ -115,26 +114,41 @@ namespace WebApi.Api
             return Ok(ApiResponse<object>.Ok(null, "Menu item deleted successfully"));
         }
 
-        // 🔥 BUSINESS: Get by Restaurant
+        //  BUSINESS: Get by Restaurant
         [HttpGet("ByRestaurant/{restaurantId}")]
         public async Task<IActionResult> GetByRestaurant(Guid restaurantId)
         {
-            var items = await _service.GetAllAsync();
+            var items = await _service.GetAllWithImagesAsync();
 
             var filtered = items.Where(x => x.RestaurantId == restaurantId).ToList();
 
-            return Ok(ApiResponse<List<MenuItemDto>>.Ok(filtered, "Menu items by restaurant"));
+            return Ok(ApiResponse<List<MenuItemListDto>>.Ok(filtered, "Menu items by restaurant"));
         }
 
-        // 🔥 BUSINESS: Get by Category
+        //  BUSINESS: Get by Category
         [HttpGet("ByCategory/{categoryId}")]
         public async Task<IActionResult> GetByCategory(Guid categoryId)
         {
-            var items = await _service.GetAllAsync();
+            var items = await _service.GetAllWithImagesAsync();
 
             var filtered = items.Where(x => x.CategoryId == categoryId).ToList();
 
-            return Ok(ApiResponse<List<MenuItemDto>>.Ok(filtered, "Menu items by category"));
+            return Ok(ApiResponse<List<MenuItemListDto>>.Ok(filtered, "Menu items by category"));
+        }
+
+        //  BUSINESS: Get Popular Items
+        [HttpGet("Popular")]
+        public async Task<IActionResult> GetPopular(double lat, double lng, int count = 5)
+        {
+            // التحقق من القيم المدخلة
+            if (lat < -90 || lat > 90 || lng < -180 || lng > 180)
+            {
+                return BadRequest(ApiResponse<List<MenuItemListDto>>.Fail("Invalid coordinates provided"));
+            }
+
+            var popularItems = await _service.GetPopularItemsAsync(lat, lng, count);
+
+            return Ok(ApiResponse<List<MenuItemListDto>>.Ok(popularItems, "Popular menu items retrieved successfully"));
         }
     }
 }

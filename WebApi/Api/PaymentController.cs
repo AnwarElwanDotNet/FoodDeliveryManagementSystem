@@ -1,127 +1,172 @@
 ﻿using BL.Contract;
 using BL.Dtos;
-using Domain;
+using BL.Services.Payment;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.Models;
+using Microsoft.Extensions.Logging;
+using System;
+using System.Linq;
+using System.Text.Json;
+using System.Threading.Tasks;
 
-namespace WebApi.Api
+namespace WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     public class PaymentController : ControllerBase
     {
-        private readonly IPayment _service;
+        private readonly IPaymentGateway _paymentGateway;
+        private readonly IPayment _paymentService; 
+        private readonly ILogger<PaymentController> _logger;
 
-        public PaymentController(IPayment service)
+        public PaymentController(PaymentFactory gateway, IPayment paymentService, ILogger<PaymentController> logger = null)
         {
-            _service = service;
+            _paymentGateway = gateway.GetPaymentGateway("US"); 
+            _paymentService = paymentService;                  
+            _logger = logger;
         }
 
-        // GET: api/Payment/{id}
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(Guid id)
+        [HttpPost("create-order")]
+        public async Task<IActionResult> CreateOrder([FromBody] CreatePaymentRequest request)
         {
-            var payment = await _service.GetByIdAsync(id);
-
-            if (payment == null)
-                return NotFound(ApiResponse<PaymentDto>.NotFound("Payment not found"));
-
-            return Ok(ApiResponse<PaymentDto>.Ok(payment, "Payment retrieved successfully"));
-        }
-
-        // GET: api/Payment/GetByOrder/{orderId}
-        [HttpGet("GetByOrder/{orderId}")]
-        public async Task<IActionResult> GetByOrder(Guid orderId)
-        {
-            var payments = await _service.GetAllAsync();
-
-            var filtered = payments.Where(x => x.OrderId == orderId).ToList();
-
-            return Ok(ApiResponse<List<PaymentDto>>.Ok(filtered, "Payments retrieved successfully"));
-        }
-
-        // POST: api/Payment
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] PaymentDto dto)
-        {
-            if (dto == null)
-                return BadRequest(ApiResponse<PaymentDto>.Fail("Payment data is required"));
-
-            if (dto.OrderId == Guid.Empty)
-                return BadRequest(ApiResponse<PaymentDto>.Validation(
-                    new List<ApiError>
-                    {
-                        new ApiError { Message = "OrderId is required", Code = "VALIDATION_ERROR" }
-                    }
-                ));
-
-            if (dto.Amount <= 0)
-                return BadRequest(ApiResponse<PaymentDto>.Validation(
-                    new List<ApiError>
-                    {
-                        new ApiError { Message = "Amount must be greater than 0", Code = "VALIDATION_ERROR" }
-                    }
-                ));
-
-            await _service.AddAsync(dto);
-
-            return StatusCode(201,
-                ApiResponse<PaymentDto>.Created(dto, "Payment created successfully"));
-        }
-
-        // PUT: api/Payment/{id}
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] PaymentDto dto)
-        {
-            if (dto == null)
-                return BadRequest(ApiResponse<PaymentDto>.Fail("Payment data is required"));
-
-            var existing = await _service.GetByIdAsync(id);
-
-            if (existing == null)
-                return NotFound(ApiResponse<PaymentDto>.NotFound("Payment not found"));
-
-            dto.Id = id;
-
-            await _service.UpdateAsync(dto);
-
-            return Ok(ApiResponse<PaymentDto>.Ok(dto, "Payment updated successfully"));
-        }
-
-        // DELETE: api/Payment/{id}
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
-        {
-            var existing = await _service.GetByIdAsync(id);
-
-            if (existing == null)
-                return NotFound(ApiResponse<PaymentDto>.NotFound("Payment not found"));
-
-            await _service.DeleteAsync(id);
-
-            return Ok(ApiResponse<object>.Ok(null, "Payment deleted successfully"));
-        }
-
-        // 🔥 BUSINESS: Pay Order
-        [HttpPost("Pay")]
-        public async Task<IActionResult> PayOrder([FromBody] PaymentDto dto)
-        {
-            if (dto == null)
-                return BadRequest(ApiResponse<PaymentDto>.Fail("Payment data is required"));
-
-            if (dto.OrderId == Guid.Empty || dto.Amount <= 0)
+            try
             {
-                return BadRequest(ApiResponse<PaymentDto>.Validation(
-                    new List<ApiError>
-                    {
-                        new ApiError { Message = "Invalid payment data", Code = "VALIDATION_ERROR" }
-                    }
-                ));
+                if (request == null)
+                {
+                    _logger?.LogWarning("CreateOrder called with null request");
+                    return BadRequest(new { error = "Payment request cannot be null" });
+                }
+
+                if (request.Items == null || request.Items.Count == 0)
+                {
+                    _logger?.LogWarning("CreateOrder called with no items");
+                    return BadRequest(new { error = "At least one item is required" });
+                }
+
+                _logger?.LogInformation($"Creating PayPal order with {request.Items.Count} items, total: {request.Items.Sum(i => i.Price * i.Quantity):C}");
+
+                var (orderId, success) = await _paymentGateway.CreateOrder(request);
+
+                if (!success || string.IsNullOrEmpty(orderId))
+                {
+                    _logger?.LogError($"Failed to create PayPal order: {orderId}");
+                    return BadRequest(new { error = orderId ?? "Unknown error creating order" });
+                }
+
+                _logger?.LogInformation($"PayPal order created successfully: {orderId}");
+                return Ok(new { id = orderId });
             }
+            catch (Exception ex)
+            {
+                _logger?.LogError(ex, "Error in CreateOrder");
+                return StatusCode(500, new { error = $"Internal server error: {ex.Message}" });
+            }
+        }
 
-            await _service.AddAsync(dto);
+        [HttpPost("capture-order")]
+        public async Task<IActionResult> CaptureOrder([FromBody] CaptureOrderRequest request)
+        {
+            try
+            {
+                if (request == null || string.IsNullOrEmpty(request.OrderId) || request.SystemOrderId == Guid.Empty)
+                {
+                    _logger?.LogWarning("CaptureOrder called with missing parameters");
+                    return BadRequest(new { error = "بيانات الدفع أو رقم الطلب بالسيستم غير مكتملة." });
+                }
 
-            return Ok(ApiResponse<PaymentDto>.Ok(dto, "Payment processed successfully"));
+                _logger?.LogInformation($"Capturing PayPal order: {request.OrderId} for System Order: {request.SystemOrderId}");
+
+                var (result, success) = await _paymentGateway.CaptureOrder(request.OrderId);
+
+                if (!success)
+                {
+                    _logger?.LogError($"Failed to capture PayPal order {request.OrderId}: {result}");
+                    return BadRequest(new { error = result });
+                }
+
+                Guid databasePaymentId = Guid.Empty;
+                try
+                {
+                    databasePaymentId = await _paymentService.CreatePaymentAsync(
+                        request.SystemOrderId,
+                        "PayPal",
+                        request.Amount
+                    );
+                    _logger?.LogInformation($"Payment registered in TbPayment successfully with ID: {databasePaymentId}");
+                }
+                catch (Exception dbEx)
+                {
+                    _logger?.LogError(dbEx, $"PayPal captured successfully, but failed to insert into TbPayment for Order: {request.SystemOrderId}");
+                }
+
+                try
+                {
+                    var captureResult = JsonDocument.Parse(result);
+                    _logger?.LogInformation($"PayPal order captured successfully: {request.OrderId}");
+
+                    return Ok(new
+                    {
+                        success = true,
+                        paymentId = databasePaymentId,
+                        paypalDetails = captureResult.RootElement 
+                    });
+                }
+                catch (JsonException ex)
+                {
+                    _logger?.LogError(ex, $"Failed to parse capture response for order {request.OrderId}: {result}");
+                    return Ok(new { success = true, paymentId = databasePaymentId, rawResponse = result });
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger?.LogError(ex, $"Error in CaptureOrder for order {request?.OrderId ?? "unknown"}");
+                return StatusCode(500, new { error = $"Internal server error: {ex.Message}" });
+            }
+        }
+
+        [HttpGet("order-details/{orderId}")]
+        public async Task<IActionResult> GetOrderDetails(string orderId)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(orderId))
+                    return BadRequest(new { error = "OrderId is required" });
+
+                return Ok(new
+                {
+                    orderId = orderId,
+                    message = "Order details endpoint - implement if needed",
+                    status = "PENDING"
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger?.LogError(ex, $"Error getting order details for {orderId}");
+                return StatusCode(500, new { error = ex.Message });
+            }
+        }
+
+        [HttpGet("success")]
+        public IActionResult Success([FromQuery] string token, [FromQuery] string PayerID)
+        {
+            _logger?.LogInformation($"PayPal success callback: token={token}, PayerID={PayerID}");
+            return Ok(new
+            {
+                message = "Payment successful",
+                token = token,
+                payerId = PayerID
+            });
+        }
+
+        [HttpGet("cancel")]
+        public IActionResult Cancel([FromQuery] string token)
+        {
+            _logger?.LogInformation($"PayPal cancel callback: token={token}");
+            return Ok(new
+            {
+                message = "Payment cancelled",
+                token = token
+            });
         }
     }
 }

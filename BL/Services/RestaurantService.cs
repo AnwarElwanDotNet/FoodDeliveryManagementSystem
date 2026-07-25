@@ -97,7 +97,7 @@ namespace BL.Services
             // ================= CREATE =================
             if (dto.Id == Guid.Empty)
             {
-                var duplicate = await _repo.GetFirstOrDefault(x =>
+                var duplicate = await _repo.GetFirstOrDefaultAsync(x =>
                     x.CurrentState == (int)RecordStatus.Active &&
                     (x.RestaurantAname == nameA || x.RestaurantEname == nameE));
 
@@ -117,8 +117,8 @@ namespace BL.Services
                     CreatedDate = DateTime.UtcNow,
                     CurrentState = (int)RecordStatus.Active
                 };
-
-                await _repo.AddAsync(entity);
+                var userId = _userService.GetLoggedInUser();
+                await _repo.AddAsync(entity, userId);
             }
 
             // ================= UPDATE =================
@@ -129,7 +129,7 @@ namespace BL.Services
                 if (entity == null || entity.CurrentState == (int)RecordStatus.Deleted)
                     return Guid.Empty;
 
-                var duplicate = await _repo.GetFirstOrDefault(x =>
+                var duplicate = await _repo.GetFirstOrDefaultAsync(x =>
                     x.Id != dto.Id &&
                     x.CurrentState == (int)RecordStatus.Active &&
                     (x.RestaurantAname == nameA || x.RestaurantEname == nameE));
@@ -174,7 +174,7 @@ namespace BL.Services
         {
             var userId = _userService.GetLoggedInUser();
 
-            var userAddress = await _addressRepo.GetFirstOrDefault(a =>
+            var userAddress = await _addressRepo.GetFirstOrDefaultAsync(a =>
                 a.UserId == userId &&
                 a.CurrentState == (int)RecordStatus.Active
             );

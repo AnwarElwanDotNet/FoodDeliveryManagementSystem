@@ -3,15 +3,21 @@
 @{
     ViewData["Title"] = "My Profile";
 }
-
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
+@inject IStringLocalizer<UiLabels> UiLabels
+@inject IStringLocalizer<TableHeaders> TableHeaders
+@inject IStringLocalizer<Actions> Actions
+@inject IStringLocalizer<Labels> Labels
+@inject IStringLocalizer<Messages> Messages
 <div class="profile-page">
 
     <!-- HERO SECTION -->
     <section class="profile-hero">
         <div class="container">
             <div class="hero-content">
-                <h1>My Account</h1>
-                <p>Manage your profile, personal info, and account settings</p>
+                <h1>@UiLabels["My Account"]</h1>
+                <p>@UiLabels["Manage your profile, personal info, and account settings"]</p>
             </div>
         </div>
     </section>
@@ -38,7 +44,7 @@
                     <div class="divider"></div>
 
                     <a href="/Account/EditProfile" class="primary-btn">
-                        Edit Profile
+                        @UiLabels["Edit Profile"]
                     </a>
 
                 </div>
@@ -46,32 +52,32 @@
                 <!-- RIGHT CARD -->
                 <div class="profile-card right-card">
 
-                    <h4 class="section-title">Personal Information</h4>
+                    <h4 class="section-title">@UiLabels["Personal Information"]</h4>
 
                     <div class="info-grid">
 
                         <div class="info-box">
-                            <span class="label">First Name</span>
+                            <span class="label">@Labels["First Name"]</span>
                             <span class="value">@Model.FirstName</span>
                         </div>
 
                         <div class="info-box">
-                            <span class="label">Last Name</span>
+                            <span class="label">@Labels["Last Name"]</span>
                             <span class="value">@Model.LastName</span>
                         </div>
 
                         <div class="info-box">
-                            <span class="label">Email</span>
+                            <span class="label">@Labels["Email"]</span>
                             <span class="value">@Model.Email</span>
                         </div>
 
                         <div class="info-box">
-                            <span class="label">Phone</span>
+                            <span class="label">@Labels["Phone"]</span>
                             <span class="value">@Model.Phone</span>
                         </div>
 
                         <div class="info-box full-width">
-                            <span class="label">Role</span>
+                            <span class="label">@Labels["Role"]</span>
                             <span class="value role-text">@Model.Role</span>
                         </div>
 
@@ -80,23 +86,23 @@
                     <!-- 🔥 ACCOUNT SETTINGS SECTION ADDED -->
                     <div class="account-settings">
 
-                        <h4 class="section-title mt-4">Account Settings</h4>
+                        <h4 class="section-title mt-4">@Labels["Account Settings"]</h4>
 
                         <div class="settings-grid">
 
                             <a href="/Account/ChangeEmail" class="settings-card">
                                 <div class="icon">📧</div>
                                 <div>
-                                    <h5>Change Email</h5>
-                                    <p>Update your email address</p>
+                                    <h5>@UiLabels["Change Email"]</h5>
+                                    <p>@UiLabels["Update your email address"]</p>
                                 </div>
                             </a>
 
                             <a href="/Account/ChangePassword" class="settings-card">
                                 <div class="icon">🔒</div>
                                 <div>
-                                    <h5>Change Password</h5>
-                                    <p>Secure your account</p>
+                                    <h5>@UiLabels["Change Password"]</h5>
+                                    <p>@UiLabels["Secure your account"]</p>
                                 </div>
                             </a>
 

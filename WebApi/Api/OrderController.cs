@@ -1,6 +1,7 @@
 ﻿using BL.Contract;
 using BL.Dtos;
 using Domain;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebApi.Models;
 
@@ -8,182 +9,170 @@ namespace WebApi.Api
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class OrderController : ControllerBase
     {
-        private readonly Iorder _service;
+        private readonly Iorder _orderService;
+        private readonly IUserService _userService;
+        private readonly IAddress _addressService;
 
-        public OrderController(Iorder service)
+        public OrderController(
+            Iorder service,
+            IUserService userService,
+            IAddress addressService)
         {
-            _service = service;
+            _orderService = service;
+            _userService = userService;
+            _addressService = addressService;
         }
 
-        // GET: api/Order/GetAll
+        // ============================================================
+        // GET ALL (Admin)
+        // ============================================================
         [HttpGet("GetAll")]
         public async Task<IActionResult> GetAll()
         {
-            var orders = await _service.GetAllAsync();
+            var orders = await _orderService.GetAllAsync();
 
             return Ok(ApiResponse<List<OrderDto>>.Ok(orders, "Orders retrieved successfully"));
         }
 
-        // GET: api/Order/{id}
+        // ============================================================
+        // GET ORDER BY ID 
+        // ============================================================
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(Guid id)
+        public async Task<IActionResult> GetOrderById(Guid id)
         {
-            var order = await _service.GetByIdAsync(id);
+            var order = await _orderService.GetOrderDetailsAsync(id);
 
             if (order == null)
-                return NotFound(ApiResponse<OrderDto>.NotFound("Order not found"));
+                return NotFound(ApiResponse<object>.NotFound("Order not found"));
 
-            return Ok(ApiResponse<OrderDto>.Ok(order, "Order retrieved successfully"));
+            return Ok(ApiResponse<OrderDetailsDto>.Ok(order, "Order retrieved successfully"));
         }
 
-        // POST: api/Order
+        // ============================================================
+        // GET USER ORDERS
+        // ============================================================
+        [HttpGet("User")]
+        public async Task<IActionResult> GetUserOrders()
+        {
+            var userId = _userService.GetLoggedInUser();
+
+            if (userId == Guid.Empty)
+                return Unauthorized(ApiResponse<object>.Unauthorized("User is not authenticated"));
+
+            var orders = await _orderService.GetUserOrdersAsync(userId);
+
+            return Ok(ApiResponse<List<OrderSummaryDto>>.Ok(orders, "Orders retrieved successfully"));
+        }
+
+        // ============================================================
+        // GET ORDER ITEMS  (مضافة)
+        // ============================================================
+        [HttpGet("{orderId}/items")]
+        public async Task<IActionResult> GetOrderItems(Guid orderId)
+        {
+            var items = await _orderService.GetOrderItemsAsync(orderId);
+
+            if (items == null || !items.Any())
+                return NotFound(ApiResponse<object>.NotFound("No items found for this order"));
+
+            return Ok(ApiResponse<List<OrderItemDto>>.Ok(items, "Order items retrieved successfully"));
+        }
+
+        // ============================================================
+        // CREATE ORDER 
+        // ============================================================
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] OrderDto dto)
+        public async Task<IActionResult> CreateOrder([FromBody] CreateOrderDto dto)
         {
             if (dto == null)
-                return BadRequest(ApiResponse<OrderDto>.Fail("Order data is required"));
+                return BadRequest(ApiResponse<object>.Fail("Order data is required"));
 
-            if (dto.UserId == Guid.Empty ||
-                dto.RestaurantId == Guid.Empty ||
-                dto.AddressId == Guid.Empty)
-            {
-                return BadRequest(ApiResponse<OrderDto>.Validation(
-                    new List<ApiError>
-                    {
-                        new ApiError { Message = "UserId, RestaurantId, AddressId are required", Code = "VALIDATION_ERROR" }
-                    }
-                ));
-            }
+            if (dto.Items == null || !dto.Items.Any())
+                return BadRequest(ApiResponse<object>.Fail("Order items are required"));
 
-            if (dto.TotalPrice <= 0)
-            {
-                return BadRequest(ApiResponse<OrderDto>.Validation(
-                    new List<ApiError>
-                    {
-                        new ApiError { Message = "TotalPrice must be greater than 0", Code = "VALIDATION_ERROR" }
-                    }
-                ));
-            }
+            var userId = _userService.GetLoggedInUser();
 
-            await _service.AddAsync(dto);
+            if (userId == Guid.Empty)
+                return Unauthorized(ApiResponse<object>.Unauthorized("User is not authenticated"));
 
-            return StatusCode(201,
-                ApiResponse<OrderDto>.Created(dto, "Order created successfully"));
+            var addresses = await _addressService.GetAddressByUserId(userId);
+
+            if (addresses == null || !addresses.Any())
+                return BadRequest(ApiResponse<object>.Fail("No address found for user"));
+
+            var addressId = addresses.First().Id;
+
+            var order = await _orderService.CreateOrderAsync(userId, addressId, dto);
+
+            if (order == null)
+                return BadRequest(ApiResponse<object>.Fail("Failed to create order"));
+
+            return Ok(ApiResponse<OrderResponseDto>.Ok(order, "Order created successfully"));
         }
 
-        // PUT: api/Order/{id}
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] OrderDto dto)
+        // ============================================================
+        // UPDATE ORDER STATUS 
+        // ============================================================
+        [HttpPatch("{id}/status")]
+        public async Task<IActionResult> UpdateStatus(Guid id, [FromBody] UpdateOrderStatusDto dto)
         {
-            if (dto == null)
-                return BadRequest(ApiResponse<OrderDto>.Fail("Order data is required"));
+            if (dto == null || string.IsNullOrEmpty(dto.Status))
+                return BadRequest(ApiResponse<object>.Fail("Status is required"));
 
-            var existing = await _service.GetByIdAsync(id);
+            var userId = _userService.GetLoggedInUser();
 
-            if (existing == null)
-                return NotFound(ApiResponse<OrderDto>.NotFound("Order not found"));
+            if (userId == Guid.Empty)
+                return Unauthorized(ApiResponse<object>.Unauthorized("User is not authenticated"));
 
-            dto.Id = id;
+            var result = await _orderService.UpdateOrderStatusAsync(id, dto.Status);
 
-            await _service.UpdateAsync(dto);
+            if (!result)
+                return BadRequest(ApiResponse<object>.Fail("Failed to update order status"));
 
-            return Ok(ApiResponse<OrderDto>.Ok(dto, "Order updated successfully"));
+            return Ok(ApiResponse<object>.Ok(null, "Order status updated successfully"));
         }
 
-        // DELETE: api/Order/{id}
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
-        {
-            var existing = await _service.GetByIdAsync(id);
-
-            if (existing == null)
-                return NotFound(ApiResponse<OrderDto>.NotFound("Order not found"));
-
-            await _service.DeleteAsync(id);
-
-            return Ok(ApiResponse<object>.Ok(null, "Order deleted successfully"));
-        }
-
-        // 🔥 BUSINESS: Assign Driver
+        // ============================================================
+        // BUSINESS: Assign Driver
+        // ============================================================
         [HttpPatch("AssignDriver/{orderId}")]
         public async Task<IActionResult> AssignDriver(Guid orderId, Guid driverId)
         {
-            var order = await _service.GetByIdAsync(orderId);
+            var order = await _orderService.GetByIdAsync(orderId);
 
             if (order == null)
                 return NotFound(ApiResponse<OrderDto>.NotFound("Order not found"));
 
             order.DriverId = driverId;
 
-            await _service.UpdateAsync(order);
+            await _orderService.UpdateAsync(order);
 
             return Ok(ApiResponse<OrderDto>.Ok(order, "Driver assigned successfully"));
         }
 
-        // 🔥 BUSINESS: Accept Order
-        [HttpPatch("Accept/{orderId}")]
-        public async Task<IActionResult> Accept(Guid orderId)
+        // ============================================================
+        // CANCEL ORDER (API) 
+        // ============================================================
+        [HttpPatch("Cancel/{orderId}")]
+        public async Task<IActionResult> CancelOrder(Guid orderId)
         {
-            var order = await _service.GetByIdAsync(orderId);
+            var userId = _userService.GetLoggedInUser();
 
-            if (order == null)
-                return NotFound(ApiResponse<OrderDto>.NotFound("Order not found"));
+            if (userId == Guid.Empty)
+                return Unauthorized(ApiResponse<object>.Unauthorized("User is not authenticated"));
 
-            order.AcceptedAt = DateTime.UtcNow;
-
-            await _service.UpdateAsync(order);
-
-            return Ok(ApiResponse<OrderDto>.Ok(order, "Order accepted"));
-        }
-
-        // 🔥 BUSINESS: Prepare Order
-        [HttpPatch("Prepare/{orderId}")]
-        public async Task<IActionResult> Prepare(Guid orderId)
-        {
-            var order = await _service.GetByIdAsync(orderId);
-
-            if (order == null)
-                return NotFound(ApiResponse<OrderDto>.NotFound("Order not found"));
-
-            order.PreparingAt = DateTime.UtcNow;
-
-            await _service.UpdateAsync(order);
-
-            return Ok(ApiResponse<OrderDto>.Ok(order, "Order is being prepared"));
-        }
-
-        // 🔥 BUSINESS: Pickup
-        [HttpPatch("Pickup/{orderId}")]
-        public async Task<IActionResult> Pickup(Guid orderId)
-        {
-            var order = await _service.GetByIdAsync(orderId);
-
-            if (order == null)
-                return NotFound(ApiResponse<OrderDto>.NotFound("Order not found"));
-
-            order.PickedUpAt = DateTime.UtcNow;
-
-            await _service.UpdateAsync(order);
-
-            return Ok(ApiResponse<OrderDto>.Ok(order, "Order picked up"));
-        }
-
-        // 🔥 BUSINESS: Deliver
-        [HttpPatch("Deliver/{orderId}")]
-        public async Task<IActionResult> Deliver(Guid orderId)
-        {
-            var order = await _service.GetByIdAsync(orderId);
-
-            if (order == null)
-                return NotFound(ApiResponse<OrderDto>.NotFound("Order not found"));
-
-            order.DeliveredAt = DateTime.UtcNow;
-
-            await _service.UpdateAsync(order);
-
-            return Ok(ApiResponse<OrderDto>.Ok(order, "Order delivered"));
+            try
+            {
+                await _orderService.CancelOrderAsync(orderId);
+                return Ok(ApiResponse<object>.Ok(null, "Order cancelled successfully"));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ApiResponse<object>.Fail(ex.Message));
+            }
         }
     }
 }

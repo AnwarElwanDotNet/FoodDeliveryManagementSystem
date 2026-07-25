@@ -25,7 +25,6 @@ namespace Domain
 
         public DateTime CreatedDate { get; set; }
 
-        // 🔥 ADD THIS
         public int OptionsCount { get; set; }
     }
 }

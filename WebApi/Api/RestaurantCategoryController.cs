@@ -17,7 +17,7 @@ namespace WebApi.Api
             _service = service;
         }
 
-        // 🔥 Link Category to Restaurant
+        //  Link Category to Restaurant
         [HttpPost("Assign")]
         public async Task<IActionResult> Assign([FromBody] RestaurantCategoryDto dto)
         {
@@ -44,7 +44,7 @@ namespace WebApi.Api
                 ApiResponse<RestaurantCategoryDto>.Created(dto, "Category assigned to restaurant"));
         }
 
-        // 🔥 Remove relation
+        //  Remove relation
         [HttpDelete("Remove")]
         public async Task<IActionResult> Remove([FromBody] RestaurantCategoryDto dto)
         {
@@ -66,7 +66,7 @@ namespace WebApi.Api
             return Ok(ApiResponse<object>.Ok(null, "Relation removed successfully"));
         }
 
-        // 🔥 Get all relations
+        //  Get all relations
         [HttpGet("GetAll")]
         public async Task<IActionResult> GetAll()
         {

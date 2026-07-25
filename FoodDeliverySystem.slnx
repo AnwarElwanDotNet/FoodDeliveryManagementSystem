@@ -1,6 +1,6 @@
 <Solution>
   <Project Path="AppResources/AppResources.csproj" Id="57c7a3ad-952e-4750-996c-15a9d055a8a3" />
-  <Project Path="BL/BL.csproj" Id="082121ed-107b-4406-b2c1-2176d2d3a327" />
+  <Project Path="BL/BL.csproj" />
   <Project Path="DAL/DAL.csproj" />
   <Project Path="Domain/Domain.csproj" />
   <Project Path="FoodDeliverySystem.EmailTemplates/FoodDeliverySystem.EmailTemplates.csproj" Id="62bad168-2c9a-4fbf-8d02-8f7b29aaf3f8" />

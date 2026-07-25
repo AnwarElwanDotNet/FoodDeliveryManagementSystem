@@ -21,6 +21,5 @@ namespace BL.Contract
 
         Task<RestaurantDetailsDto?> GetRestaurantDetailsAsync(Guid restaurantId);
 
-
     }
 }

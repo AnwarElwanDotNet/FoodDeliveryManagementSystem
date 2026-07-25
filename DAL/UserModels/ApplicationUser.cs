@@ -28,7 +28,7 @@ namespace DAL.UserModels
         public ICollection<TbOrder> TbOrder { get; set; }
         public ICollection<TbRating> TbRating { get; set; }
 
-
+        public bool IsActive { get; set; } = true;
 
     }
 }

@@ -2,12 +2,15 @@
 @{
     Layout = null;
 }
+@using Microsoft.Extensions.Localization
+@using AppResources.Resources
 
+@inject IStringLocalizer<Messages> Messages
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <title>Login | FoodWaGon</title>
+    <title>@Messages["Login"] | FoodWaGon</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 

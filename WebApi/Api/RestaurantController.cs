@@ -115,7 +115,7 @@ namespace WebApi.Api
             return Ok(ApiResponse<object>.Ok(null, "Restaurant deleted successfully"));
         }
 
-        // 🔥 BUSINESS: Toggle open/close
+        //  BUSINESS: Toggle open/close
         [HttpPatch("ToggleStatus/{id}")]
         [Authorize]
         public async Task<IActionResult> ToggleStatus(Guid id)

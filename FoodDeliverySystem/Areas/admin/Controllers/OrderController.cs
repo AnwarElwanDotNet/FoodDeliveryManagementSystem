@@ -1,12 +1,15 @@
 ﻿using AutoMapper;
 using BL.Contract;
+using Domain;
+using FoodDeliverySystem.Areas.admin.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using FoodDeliverySystem.Areas.admin.ViewModels;
 
 namespace FoodDeliverySystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin,Restaurant,Driver")]
     public class OrderController : Controller
     {
         private readonly Iorder _orderService;
@@ -148,89 +151,126 @@ namespace FoodDeliverySystem.Areas.Admin.Controllers
 
         // ================= ORDER ACTIONS (NEW STATUS FLOW) =================
 
+        // 1️⃣ ACCEPT
         [HttpPost]
-        public async Task<IActionResult> Accept(Guid id)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Accept(Guid id, Guid restaurantId)
         {
             try
             {
                 await _orderService.AcceptOrderAsync(id);
-                return RedirectToAction(nameof(Index));
+
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
             catch
             {
-                throw;
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
         }
 
+        // 2️⃣ START PREPARING
         [HttpPost]
-        public async Task<IActionResult> StartPreparing(Guid id)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> StartPreparing(Guid id, Guid restaurantId)
         {
             try
             {
                 await _orderService.StartPreparingAsync(id);
-                return RedirectToAction(nameof(Index));
+
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
             catch
             {
-                throw;
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
         }
 
+        // 3️⃣ MARK READY
         [HttpPost]
-        public async Task<IActionResult> MarkReady(Guid id)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> MarkReady(Guid id, Guid restaurantId)
         {
             try
             {
                 await _orderService.MarkReadyAsync(id);
-                return RedirectToAction(nameof(Index));
+
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
             catch
             {
-                throw;
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
         }
 
+        // 4️⃣ DISPATCH
         [HttpPost]
-        public async Task<IActionResult> Dispatch(Guid id)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Dispatch(Guid id, Guid restaurantId)
         {
             try
             {
                 await _orderService.DispatchAsync(id);
-                return RedirectToAction(nameof(Index));
+
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
             catch
             {
-                throw;
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
         }
 
+        // 5️⃣ DELIVER
         [HttpPost]
-        public async Task<IActionResult> Deliver(Guid id)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Deliver(Guid id, Guid restaurantId)
         {
             try
             {
                 await _orderService.DeliverAsync(id);
-                return RedirectToAction(nameof(Index));
+
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
             catch
             {
-                throw;
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
         }
 
+        // 6️⃣ CANCEL
         [HttpPost]
-        public async Task<IActionResult> Cancel(Guid id)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Cancel(Guid id, Guid restaurantId)
         {
             try
             {
                 await _orderService.CancelOrderAsync(id);
-                return RedirectToAction(nameof(Index));
+
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
             catch
             {
-                throw;
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
             }
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Reject(Guid id, Guid restaurantId)
+        {
+            try
+            {
+                await _orderService.RejectOrderAsync(id);
+
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
+            }
+            catch
+            {
+                return RedirectToAction("RestaurantOrders", "Restaurant", new { restaurantId = restaurantId });
+            }
+        }
+
+       
+
 
         // ================= LOAD DRIVERS =================
         private async Task LoadDrivers(OrderDriverAssignmentVM vm)

@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using System.Security.Claims;
 using Ui.Services;
-
 namespace FoodDeliverySystem.Controllers
 {
     public class AccountController : Controller
@@ -18,6 +17,7 @@ namespace FoodDeliverySystem.Controllers
         private readonly GenericApiClient _apiClient;
         private readonly CurrentUserService _currentUserService;
         private readonly IUserService _userService;
+
         public AccountController(GenericApiClient apiClient, CurrentUserService currentUserService, IUserService userService)
         {
             _apiClient = apiClient;
@@ -25,7 +25,6 @@ namespace FoodDeliverySystem.Controllers
             _userService = userService;
         }
 
-        // ================= تسجيل الدخول =================
         [HttpGet]
         public IActionResult Login() => View();
 
@@ -33,7 +32,6 @@ namespace FoodDeliverySystem.Controllers
         [HttpGet]
         public IActionResult Register() => View();
 
-        // ================= تسجيل الدخول =================
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -62,7 +60,6 @@ namespace FoodDeliverySystem.Controllers
 
             // ================= 3️⃣ STORE JWT (FIXED - SINGLE SOURCE OF TRUTH) =================
 
-            // (1) تخزين داخل request lifetime (لـ immediate usage)
             HttpContext.Items["AccessToken"] = apiResult.AccessToken;
 
             // (2) Access Token Cookie
@@ -83,36 +80,16 @@ namespace FoodDeliverySystem.Controllers
                 Expires = DateTime.UtcNow.AddDays(7)
             });
 
-            // ================= 3.5️⃣ MVC AUTH (UI LOGIN STATE) =================
-            var claims = new List<Claim>
-    {
-        new Claim(ClaimTypes.Name, dbUser.Email),
-        new Claim(ClaimTypes.NameIdentifier, dbUser.Id.ToString()),
-        new Claim(ClaimTypes.Role, dbUser.Role ?? "User")
-    };
+            var uiLoginResult = await _userService.LoginAsync(user);
 
-            var claimsIdentity = new ClaimsIdentity(
-                claims,
-                IdentityConstants.ApplicationScheme
-            );
-
-            var authProperties = new AuthenticationProperties
+            if (!uiLoginResult.Success)
             {
-                IsPersistent = true,
-                ExpiresUtc = DateTime.UtcNow.AddDays(30)
-            };
-
-            await HttpContext.SignInAsync(
-                IdentityConstants.ApplicationScheme,
-                new ClaimsPrincipal(claimsIdentity),
-                authProperties
-            );
+                ModelState.AddModelError(string.Empty, "UI Login session failed to initialize.");
+                return View(user);
+            }
 
             // ================= 4️⃣ ROLE REDIRECT =================
-            // دعم الدفع الإلكتروني لم يتم تنفيذه بعد
-            // دعم الدفع الإلكتروني لم يتم تنفيذه بعد
-            if (!string.IsNullOrEmpty(dbUser.Role) &&
-                dbUser.Role.ToLower() == "admin")
+            if (!string.IsNullOrEmpty(dbUser.Role) && dbUser.Role.ToLower() == "admin")
             {
                 return RedirectToRoute(new
                 {
@@ -124,6 +101,7 @@ namespace FoodDeliverySystem.Controllers
 
             return RedirectToAction("Index", "Home");
         }
+
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -143,11 +121,14 @@ namespace FoodDeliverySystem.Controllers
             return RedirectToAction(nameof(Login));
         }
 
-        // ================= LOGOUT =================
         public async Task<IActionResult> Logout()
         {
             await _userService.LogoutAsync();
-            return View("Login");
+
+            Response.Cookies.Delete("AccessToken");
+            Response.Cookies.Delete("RefreshToken");
+
+            return RedirectToAction(nameof(Login));
         }
 
         // ================= PROFILE =================
@@ -161,8 +142,6 @@ namespace FoodDeliverySystem.Controllers
 
             return View(user);
         }
-
-
 
         // ================= EDIT PROFILE =================
         [Authorize]
@@ -256,7 +235,6 @@ namespace FoodDeliverySystem.Controllers
             return View();
         }
 
-
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> ForgotPassword(ForgotPasswordDto model)
@@ -267,7 +245,6 @@ namespace FoodDeliverySystem.Controllers
         }
 
         // ================= RESET PASSWORD =================
-
         [HttpGet]
         [AllowAnonymous]
         public IActionResult ResetPassword(string token, string email)
@@ -296,5 +273,8 @@ namespace FoodDeliverySystem.Controllers
 
             return RedirectToAction(nameof(Login));
         }
+
+
+
     }
 }

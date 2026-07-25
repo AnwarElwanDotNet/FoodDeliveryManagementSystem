@@ -46,7 +46,7 @@ namespace DAL.DBContext
             base.OnModelCreating(builder);
 
             // =====================================================
-            // 🛒 CART ITEM
+            //  CART ITEM
             // =====================================================
             builder.Entity<TbCartItem>(entity =>
             {
@@ -66,7 +66,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 🛒 CART ITEM OPTION
+            //  CART ITEM OPTION
             // =====================================================
             builder.Entity<TbCartItemOption>(entity =>
             {
@@ -143,7 +143,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 🔐 IDENTITY USER
+            //  IDENTITY USER
             // =====================================================
             builder.Entity<ApplicationUser>(entity =>
             {
@@ -152,7 +152,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 📍 ADDRESS
+            //  ADDRESS
             // =====================================================
             builder.Entity<TbAddress>(entity =>
             {
@@ -167,7 +167,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 🛒 CART
+            //  CART
             // =====================================================
             builder.Entity<TbCart>(entity =>
             {
@@ -188,7 +188,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 🛵 DRIVER
+            //  DRIVER
             // =====================================================
             builder.Entity<TbDriver>(entity =>
             {
@@ -205,7 +205,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 🍔 MENU ITEM
+            //  MENU ITEM
             // =====================================================
             builder.Entity<TbMenuItem>(entity =>
             {
@@ -235,7 +235,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 🧾 ORDER (FIXED CORE RELATIONS)
+            //  ORDER (FIXED CORE RELATIONS)
             // =====================================================
             builder.Entity<TbOrder>(entity =>
             {
@@ -267,7 +267,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 💳 PAYMENT
+            //  PAYMENT
             // =====================================================
             builder.Entity<TbPayment>(entity =>
             {
@@ -279,7 +279,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // ⭐ RATING
+            //  RATING
             // =====================================================
             builder.Entity<TbRating>(entity =>
             {
@@ -300,7 +300,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 🏪 RESTAURANT
+            //  RESTAURANT
             // =====================================================
             builder.Entity<TbRestaurant>(entity =>
             {
@@ -308,7 +308,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 🖼 IMAGE
+            //  IMAGE
             // =====================================================
             builder.Entity<TbImage>(entity =>
             {
@@ -336,7 +336,7 @@ namespace DAL.DBContext
             });
 
             // =====================================================
-            // 📊 VIEWS
+            //  VIEWS
             // =====================================================
             builder.Entity<VwMenuItem>(entity =>
             {

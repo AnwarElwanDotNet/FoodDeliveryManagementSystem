@@ -41,7 +41,7 @@ namespace FoodDeliverySystem.Areas.admin.ViewModels
         [Range(1, 240, ErrorMessage = "PreparationTimeRange")]
         public int PreparationTimeMinutes { get; set; }
 
-        // 🔥 IMAGE HANDLING
+        //  IMAGE HANDLING
         public string? ImageUrl { get; set; }
 
         public IFormFile? ImageFile { get; set; }

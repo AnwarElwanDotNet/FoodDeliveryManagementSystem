@@ -132,6 +132,15 @@
   <data name="AmountRange" xml:space="preserve">
     <value>المبلغ يجب أن يكون أكبر من صفر</value>
   </data>
+  <data name="are accessible near you" xml:space="preserve">
+    <value>اعثر على وجبات قريبة منك ببضع نقرات فقط.</value>
+  </data>
+  <data name="Are you starving?" xml:space="preserve">
+    <value>هل أنت جائع جدًا؟</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>الغاء</value>
+  </data>
   <data name="CartItemRequired" xml:space="preserve">
     <value>عنصر السلة مطلوب</value>
   </data>
@@ -159,6 +168,9 @@
   <data name="CommentMaxLength" xml:space="preserve">
     <value>التعليق طويل جدًا</value>
   </data>
+  <data name="Confirm Assignment" xml:space="preserve">
+    <value>تاكيد الاسناد</value>
+  </data>
   <data name="CreatedDateRequired" xml:space="preserve">
     <value>تاريخ الطلب مطلوب</value>
   </data>
@@ -176,6 +188,9 @@
   </data>
   <data name="DeliveryFeeRange" xml:space="preserve">
     <value>رسوم التوصيل غير صحيحة</value>
+  </data>
+  <data name="Dispatch Control Board" xml:space="preserve">
+    <value>لوحة توزيع الطلبات</value>
   </data>
   <data name="DisplayOrderRange" xml:space="preserve">
     <value>ترتيب العرض يجب أن يكون بين 0 و 1000</value>
@@ -225,6 +240,9 @@
   <data name="FirstNameRequired" xml:space="preserve">
     <value>الاسم الأول مطلوب</value>
   </data>
+  <data name="Forgot Password" xml:space="preserve">
+    <value>نسيت كلمة المرور</value>
+  </data>
   <data name="FullAaddressLength" xml:space="preserve">
     <value>الحد الأقصى لطول العنوان الكامل تم تجاوزه</value>
   </data>
@@ -242,6 +260,9 @@
   </data>
   <data name="FullEaddressRequired" xml:space="preserve">
     <value>العنوان الكامل (إنجليزي) مطلوب</value>
+  </data>
+  <data name="How does it work?" xml:space="preserve">
+    <value>كيف يعمل التطبيق؟</value>
   </data>
   <data name="ImageUrlMaxLength" xml:space="preserve">
     <value>رابط الصورة يجب ألا يزيد عن 500 حرف</value>
@@ -270,8 +291,14 @@
   <data name="LatitudeRange" xml:space="preserve">
     <value>خط العرض يجب أن يكون بين -90 و 90</value>
   </data>
+  <data name="Login" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
   <data name="LongitudeRange" xml:space="preserve">
     <value>خط الطول يجب أن يكون بين -180 و 180</value>
+  </data>
+  <data name="Manage and assign delivery partners to pending orders" xml:space="preserve">
+    <value>إدارة وإسناد مندوبي التوصيل للطلبات المعلقة</value>
   </data>
   <data name="MenuItemAnameLength" xml:space="preserve">
     <value>اسم العنصر بالعربي يجب أن يكون بين 2 و 100 حرف</value>
@@ -293,6 +320,9 @@
   </data>
   <data name="MenuItemRequired" xml:space="preserve">
     <value> عنصر القائمة مطلوب</value>
+  </data>
+  <data name="No pending orders found" xml:space="preserve">
+    <value>لا توجد طلبات معلقة</value>
   </data>
   <data name="OptionAnameLength" xml:space="preserve">
     <value>الاسم العربي للإضافة يجب أن يكون بين 2 و 100 حرف</value>
@@ -381,6 +411,12 @@
   <data name="RatingValueRange" xml:space="preserve">
     <value>التقييم يجب أن يكون بين 1 و 5</value>
   </data>
+  <data name="Register" xml:space="preserve">
+    <value>انشاء حساب</value>
+  </data>
+  <data name="Reset Password" xml:space="preserve">
+    <value>إعادة تعيين كلمة المرور</value>
+  </data>
   <data name="RestaurantAnameLength" xml:space="preserve">
     <value>اسم المطعم بالعربي طويل جدًا</value>
   </data>
@@ -411,6 +447,9 @@
   <data name="RestaurantRequired" xml:space="preserve">
     <value>المطعم مطلوب</value>
   </data>
+  <data name="Select Delivery Partner" xml:space="preserve">
+    <value>اختيار مندوب التوصيل</value>
+  </data>
   <data name="SubTotalRange" xml:space="preserve">
     <value>قيمة المجموع الفرعي غير صحيحة</value>
   </data>
@@ -431,5 +470,8 @@
   </data>
   <data name="UserRequired" xml:space="preserve">
     <value>المستخدم مطلوب</value>
+  </data>
+  <data name="Within a few clicks, find meals that" xml:space="preserve">
+    <value>اعثر على وجبتك المفضلة ببضع نقرات فقط.</value>
   </data>
 </root>

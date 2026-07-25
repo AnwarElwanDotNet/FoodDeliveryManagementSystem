@@ -9,11 +9,17 @@ namespace BL.Rules
     {
         public static readonly Dictionary<OrderStatus, List<OrderStatus>> AllowedTransitions = new()
         {
-            { OrderStatus.Pending, new() { OrderStatus.Accepted, OrderStatus.Cancelled } },
-            { OrderStatus.Accepted, new() { OrderStatus.Preparing, OrderStatus.Cancelled } },
-            { OrderStatus.Preparing, new() { OrderStatus.Ready, OrderStatus.Cancelled } },
-            { OrderStatus.Ready, new() { OrderStatus.OnTheWay, OrderStatus.Cancelled } },
-            { OrderStatus.OnTheWay, new() { OrderStatus.Delivered } }
+            // تم إضافة Rejected و Cancelled لكل الحالات قبل التوصيل
+            
+            { OrderStatus.Pending, new() { OrderStatus.Accepted, OrderStatus.Rejected, OrderStatus.Cancelled } },
+
+            { OrderStatus.Accepted, new() { OrderStatus.Preparing, OrderStatus.Rejected, OrderStatus.Cancelled } },
+
+            { OrderStatus.Preparing, new() { OrderStatus.Ready, OrderStatus.Rejected, OrderStatus.Cancelled } },
+
+            { OrderStatus.Ready, new() { OrderStatus.OnTheWay, OrderStatus.Rejected, OrderStatus.Cancelled } },
+
+            { OrderStatus.OnTheWay, new() { OrderStatus.Delivered, OrderStatus.Rejected, OrderStatus.Cancelled } }
         };
     }
 }

@@ -1,10 +1,12 @@
 ﻿using BL.Contract;
 using Domain;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FoodDeliverySystem.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")] //
     public class AddressController : Controller
     {
         private readonly IAddress _address;
